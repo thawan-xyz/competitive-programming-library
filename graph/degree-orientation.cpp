@@ -5,7 +5,9 @@ vector<vector<int>> degree_orientation(const vector<vector<int>> &g) {
     int n = g.size();
     vector<vector<int>> out(n);
     for (int a = 0; a < n; ++a) {
-        for (int b : g[a]) if (pair(g[a].size(), a) < pair(g[b].size(), b)) out[a].push_back(b);
+        for (int b : g[a]) if (pair(g[a].size(), a) < pair(g[b].size(), b)) {
+            out[a].push_back(b);
+        }
     }
     return out;
 }
