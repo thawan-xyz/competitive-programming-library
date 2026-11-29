@@ -1,42 +1,41 @@
-// Coprime Set: counts elements coprime to a given number using Inclusion-Exclusion
-// Time: insert/remove/query O(2^K * (K + log D)) | Space: O(N * 2^K)
-// Note: P must be a vector of DISTINCT prime factors | K = size of P, D = unique divisors in map
+// Coprime Set: multiset of numbers from 1 to n - 1 that answers how many of its numbers are coprime to x
+// Time: O(n log log n) build, O(2^k + log x) per insert, remove and query, k the distinct primes of x | Space: O(n)
+// Note: inclusion-exclusion on the squarefree divisors d of x, cnt[d] counts the multiples of d | k <= 8 up to 1e7
 struct coprime_set {
-    map<int, int> n;
+    vector<int> spf, cnt;
+    vector<vector<pair<int, int>>> div;
 
-    vector<pair<int, int>> divisors(vector<int> &p) {
-        int k = p.size();
-        vector<pair<int, int>> a; a.reserve(1 << k);
-        for (int m = 0; m < (1 << k); ++m) {
-            int d = 1, mu = 1;
-            for (int i = 0; i < k; ++i) if (m & (1 << i)) {
-                d *= p[i], mu *= -1;
-            }
-            a.push_back({d, mu});
-        }
-        return a;
-    }
-
-    void insert(vector<int> &p) {
-        vector<pair<int, int>> a = divisors(p);
-        for (auto &[d, mu] : a) {
-            n[d]++;
+    coprime_set(int n) : spf(n), cnt(n), div(n) {
+        for (int i = 2; i < n; ++i) if (spf[i] == 0) {
+            for (int j = i; j < n; j += i) if (spf[j] == 0) spf[j] = i;
         }
     }
 
-    void remove(vector<int> &p) {
-        vector<pair<int, int>> a = divisors(p);
-        for (auto &[d, mu] : a) {
-            n[d]--;
+    void divisors(int x) {
+        if (div[x].size()) return;
+        div[x] = {{1, 1}};
+        int y = x;
+        while (y > 1) {
+            int p = spf[y];
+            while (y % p == 0) y /= p;
+            for (int i = div[x].size() - 1; i >= 0; --i) div[x].push_back({div[x][i].first * p, -div[x][i].second});
         }
     }
 
-    int query(vector<int> &p) {
-        int t = 0;
-        vector<pair<int, int>> a = divisors(p);
-        for (auto &[d, mu] : a) {
-            t += n[d] * mu;
-        }
-        return t;
+    void insert(int x) {
+        divisors(x);
+        for (auto [d, mu] : div[x]) cnt[d]++;
+    }
+
+    void remove(int x) {
+        divisors(x);
+        for (auto [d, mu] : div[x]) cnt[d]--;
+    }
+
+    int query(int x) {
+        divisors(x);
+        int qtd = 0;
+        for (auto [d, mu] : div[x]) qtd += mu * cnt[d];
+        return qtd;
     }
 };
