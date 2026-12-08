@@ -1,0 +1,40 @@
+\section{Código de Prüfer}
+
+\textbf{Problema base.} Representar uma árvore rotulada com vértices $1, \dots, n$ ($n \ge 2$) como uma sequência de
+$n - 2$ números em $[1, n]$. A correspondência é uma bijeção: cada árvore gera uma sequência, e cada sequência vem de
+exatamente uma árvore. Assim, contar árvores vira contar sequências.
+
+\textbf{Codificar.} Repita $n - 2$ vezes: remova a \textbf{menor folha} e escreva o seu \textbf{vizinho}. Sobram
+$2$ vértices, que não entram na sequência (um deles é sempre $n$).
+
+\textbf{Decodificar.} Faça $\deg(v) = 1 + $ (quantas vezes $v$ aparece). Para cada número $x$ da sequência, em ordem,
+ligue $x$ à menor folha $v$ ($\deg(v) = 1$) e diminua $\deg(v)$ e $\deg(x)$. No fim, sobram $2$ vértices com
+$\deg = 1$: ligue os dois.
+
+\textbf{Exemplo.} Arestas $1\text{-}4$, $2\text{-}4$, $3\text{-}4$, $4\text{-}5$, $5\text{-}6$. Remove $1, 2, 3$
+(escreve $4, 4, 4$), agora $4$ é folha e sai (escreve $5$), sobram $5$ e $6$. Código: $(4, 4, 4, 5)$.
+
+\textbf{Propriedade chave.} O vértice $v$ aparece exatamente $\deg(v) - 1$ vezes: ele é escrito a cada vizinho
+removido e sai como folha (ou sobra no fim) com o último. As folhas nunca aparecem.
+
+\textbf{Em $O(n)$.} Guarde um ponteiro para a menor folha. Ao removê-la, se o vizinho virou folha e é menor que o
+ponteiro, remova ele na hora; senão, avance o ponteiro até a próxima folha. Com heap fica $O(n \log n)$.
+
+\subsection*{Contagens}
+
+\begin{itemize}
+  \item \textbf{Cayley:} existem $n^{n-2}$ árvores rotuladas com $n$ vértices, uma para cada sequência.
+  \item \textbf{Graus fixos:} com $\deg(v) = d_v$ e $\sum d_v = 2n - 2$, cada $v$ aparece $d_v - 1$ vezes, então
+        \[ \frac{(n-2)!}{\prod_{v} (d_v - 1)!}. \]
+  \item \textbf{Grau de um vértice:} $v$ com grau $d$: escolha onde ele aparece e preencha o resto com os outros
+        $n - 1$ valores:
+        \[ \binom{n-2}{d-1} (n-1)^{n-1-d}. \]
+  \item \textbf{Ligar componentes:} um grafo com $k$ componentes de tamanhos $s_1, \dots, s_k$ e $n$ vértices.
+        O número de jeitos de adicionar $k - 1$ arestas para deixar ele conexo (vira uma árvore de componentes) é
+        \[ \boxed{s_1 s_2 \cdots s_k \, n^{k-2}} \]
+        e vale $1$ quando $k = 1$. Ex.: $s = (1, 2)$, $n = 3$: $2$ jeitos, ligar o vértice sozinho a um dos $2$.
+  \item \textbf{Florestas:} florestas com $n$ vértices e $k$ árvores em que $1, \dots, k$ ficam em árvores
+        diferentes: $k \, n^{n-k-1}$.
+  \item \textbf{Árvores enraizadas:} $n \cdot n^{n-2} = n^{n-1}$, qualquer vértice pode ser a raiz.
+  \item \textbf{Bipartido completo $K_{a,b}$:} $a^{b-1} b^{a-1}$ árvores geradoras.
+\end{itemize}
