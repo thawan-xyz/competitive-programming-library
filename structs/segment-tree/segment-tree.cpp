@@ -11,10 +11,11 @@ struct segment_tree {
         int sum = 0;
         tag lazy;
 
-        node operator+(const node &o) const {
-            node c;
-            c.sum = sum + o.sum;
-            return c;
+        node operator+(const node &r) const {
+            const node &l = *this;
+            node m;
+            m.sum = l.sum + r.sum;
+            return m;
         }
 
         void apply(const tag &t, int len) {

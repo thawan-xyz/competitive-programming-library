@@ -12,9 +12,10 @@ struct sparse_segment_tree {
         tag lazy;
         int l = 0, r = 0;
 
-        node operator+(const node &o) const {
+        node operator+(const node &b) const {
+            const node &a = *this;
             node c;
-            c.sum = sum + o.sum;
+            c.sum = a.sum + b.sum;
             return c;
         }
 
