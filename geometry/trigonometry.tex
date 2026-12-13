@@ -8,27 +8,27 @@
   \draw[thick] (0,0) -- (2,1.400);
   \draw[dashed] (1.638,1.147) -- (1.638,0);
   \draw[fig_accent, very thick] (0,0) -- (1.638,0);
-  \node[fig_accent, below] at (0.82,0) {$\cos\theta$};
+  \node[fig_accent, below] at (0.82,0) {$\cos(\theta)$};
   \draw[dashed] (1.638,1.147) -- (0,1.147);
   \draw[fig_highlight, very thick] (0,0) -- (0,1.147);
-  \node[fig_highlight, left] at (0,0.57) {$\sin\theta$};
+  \node[fig_highlight, left] at (0,0.57) {$\sin(\theta)$};
   \draw[fig_extra, very thick] (2,0) -- (2,1.400);
-  \node[fig_extra, right] at (2,0.7) {$\tan\theta$};
+  \node[fig_extra, right] at (2,0.7) {$\tan(\theta)$};
   \draw (0.6,0) arc (0:35:0.6);
   \node at (0.85,0.25) {$\theta$};
   \fill (1.638,1.147) circle (1.5pt);
   \draw[gray] (1.638,1.147) -- (1.85,1.75);
-  \node[anchor=south west, inner sep=1pt] at (1.75,1.75) {$(\cos\theta, \sin\theta)$};
+  \node[anchor=south west, inner sep=1pt] at (1.75,1.75) {$(\cos(\theta), \sin(\theta))$};
   \node[gray] at (0.7,1.55) {I};
   \node[gray] at (-1.1,1.1) {II};
   \node[gray] at (-1.1,-1.1) {III};
   \node[gray] at (1.1,-1.1) {IV};
 \end{drawing}
 
-O ponto do círculo de raio $1$ no ângulo $\theta$ (anti-horário a partir do eixo $x$) é $(\cos\theta, \sin\theta)$, e
-$\tan\theta = \sin\theta / \cos\theta$ é a altura onde a reta pela origem corta $x = 1$. Também
-$\cot = 1 / \tan$, $\sec = 1 / \cos$ e $\csc = 1 / \sin$. No 1º quadrante tudo é positivo, no 2º só $\sin$, no 3º só
-$\tan$ e no 4º só $\cos$.
+O ponto do círculo de raio $1$ no ângulo $\theta$ (anti-horário a partir do eixo $x$) é
+$(\cos(\theta), \sin(\theta))$, e $\tan(\theta) = \sin(\theta) / \cos(\theta)$ é a altura onde a reta pela origem corta
+$x = 1$. Também $\cot = 1 / \tan$, $\sec = 1 / \cos$ e $\csc = 1 / \sin$. No 1º quadrante tudo é positivo, no 2º só
+$\sin$, no 3º só $\tan$ e no 4º só $\cos$.
 
 \smallskip{\centering\renewcommand{\arraystretch}{1.35}
 \fitwidth{\begin{tabular}{c|cccccc}
@@ -42,9 +42,71 @@ $\tan$ e no 4º só $\cos$.
 \subsection*{Identidades}
 
 \begin{itemize}
-  \item $\sin^2 x + \cos^2 x = 1$, $\sin(-x) = -\sin x$ e $\cos(-x) = \cos x$.
-  \item $\sin(a \pm b) = \sin a \cos b \pm \cos a \sin b$ e $\cos(a \pm b) = \cos a \cos b \mp \sin a \sin b$.
-  \item $\sin 2x = 2 \sin x \cos x$ e $\cos 2x = \cos^2 x - \sin^2 x$.
+  \item $\sin^2(x) + \cos^2(x) = 1$, $\sin(-x) = -\sin(x)$ e $\cos(-x) = \cos(x)$.
+  \item $\sin(a \pm b) = \sin(a) \cos(b) \pm \cos(a) \sin(b)$ e $\cos(a \pm b) = \cos(a) \cos(b) \mp \sin(a) \sin(b)$.
+  \item $\sin(2x) = 2 \sin(x) \cos(x)$ e $\cos(2x) = \cos^2(x) - \sin^2(x)$.
+\end{itemize}
+
+\subsection*{Ângulos}
+
+Uma volta tem $360^\circ = 2\pi$ radianos, então $x^\circ = \frac{x \pi}{180}$ radianos.
+
+\begin{drawing}
+  \draw[thick] (0,0) -- (5,0); \draw[thick] (0,1.6) -- (5,1.6);
+  \draw[thick] (1,-0.6) -- (3.4,2.2);
+  \draw[fig_accent, thick] (1.514,0) ++(0.45,0) arc (0:49.4:0.45);
+  \node[fig_accent] at (2.25,0.22) {$\alpha$};
+  \draw[fig_accent, thick] (2.886,1.6) ++(-0.45,0) arc (180:229.4:0.45);
+  \node[fig_accent] at (2.15,1.38) {$\alpha$};
+  \draw[fig_accent, thick] (2.886,1.6) ++(0.45,0) arc (0:49.4:0.45);
+  \node[fig_accent] at (3.62,1.82) {$\alpha$};
+  \draw[fig_highlight, thick] (1.514,0) ++(-0.35,0) arc (180:49.4:0.35);
+  \node[fig_highlight] at (0.95,0.38) {$\beta$};
+  \node[right] at (5,0) {$r$}; \node[right] at (5,1.6) {$s$};
+\end{drawing}
+
+\begin{itemize}
+  \item \textbf{Pares:} complementares somam $90^\circ$, suplementares somam $180^\circ$, e os opostos pelo vértice
+        são iguais.
+  \item \textbf{Paralelas} $r$ e $s$ cortadas por uma reta: os alternos internos e os correspondentes são iguais
+        ($\alpha$), e os colaterais internos somam $180^\circ$ ($\alpha + \beta = 180^\circ$).
+\end{itemize}
+
+\begin{drawing}
+  \fill[fig_fill] (0,0) -- (3,0) -- (1,2) -- cycle;
+  \draw[thick] (0,0) -- (3,0) -- (1,2) -- cycle;
+  \draw[thick, dashed] (3,0) -- (4.3,0);
+  \draw[fig_accent, thick] (0.45,0) arc (0:63.4:0.45);
+  \draw[fig_accent, thick] (1,2) ++(243.4:0.45) arc (243.4:315:0.45);
+  \draw[fig_highlight, thick] (3.45,0) arc (0:135:0.45);
+  \node[left] at (0,0) {$A$}; \node[below] at (3,0) {$B$}; \node[above] at (1,2) {$C$};
+  \node[fig_highlight] at (3.95,0.55) {$A + C$};
+\end{drawing}
+
+\begin{itemize}
+  \item \textbf{Triângulo:} os ângulos internos somam $180^\circ$, e o externo em um vértice é a soma dos dois
+        internos dos outros vértices. Os ângulos da base de um isósceles são iguais, e o maior lado fica oposto ao
+        maior ângulo. Três lados $a \le b \le c$ formam um triângulo se $a + b > c$.
+  \item \textbf{Polígono com $n$ lados:} os internos somam $(n - 2) \cdot 180^\circ$, e os externos somam $360^\circ$
+        se for convexo. No regular, cada interno mede $\frac{(n - 2) \cdot 180^\circ}{n}$.
+\end{itemize}
+
+\begin{drawing}
+  \draw[thick] (0,0) circle (1.6);
+  \coordinate (a) at (-40:1.6); \coordinate (b) at (40:1.6); \coordinate (p) at (180:1.6);
+  \draw[fig_highlight, thick] (a) -- (0,0) -- (b);
+  \draw[fig_accent, thick] (a) -- (p) -- (b);
+  \draw[fig_highlight] (-40:0.35) arc (-40:40:0.35);
+  \draw[fig_accent] (p) ++(-20:0.6) arc (-20:20:0.6);
+  \fill (0,0) circle (1.5pt) node[left] {$O$};
+  \node[fig_highlight] at (0.62,0) {$2\theta$}; \node[fig_accent] at (-0.75,0) {$\theta$};
+  \node[right] at (a) {$A$}; \node[right] at (b) {$B$}; \node[left] at (p) {$P$};
+\end{drawing}
+
+\begin{itemize}
+  \item \textbf{Ângulo inscrito:} um ângulo com vértice $P$ no círculo mede metade do central que enxerga o mesmo
+        arco $AB$. Então todos os inscritos no mesmo arco são iguais, e o que enxerga um diâmetro é reto (Tales).
+  \item \textbf{Tangente:} a reta tangente é perpendicular ao raio no ponto de contato.
 \end{itemize}
 
 \subsection*{Triângulo}
@@ -53,9 +115,9 @@ Com o lado $a$ oposto ao ângulo $A$ (e o mesmo para $b$ e $c$), $s = \frac{a + 
 $R$ o raio do círculo circunscrito e $r$ o do inscrito:
 \begin{itemize}
   \item \textbf{Ângulos:} $A + B + C = \pi$, e com $C = 90^\circ$ vale Pitágoras, $a^2 + b^2 = c^2$.
-  \item \textbf{Lei dos senos:} $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$.
-  \item \textbf{Lei dos cossenos:} $a^2 = b^2 + c^2 - 2bc \cos A$, então $\cos A = \frac{b^2 + c^2 - a^2}{2bc}$.
-  \item \textbf{Área:} $S = \frac{1}{2} ab \sin C = \sqrt{s(s - a)(s - b)(s - c)}$ (Heron) $= \frac{abc}{4R} = rs$.
+  \item \textbf{Lei dos senos:} $\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} = 2R$.
+  \item \textbf{Lei dos cossenos:} $a^2 = b^2 + c^2 - 2bc \cos(A)$, então $\cos(A) = \frac{b^2 + c^2 - a^2}{2bc}$.
+  \item \textbf{Área:} $S = \frac{1}{2} ab \sin(C) = \sqrt{s(s - a)(s - b)(s - c)}$ (Heron) $= \frac{abc}{4R} = rs$.
   \item \textbf{Raios:} $r = \frac{S}{s}$ e $R = \frac{abc}{4S}$.
   \item \textbf{Altura e mediana de $a$:} $h_a = \frac{2S}{a}$ e $m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - a^2}$.
 \end{itemize}
