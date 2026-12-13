@@ -5,7 +5,7 @@ using namespace std;
 namespace fs = filesystem;
 
 const fs::path root = "..";
-const string hash_script = "../extra/hash.py";
+const string hash_script = "../tools/hash.py";
 
 struct file {
     string name, folder;
