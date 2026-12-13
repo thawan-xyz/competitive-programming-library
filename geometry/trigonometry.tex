@@ -87,39 +87,60 @@ Uma volta tem $360^\circ = 2\pi$ radianos, então $x^\circ = \frac{x \pi}{180}$ 
   \item \textbf{Triângulo:} os ângulos internos somam $180^\circ$, e o externo em um vértice é a soma dos dois
         internos dos outros vértices. Os ângulos da base de um isósceles são iguais, e o maior lado fica oposto ao
         maior ângulo. Três lados $a \le b \le c$ formam um triângulo se $a + b > c$.
-  \item \textbf{Polígono com $n$ lados:} os internos somam $(n - 2) \cdot 180^\circ$, e os externos somam $360^\circ$
-        se for convexo. No regular, cada interno mede $\frac{(n - 2) \cdot 180^\circ}{n}$.
-\end{itemize}
-
-\begin{drawing}
-  \draw[thick] (0,0) circle (1.6);
-  \coordinate (a) at (-40:1.6); \coordinate (b) at (40:1.6); \coordinate (p) at (180:1.6);
-  \draw[fig_highlight, thick] (a) -- (0,0) -- (b);
-  \draw[fig_accent, thick] (a) -- (p) -- (b);
-  \draw[fig_highlight] (-40:0.35) arc (-40:40:0.35);
-  \draw[fig_accent] (p) ++(-20:0.6) arc (-20:20:0.6);
-  \fill (0,0) circle (1.5pt) node[left] {$O$};
-  \node[fig_highlight] at (0.62,0) {$2\theta$}; \node[fig_accent] at (-0.75,0) {$\theta$};
-  \node[right] at (a) {$A$}; \node[right] at (b) {$B$}; \node[left] at (p) {$P$};
-\end{drawing}
-
-\begin{itemize}
-  \item \textbf{Ângulo inscrito:} um ângulo com vértice $P$ no círculo mede metade do central que enxerga o mesmo
-        arco $AB$. Então todos os inscritos no mesmo arco são iguais, e o que enxerga um diâmetro é reto (Tales).
-  \item \textbf{Tangente:} a reta tangente é perpendicular ao raio no ponto de contato.
 \end{itemize}
 
 \subsection*{Triângulo}
 
-Com o lado $a$ oposto ao ângulo $A$ (e o mesmo para $b$ e $c$), $s = \frac{a + b + c}{2}$ o semiperímetro, $S$ a área,
-$R$ o raio do círculo circunscrito e $r$ o do inscrito:
+Com o lado $a$ oposto ao ângulo $A$ (e o mesmo para $b$ e $c$), $S$ a área, $R$ e $r$ os raios do circunscrito e do
+inscrito.
+
+\begin{drawing}
+  \fill[fig_fill] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
+  \draw[thick] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
+  \draw[fig_highlight, dashed, thick] (1.2,2.6) -- (1.2,0) node[midway, right] {$h$};
+  \draw (1.2,0.25) -- (1.45,0.25) -- (1.45,0);
+  \draw (0.5,0) arc (0:65.2:0.5);
+  \node[left] at (0,0) {$A$}; \node[right] at (4,0) {$B$}; \node[above] at (1.2,2.6) {$C$};
+  \node[above left] at (0.6,1.3) {$b$}; \node[above right] at (2.6,1.3) {$a$}; \node[below] at (2.6,0) {$c$};
+  \draw[fig_accent, |-|] (0,-0.55) -- (1.2,-0.55) node[midway, below] {$b \cos(A)$};
+  \draw[fig_extra, |-|] (1.2,-0.55) -- (4,-0.55) node[midway, below] {$c - b \cos(A)$};
+\end{drawing}
+
 \begin{itemize}
-  \item \textbf{Ângulos:} $A + B + C = \pi$, e com $C = 90^\circ$ vale Pitágoras, $a^2 + b^2 = c^2$.
-  \item \textbf{Lei dos senos:} $\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} = 2R$.
-  \item \textbf{Lei dos cossenos:} $a^2 = b^2 + c^2 - 2bc \cos(A)$, então $\cos(A) = \frac{b^2 + c^2 - a^2}{2bc}$.
-  \item \textbf{Área:} $S = \frac{1}{2} ab \sin(C) = \sqrt{s(s - a)(s - b)(s - c)}$ (Heron) $= \frac{abc}{4R} = rs$.
-  \item \textbf{Raios:} $r = \frac{S}{s}$ e $R = \frac{abc}{4S}$.
-  \item \textbf{Altura e mediana de $a$:} $h_a = \frac{2S}{a}$ e $m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - a^2}$.
+  \item \textbf{Área com seno:} a altura até $c$ é $h = b \sin(A)$, então $S = \frac{1}{2} bc \sin(A)
+        = \frac{1}{2} ab \sin(C) = \frac{1}{2} ac \sin(B)$: dois lados e o ângulo entre eles.
+  \item \textbf{Lei dos cossenos:} Pitágoras no triângulo da direita, $a^2 = h^2 + (c - b \cos(A))^2$, dá
+        $a^2 = b^2 + c^2 - 2bc \cos(A)$. Serve para achar um lado com dois lados e o ângulo entre eles, ou um ângulo
+        com os três lados: $\cos(A) = \frac{b^2 + c^2 - a^2}{2bc}$.
+  \item \textbf{Heron:} com só os três lados e $s = \frac{a + b + c}{2}$, $S = \sqrt{s(s - a)(s - b)(s - c)}$. Os
+        raios são $R = \frac{abc}{4S}$ e $r = \frac{S}{s}$, e então $S = \frac{abc}{4R} = rs$.
+\end{itemize}
+
+\begin{drawing}
+  \draw[gray] (2,0.654) circle (2.104);
+  \fill[fig_fill] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
+  \draw[thick] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
+  \draw[fig_accent, dashed] (4,0) -- (0,1.308) -- (1.2,2.6);
+  \fill (2,0.654) circle (1.5pt) node[below] {$O$};
+  \draw[fig_highlight, thick] (2,0.654) -- (4,0) node[midway, below] {$R$};
+  \node[left] at (0,0) {$A$}; \node[right] at (4,0) {$B$}; \node[above] at (1.2,2.6) {$C$};
+  \node[fig_accent, left] at (0,1.308) {$A'$}; \node[above right] at (2.6,1.3) {$a$};
+\end{drawing}
+
+\begin{itemize}
+  \item \textbf{Lei dos senos:} $\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} = 2R$. Com $A'$ o ponto
+        oposto a $B$ no círculo, $BA'$ é um diâmetro, o ângulo em $C$ é reto e o ângulo em $A'$ é igual a $A$
+        (enxergam o mesmo arco), então $a = 2R \sin(A)$. Serve para achar lados com dois ângulos e um lado.
+  \item \textbf{Área com um lado e dois ângulos:} $S = \frac{a^2 \sin(B) \sin(C)}{2 \sin(A)}$.
+  \item \textbf{Altura e mediana de $a$:} $h_a = \frac{2S}{a}$ e $m_a = \frac{1}{2}\sqrt{2b^2 + 2c^2 - a^2}$, e com
+        $C = 90^\circ$ vale Pitágoras, $a^2 + b^2 = c^2$.
+  \item \textbf{Centroide:} $G = \frac{A + B + C}{3}$, onde as medianas se cruzam, a $\frac{2}{3}$ de cada vértice.
+  \item \textbf{Ortocentro:} $H = A + B + C - 2O$, com $O$ o circuncentro. $O$, $G$ e $H$ ficam numa reta (de Euler)
+        com $OG : GH = 1 : 2$, e a distância do circuncentro ao incentro é $\sqrt{R^2 - 2Rr}$.
+  \item \textbf{Bissetriz de $A$:} corta $a$ em partes proporcionais a $c$ e $b$ (o lado de $B$ fica com
+        $\frac{ac}{b + c}$), e mede $\frac{2bc \cos(A / 2)}{b + c}$.
+  \item \textbf{Stewart:} um segmento de $A$ até $a$, de tamanho $d$, que divide $a$ em $m$ (do lado de $B$) e $n$ (do
+        lado de $C$) satisfaz $b^2 m + c^2 n = a(d^2 + mn)$. Com $m = n$ sai a mediana.
 \end{itemize}
 
 \subsection*{Funções inversas}

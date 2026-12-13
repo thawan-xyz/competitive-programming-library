@@ -4,6 +4,8 @@
 
 Com $n$ vértices:
 \begin{itemize}
+  \item \textbf{Ângulos:} os internos somam $(n - 2) \cdot 180^\circ$, e os externos somam $360^\circ$
+        se for convexo. No regular, cada interno mede $\frac{(n - 2) \cdot 180^\circ}{n}$.
   \item \textbf{Diagonais:} são $\frac{n(n - 3)}{2}$. Num convexo sem $3$ diagonais passando pelo mesmo ponto, elas se
         cruzam em $\binom{n}{4}$ pontos internos e dividem o polígono em $\binom{n}{4} + \binom{n - 1}{2}$ regiões.
   \item \textbf{Triangulações:} um convexo tem $C_{n-2}$ triangulações ($C$ é Catalan): $1, 2, 5, 14, \dots$ para
@@ -19,23 +21,38 @@ Com $n$ vértices:
 \begin{drawing}
   \fill[fig_fill] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
   \draw[thick] (0:2) -- (60:2) -- (120:2) -- (180:2) -- (240:2) -- (300:2) -- cycle;
-  \fill (0,0) circle (1.5pt);
+  \draw[gray, dashed] (0,0) circle (2);
+  \draw[gray, dashed] (0,0) circle (1.732);
+  \fill[fig_highlight!15] (0,0) -- (0:2) -- (30:1.732) -- cycle;
   \draw[fig_highlight, thick] (0,0) -- (0:2) node[midway, below] {$R$};
   \draw[fig_accent, thick] (0,0) -- (30:1.732) node[midway, above left, inner sep=1pt] {$a$};
-  \draw[fig_extra, very thick] (0:2) -- (60:2) node[midway, right] {$s$};
-  \draw[gray, dashed] (0,0) -- (180:2);
-  \draw[gray, dashed] (0,0) -- (240:2);
-  \draw (180:0.5) arc (180:240:0.5);
-  \node at (210:0.95) {$\frac{2\pi}{n}$};
+  \draw[fig_extra, very thick] (0:2) -- (30:1.732) node[midway, right] {$\frac{s}{2}$};
+  \draw ($(30:1.732) + (210:0.22)$) -- ++(300:0.22) -- ++(30:0.22);
+  \draw (0.6,0) arc (0:30:0.6);
+  \node at (15:0.95) {$\frac{\pi}{n}$};
+  \fill (0,0) circle (1.5pt) node[left] {$O$};
 \end{drawing}
 
-Com $n$ lados de tamanho $s$, $R$ o raio do círculo circunscrito (centro até vértice) e $a$ o apótema (centro até o
-meio de um lado, o raio do inscrito):
+Com $n$ lados de tamanho $s$, $R$ o raio do circunscrito (do centro a um vértice) e $a$ o apótema (do centro ao meio de
+um lado, que é o raio do inscrito). Tudo sai do triângulo retângulo destacado, com ângulo $\frac{\pi}{n}$ no centro:
+$\sin(\frac{\pi}{n}) = \frac{s / 2}{R}$, $\cos(\frac{\pi}{n}) = \frac{a}{R}$, $\tan(\frac{\pi}{n}) = \frac{s / 2}{a}$ e
+$R^2 = a^2 + (\frac{s}{2})^2$.
+
+\smallskip{\centering\renewcommand{\arraystretch}{1.5}
+\fitwidth{\begin{tabular}{c|ccc}
+  & tenho $R$ & tenho $s$ & tenho $a$ \\ \hline
+  $R$ & -- & $\frac{s}{2 \sin(\pi / n)}$ & $\frac{a}{\cos(\pi / n)}$ \\
+  $s$ & $2R \sin(\frac{\pi}{n})$ & -- & $2a \tan(\frac{\pi}{n})$ \\
+  $a$ & $R \cos(\frac{\pi}{n})$ & $\frac{s}{2 \tan(\pi / n)}$ & -- \\
+  área & $\frac{1}{2} n R^2 \sin(\frac{2\pi}{n})$ & $\frac{n s^2}{4 \tan(\pi / n)}$ & $n a^2 \tan(\frac{\pi}{n})$
+\end{tabular}}
+\par}\smallskip
+
+Cada linha da tabela é o que você quer e cada coluna o que você tem: com o lado $s$, $R = \frac{s}{2 \sin(\pi / n)}$.
 \begin{itemize}
-  \item \textbf{Ângulos:} o central é $\frac{2\pi}{n}$ e o interno é $\frac{(n - 2)\pi}{n}$.
-  \item \textbf{Lado e apótema:} $s = 2R \sin(\frac{\pi}{n})$ e $a = R \cos(\frac{\pi}{n}) = \frac{s}{2\tan(\pi / n)}$.
-  \item \textbf{Área:} $\frac{1}{2} n R^2 \sin(\frac{2\pi}{n}) = \frac{1}{2} \cdot \text{perímetro} \cdot a
-        = \frac{n s^2}{4 \tan(\pi / n)}$.
+  \item \textbf{Ângulos:} o central e o externo medem $\frac{2\pi}{n}$, e o interno $\frac{(n - 2)\pi}{n}$.
+  \item \textbf{Perímetro e área:} $P = ns$ e a área também é $\frac{1}{2} P a$.
+  \item \textbf{Diagonais:} a que pula $k$ lados mede $2R \sin(\frac{k\pi}{n})$, e com $k = 1$ é o próprio lado.
   \item \textbf{Vértices:} $p_k = c + R(\cos(\theta + \frac{2\pi k}{n}), \sin(\theta + \frac{2\pi k}{n}))$, com
         centro $c$ e o primeiro vértice no ângulo $\theta$.
 \end{itemize}
@@ -47,78 +64,4 @@ meio de um lado, o raio do inscrito):
   $R$ & $\frac{s}{\sqrt3}$ & $\frac{s}{\sqrt2}$ & $s$ & $\frac{s}{2 \sin(\pi / 8)}$ \\
   $a$ & $\frac{s}{2\sqrt3}$ & $\frac{s}{2}$ & $\frac{\sqrt3}{2} s$ & $\frac{1 + \sqrt2}{2} s$
 \end{tabular}}
-\par}\smallskip
-
-\subsection*{Triângulo}
-
-Com o lado $a$ oposto ao ângulo $A$ (e o mesmo para $b$ e $c$), $S$ a área, $R$ e $r$ os raios do circunscrito e do
-inscrito.
-
-\begin{drawing}
-  \fill[fig_fill] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
-  \draw[thick] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
-  \draw[fig_highlight, dashed, thick] (1.2,2.6) -- (1.2,0) node[midway, right] {$h$};
-  \draw (1.2,0.25) -- (1.45,0.25) -- (1.45,0);
-  \draw (0.5,0) arc (0:65.2:0.5);
-  \node[left] at (0,0) {$A$}; \node[right] at (4,0) {$B$}; \node[above] at (1.2,2.6) {$C$};
-  \node[above left] at (0.6,1.3) {$b$}; \node[above right] at (2.6,1.3) {$a$}; \node[below] at (2.6,0) {$c$};
-  \draw[fig_accent, |-|] (0,-0.55) -- (1.2,-0.55) node[midway, below] {$b \cos(A)$};
-  \draw[fig_extra, |-|] (1.2,-0.55) -- (4,-0.55) node[midway, below] {$c - b \cos(A)$};
-\end{drawing}
-
-\begin{itemize}
-  \item \textbf{Área com seno:} a altura até $c$ é $h = b \sin(A)$, então $S = \frac{1}{2} bc \sin(A)
-        = \frac{1}{2} ab \sin(C) = \frac{1}{2} ac \sin(B)$: dois lados e o ângulo entre eles.
-  \item \textbf{Lei dos cossenos:} Pitágoras no triângulo da direita, $a^2 = h^2 + (c - b \cos(A))^2$, dá
-        $a^2 = b^2 + c^2 - 2bc \cos(A)$. Serve para achar um lado com dois lados e o ângulo entre eles, ou um ângulo
-        com os três lados: $\cos(A) = \frac{b^2 + c^2 - a^2}{2bc}$.
-  \item \textbf{Heron:} com só os três lados e $s = \frac{a + b + c}{2}$, $S = \sqrt{s(s - a)(s - b)(s - c)}$. Os
-        raios são $R = \frac{abc}{4S}$ e $r = \frac{S}{s}$.
-\end{itemize}
-
-\begin{drawing}
-  \draw[gray] (2,0.654) circle (2.104);
-  \fill[fig_fill] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
-  \draw[thick] (0,0) -- (4,0) -- (1.2,2.6) -- cycle;
-  \draw[fig_accent, dashed] (4,0) -- (0,1.308) -- (1.2,2.6);
-  \fill (2,0.654) circle (1.5pt) node[below] {$O$};
-  \draw[fig_highlight, thick] (2,0.654) -- (4,0) node[midway, below] {$R$};
-  \node[left] at (0,0) {$A$}; \node[right] at (4,0) {$B$}; \node[above] at (1.2,2.6) {$C$};
-  \node[fig_accent, left] at (0,1.308) {$A'$}; \node[above right] at (2.6,1.3) {$a$};
-\end{drawing}
-
-\begin{itemize}
-  \item \textbf{Lei dos senos:} $\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)} = 2R$. Com $A'$ o ponto
-        oposto a $B$ no círculo, $BA'$ é um diâmetro, o ângulo em $C$ é reto e o ângulo em $A'$ é igual a $A$
-        (enxergam o mesmo arco), então $a = 2R \sin(A)$. Serve para achar lados com dois ângulos e um lado.
-  \item \textbf{Área com um lado e dois ângulos:} $S = \frac{a^2 \sin(B) \sin(C)}{2 \sin(A)}$.
-  \item \textbf{Centroide:} $G = \frac{A + B + C}{3}$, onde as medianas se cruzam, a $\frac{2}{3}$ de cada vértice.
-  \item \textbf{Ortocentro:} $H = A + B + C - 2O$, com $O$ o circuncentro. $O$, $G$ e $H$ ficam numa reta (de Euler)
-        com $OG : GH = 1 : 2$, e a distância do circuncentro ao incentro é $\sqrt{R^2 - 2Rr}$.
-  \item \textbf{Bissetriz de $A$:} corta $a$ em partes proporcionais a $c$ e $b$ (o lado de $B$ fica com
-        $\frac{ac}{b + c}$), e mede $\frac{2bc \cos(A / 2)}{b + c}$.
-  \item \textbf{Stewart:} um segmento de $A$ até $a$, de tamanho $d$, que divide $a$ em $m$ (do lado de $B$) e $n$ (do
-        lado de $C$) satisfaz $b^2 m + c^2 n = a(d^2 + mn)$. Com $m = n$ sai a mediana.
-\end{itemize}
-
-\subsection*{Quadrilátero}
-
-Com os lados $a, b, c, d$ em ordem, $s$ o semiperímetro e as diagonais $d_1, d_2$:
-\begin{itemize}
-  \item \textbf{Pelas diagonais:} $S = \frac{1}{2} d_1 d_2 \sin(\theta)$, com $\theta$ o ângulo entre elas, se for
-        convexo. O losango é $\frac{d_1 d_2}{2}$.
-  \item \textbf{Trapézio e paralelogramo:} $\frac{(B + b) h}{2}$, e $|\text{cross}(u, v)|$ para o paralelogramo
-        gerado por $u$ e $v$.
-  \item \textbf{Bretschneider:} $S = \sqrt{(s - a)(s - b)(s - c)(s - d) - abcd \cos^2(\frac{A + C}{2})}$, com $A$ e $C$
-        ângulos opostos.
-  \item \textbf{Inscritível} (vértices num círculo): os ângulos opostos somam $\pi$, a área é a de Brahmagupta,
-        $\sqrt{(s - a)(s - b)(s - c)(s - d)}$, que é a maior possível com esses lados, e vale Ptolomeu,
-        $ac + bd = d_1 d_2$.
-  \item \textbf{Circunscritível} (com círculo inscrito): $a + c = b + d$ e $S = rs$.
-\end{itemize}
-
-\subsection*{Arco, setor e segmento}
-
-Num círculo de raio $r$ e ângulo central $\theta$ (em radianos): o arco mede $r\theta$, a corda
-$2r \sin(\frac{\theta}{2})$, o setor (a fatia) tem área $\frac{1}{2} r^2 \theta$ e o segmento (entre a corda e o arco)
-tem área $\frac{1}{2} r^2 (\theta - \sin(\theta))$.
+\par}

@@ -185,3 +185,27 @@ círculos, então \texttt{line(a, b)} é a reta. As externas (azul) deixam os c�
 \texttt{dot(w, v)} $= r_1 - r_2$ nas externas; as internas são a mesma conta trocando $r_2$ por $-r_2$, e o laço em
 \texttt{s} faz as duas. Separados há 4, tangentes por fora 3, se cortando 2, tangentes por dentro 1, um dentro do
 outro 0. Quando os círculos se tocam, os dois pontos do par são iguais e a reta é \texttt{line(a, a + perp(v))}.
+
+\subsection*{Ângulos, arcos e setores}
+
+\begin{drawing}
+  \draw[thick] (0,0) circle (1.6);
+  \coordinate (a) at (-40:1.6); \coordinate (b) at (40:1.6); \coordinate (p) at (180:1.6);
+  \draw[fig_highlight, thick] (a) -- (0,0) -- (b);
+  \draw[fig_accent, thick] (a) -- (p) -- (b);
+  \draw[fig_highlight] (-40:0.35) arc (-40:40:0.35);
+  \draw[fig_accent] (p) ++(-20:0.6) arc (-20:20:0.6);
+  \fill (0,0) circle (1.5pt) node[left] {$O$};
+  \node[fig_highlight] at (0.62,0) {$2\theta$}; \node[fig_accent] at (-0.75,0) {$\theta$};
+  \node[right] at (a) {$A$}; \node[right] at (b) {$B$}; \node[left] at (p) {$P$};
+\end{drawing}
+
+\begin{itemize}
+  \item \textbf{Ângulo inscrito:} um ângulo com vértice $P$ no círculo mede metade do central que enxerga o mesmo
+        arco $AB$. Então todos os inscritos no mesmo arco são iguais, e o que enxerga um diâmetro é reto (Tales).
+  \item \textbf{Tangente:} a reta tangente é perpendicular ao raio no ponto de contato.
+\end{itemize}
+
+Num círculo de raio $r$ e ângulo central $\theta$ (em radianos): o arco mede $r\theta$, a corda
+$2r \sin(\frac{\theta}{2})$, o setor (a fatia) tem área $\frac{1}{2} r^2 \theta$ e o segmento (entre a corda e o arco)
+tem área $\frac{1}{2} r^2 (\theta - \sin(\theta))$.
