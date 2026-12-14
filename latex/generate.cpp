@@ -109,6 +109,7 @@ string mark_names(const string &line, const set<string> &types, bool &block) {
     return res;
 }
 
+set<string> known;
 void print_code(const fs::path &path) {
     auto lines = read_lines(path);
     int unit = 0;
@@ -144,6 +145,14 @@ void print_code(const fs::path &path) {
     bool block = false;
     if (ext == ".cpp") for (auto &[line, h] : out) line = mark_names(line, types, block);
     for (auto &[line, h] : out) line = drop_comment_space(line, ext == ".cpp" ? "//" : "#");
+    // "needs x" in a comment, with x a file of the library, links to it and shows its page
+    for (auto &[line, h] : out) {
+        smatch m;
+        if (regex_search(line, m, regex("needs ([a-z0-9-]+)")) and known.count(m[1])) {
+            string x = m[1];
+            line = m.prefix().str() + "needs (*@\\needlink{" + x + "}@*)" + m.suffix().str();
+        }
+    }
     if (options.find("hashed") == string::npos and ranges::any_of(out, [](auto &p) { return p.first.find("(*@") != string::npos; })) options += (options.empty() ? "" : ", ") + string("style=hashed");
     // a blank line ends the listing and starts another after \codegap, a smaller space than a whole line
     string begin = "\\begin{lstlisting}" + (options.empty() ? "" : "[" + options + "]") + "\n";
@@ -204,6 +213,7 @@ int main(int argc, char **argv) {
     vector<fs::path> cpps;
     for (auto &[name, files] : sections) for (auto &f : files) if (f.path.extension() == ".cpp") cpps.push_back(f.path);
     load_hashes(cpps);
+    for (auto &[name, files] : sections) for (auto &f : files) known.insert(f.name);
 
     // index, a name that repeats in the same folder (like x.tex and x.cpp) appears once, linking to the first
     cout << "\\tocbegin\n";
@@ -228,6 +238,7 @@ int main(int argc, char **argv) {
         auto &[name, files] = sections[s];
         cout << "\\secbar{" << s + 1 << "}{" << escape(name) << "}\n";
         for (auto &f : files) {
+            if (not (&f != &files[0] and f.name == (&f - 1)->name)) cout << "\\label{n:" << f.name << "}";
             cout << "\\filebar{" << ++id << "}{" << escape(f.name) << "}{" << escape(f.folder) << "}\n";
             if (f.path.extension() == ".tex") cout << "\\texfile{" << f.path.string() << "}\n";
             else print_code(f.path);

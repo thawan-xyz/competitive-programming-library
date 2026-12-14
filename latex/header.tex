@@ -274,6 +274,9 @@
   \vskip 0.8pt\nobreak
 }
 
+% "needs x" in a comment: x in black with its page above, a link to the file
+\newcommand{\needlink}[1]{\hyperref[n:#1]{\color{black}#1\raisebox{0.6ex}{\fontsize{4.6pt}{4.6pt}\selectfont\pageref*{n:#1}}}}
+
 \makeatletter
 \newbox\tocbox
 \newbox\tocpart
