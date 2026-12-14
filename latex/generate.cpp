@@ -145,8 +145,13 @@ void print_code(const fs::path &path) {
     if (ext == ".cpp") for (auto &[line, h] : out) line = mark_names(line, types, block);
     for (auto &[line, h] : out) line = drop_comment_space(line, ext == ".cpp" ? "//" : "#");
     if (options.find("hashed") == string::npos and ranges::any_of(out, [](auto &p) { return p.first.find("(*@") != string::npos; })) options += (options.empty() ? "" : ", ") + string("style=hashed");
-    cout << "\\begin{lstlisting}" << (options.empty() ? "" : "[" + options + "]") << "\n";
-    for (auto &[line, h] : out) cout << line << (h.empty() ? "" : "(*@\\codehash{" + h.substr(1, h.size() - 2) + "}@*)") << '\n';
+    // a blank line ends the listing and starts another after \codegap, a smaller space than a whole line
+    string begin = "\\begin{lstlisting}" + (options.empty() ? "" : "[" + options + "]") + "\n";
+    cout << begin;
+    for (auto &[line, h] : out) {
+        if (line.empty()) cout << "\\end{lstlisting}\\codegap\n" << begin;
+        else cout << line << (h.empty() ? "" : "(*@\\codehash{" + h.substr(1, h.size() - 2) + "}@*)") << '\n';
+    }
     cout << "\\end{lstlisting}\n";
 }
 

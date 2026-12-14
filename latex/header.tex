@@ -77,9 +77,11 @@
 \fi
 
 \newcommand{\codesize}{6pt}
+% a blank line of the code becomes this gap, 40% of a line, without allowing a column break there
+\newcommand{\codegap}{\par\nobreak\vspace{2.4pt}\nobreak}
 % generate -compact: for contests with a page limit, code lines and characters closer
 % with -font the lines are a bit farther apart, the letters of JetBrains Mono are taller
-\newcommand{\codeleading}{\ifdefined\compactmode 5.6pt\else\ifdefined\jetbrainsfont 6.6pt\else 6.0pt\fi\fi}
+\newcommand{\codeleading}{\ifdefined\compactmode 5.6pt\else\ifdefined\jetbrainsfont 6.6pt\else 5.7pt\fi\fi}
 \newcommand{\codefont}{\ttfamily\fontsize{\codesize}{\codeleading}\selectfont\lineskiplimit=-\maxdimen}
 
 \lstset{
@@ -355,7 +357,7 @@
 \ifdefined\compactmode
   \tikzset{drawing/.style={scale=0.45, >=stealth, font=\fontsize{6pt}{7pt}\selectfont}}
 \else
-  \tikzset{drawing/.style={scale=0.55, >=stealth, font=\fontsize{6pt}{7pt}\selectfont}}
+  \tikzset{drawing/.style={scale=0.47, >=stealth, font=\fontsize{6pt}{7pt}\selectfont}}
 \fi
 \NewDocumentEnvironment{drawing}{O{}}{\par\smallskip\centering\tikzpicture[drawing, #1]}{\endtikzpicture\par\smallskip}
 
@@ -367,7 +369,7 @@
 \NewDocumentCommand{\texfile}{m}{%
   \begingroup
   \ifdefined\modernmode\renewcommand{\rmdefault}{phv}\else\renewcommand{\rmdefault}{cmrtex}\fi\normalfont
-  \fontsize{6pt}{\ifdefined\compactmode 6.8pt\else 7.2pt\fi}\selectfont
+  \fontsize{6pt}{6.8pt}\selectfont
   \raggedright\sloppy
   \setlength{\parskip}{1pt plus 0.5pt}%
   \setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}%
