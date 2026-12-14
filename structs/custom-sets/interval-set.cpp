@@ -1,58 +1,38 @@
-// Interval Set: maintains disjoint intervals with dynamic active elements count
-// Time: insert/remove O(log N) amortized | contains O(log N) | total O(1) | Space: O(N)
-// Note: discrete=true for [l, r] (r-l+1) | discrete=false for continuous [l, r) (r-l)
+// Interval Set: maintains disjoint intervals, merging the ones that touch, with the count of active elements
+// Time: insert and remove O(log N) amortized | contains O(log N) | Space: O(N)
+// Note: discrete = true for [l, r] (r - l + 1 elements), false for [l, r) (r - l) | s keeps them as [l, r + discrete)
 struct interval_set {
-    int active = 0, off;
+    int total = 0, off;
     set<pair<int, int>> s;
 
     interval_set(bool discrete): off(discrete) {}
 
     void insert(int l, int r) {
-        assert(l < r + off);
-        auto itr = s.lower_bound({l, -inf});
-        if (itr != s.begin() and prev(itr)->second >= l - off) itr--;
-        int nl = l;
-        int nr = r;
-        while (itr != s.end() and itr->first <= r + off) {
-            nl = min(nl, itr->first);
-            nr = max(nr, itr->second);
-            active -= itr->second - itr->first + off;
-            itr = s.erase(itr);
+        r += off;
+        auto it = s.lower_bound({l, l});
+        if (it != s.begin() and prev(it)->second >= l) it--;
+        while (it != s.end() and it->first <= r) {
+            l = min(l, it->first), r = max(r, it->second);
+            total -= it->second - it->first, it = s.erase(it);
         }
-        active += nr - nl + off;
-        s.insert({nl, nr});
+        s.insert({l, r}), total += r - l;
     }
 
     void remove(int l, int r) {
-        assert(l < r + off);
-        auto itr = s.lower_bound({l, -inf});
-        if (itr != s.begin() and prev(itr)->second >= l) itr--;
-        while (itr != s.end() and itr->first <= r) {
-            int cl = itr->first;
-            int cr = itr->second;
-            active -= cr - cl + off;
-            itr = s.erase(itr);
-            if (cl < l) {
-                s.insert({cl, l - off});
-                active += l - cl;
-            }
-            if (cr > r) {
-                s.insert({r + off, cr});
-                active += cr - r;
-            }
+        r += off;
+        auto it = s.lower_bound({l, l});
+        if (it != s.begin() and prev(it)->second > l) it--;
+        while (it != s.end() and it->first < r) {
+            auto [a, b] = *it;
+            total -= b - a, it = s.erase(it);
+            if (a < l) s.insert({a, l}), total += l - a;
+            if (b > r) s.insert({r, b}), total += b - r;
         }
     }
 
     bool contains(int l, int r) {
-        assert(l < r + off);
-        auto itr = s.upper_bound({l, inf});
-        if (itr == s.begin()) return false;
-        itr--;
-        return itr->first <= l and r <= itr->second;
-    }
-
-    int total() {
-        return active;
+        auto it = s.upper_bound({l, inf});
+        return it != s.begin() and prev(it)->second >= r + off;
     }
 };
 
