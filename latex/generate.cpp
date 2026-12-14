@@ -55,6 +55,24 @@ vector<pair<string, string>> read_lines(const fs::path &path) {
     return res;
 }
 
+// removes the space after the start of a comment outside strings and chars, the mark itself is hidden by header.tex,
+// so "// Time: O(n)" is shown as "Time: O(n)"
+string drop_comment_space(string line, const string &mark) {
+    char quote = 0;
+    for (int i = 0; i < line.size(); ++i) {
+        if (quote) {
+            if (line[i] == '\\') ++i;
+            else if (line[i] == quote) quote = 0;
+        } else if (line[i] == '"' or line[i] == '\'') {
+            quote = line[i];
+        } else if (line.compare(i, mark.size(), mark) == 0) {
+            if (i + mark.size() < line.size() and line[i + mark.size()] == ' ') line.erase(i + mark.size(), 1);
+            break;
+        }
+    }
+    return line;
+}
+
 // marks the names of the structs of the file and the names right before a '(', outside comments, strings and chars,
 // for header.tex to color them as types and functions
 string mark_names(const string &line, const set<string> &types, bool &block) {
@@ -115,6 +133,7 @@ void print_code(const fs::path &path) {
 
     // C++ is the default language of header.tex, setting it again would drop its extra keywords and colors
     string ext = path.extension(), options = ext == ".py" ? "language=Python" : ext == ".sh" ? "language=bash" : "";
+    if (not options.empty()) options += ", style=hashcomment";
     if (ranges::any_of(out, [](auto &p) { return not p.second.empty(); })) options += (options.empty() ? "" : ", ") + string("style=hashed");
     // the names after struct or class are the types of the file, like dinic and edge
     set<string> types;
@@ -124,6 +143,7 @@ void print_code(const fs::path &path) {
     }
     bool block = false;
     if (ext == ".cpp") for (auto &[line, h] : out) line = mark_names(line, types, block);
+    for (auto &[line, h] : out) line = drop_comment_space(line, ext == ".cpp" ? "//" : "#");
     if (options.find("hashed") == string::npos and ranges::any_of(out, [](auto &p) { return p.first.find("(*@") != string::npos; })) options += (options.empty() ? "" : ", ") + string("style=hashed");
     cout << "\\begin{lstlisting}" << (options.empty() ? "" : "[" + options + "]") << "\n";
     for (auto &[line, h] : out) cout << line << (h.empty() ? "" : "(*@\\codehash{" + h.substr(1, h.size() - 2) + "}@*)") << '\n';

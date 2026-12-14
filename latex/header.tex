@@ -91,6 +91,9 @@
   tabsize=2,
   basicstyle=\codefont,
   commentstyle=\color{code_comment},
+  % comments without the marks: // stops being a comment and becomes a delimiter that is not printed
+  deletecomment=[l]{//},
+  moredelim=[il][\color{code_comment}]{//},
   keywordstyle=\color{code_keyword},
   keywordstyle=[2]\color{code_type},
   keywordstyle=[3]\color{code_control},
@@ -121,6 +124,8 @@
 
 % block hash from extra/hash.py, at the right of the line that closes the block
 \lstdefinestyle{hashed}{escapeinside={(*@}{@*)}}
+% comments of .py and .sh without the #, as the // of C++
+\lstdefinestyle{hashcomment}{deletecomment=[l]\#, moredelim=[il][\color{code_comment}]\#}
 % function names marked by generate, each letter in a column of the listing so the text stays aligned
 \makeatletter
 \newcommand{\fn}[1]{{\color{code_function}\@tfor\fn@char:=#1\do{\makebox[\lst@width]{\fn@char}}}}
