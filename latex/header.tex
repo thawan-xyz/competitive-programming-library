@@ -124,6 +124,12 @@
   \ifdefined\compactmode\lstset{basewidth=0.53em}\fi
 \fi
 
+% indentation guides: each 2 spaces of the code become a thin gray line at the left of the level
+\makeatletter
+\newcommand{\guide}{\makebox[2\lst@width][l]{\color{black!18}\vrule width 0.3pt height 5.2pt depth 1.3pt}}
+\lstset{literate={\ \ }{{\guide}}2}
+\makeatother
+
 % block hash from extra/hash.py, at the right of the line that closes the block
 \lstdefinestyle{hashed}{escapeinside={(*@}{@*)}}
 % comments of .py and .sh without the #, as the // of C++
@@ -273,9 +279,6 @@
     {#2\hfill{\mdseries\tiny\color{black!60}#3}}%
   \vskip 0.8pt\nobreak
 }
-
-% "needs x" in a comment: x in black with its page above, a link to the file
-\newcommand{\needlink}[1]{\hyperref[n:#1]{\color{black}#1\raisebox{0.6ex}{\fontsize{4.6pt}{4.6pt}\selectfont\pageref*{n:#1}}}}
 
 \makeatletter
 \newbox\tocbox
