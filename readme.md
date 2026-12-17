@@ -11,8 +11,7 @@ Algorithms, data structures and theory for competitive programming, organized by
 | `extra/` | General techniques that do not fit a single topic |
 | `geometry/` | Computational geometry |
 | `graph/` | Graphs and trees |
-| `math/` | General mathematics, transforms and algebra |
-| `number-theory/` | Number theory and modular arithmetic |
+| `math/` | Mathematics: number theory, modular arithmetic, transforms and algebra |
 | `square-root/` | Square root decomposition techniques |
 | `string/` | String algorithms and data structures |
 | `structs/` | Data structures |
