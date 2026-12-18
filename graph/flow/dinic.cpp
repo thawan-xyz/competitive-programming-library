@@ -3,6 +3,7 @@
 // Note: after flow, source_side(a) = a is on the s side of a min cut
 // Note: saturated_edges = inserted edges a -> b that are full
 struct dinic {
+    static constexpr int inf = 1e18;
     struct edge { int b, c, i; bool o; };
 
     vector<vector<edge>> g;

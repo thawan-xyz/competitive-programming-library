@@ -1,17 +1,22 @@
 // Hungarian Algorithm: minimum weight bipartite matching
 // Time: O(N^2 * M) | Space: O(N + M)
-// Note: computes min cost assignment | negate input matrix for max | answer[i] = column of row i, -1 if unmatched
+// Note: min cost assignment, negate the matrix for max
+// Note: answer[i] = column of row i, -1 if unmatched
 pair<int, vector<int>> hungarian(const vector<vector<int>> &g) {
+    const int inf = 1e18;
     int n = g.size(), m = g[0].size();
     if (n > m) {
         vector<vector<int>> t(m, vector<int>(n));
-        for (int i = 0; i < n; ++i) for (int j = 0; j < m; ++j) t[j][i] = g[i][j];
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < m; ++j) t[j][i] = g[i][j];
+        }
         auto [cost, col] = hungarian(t);
         vector<int> row(n, -1);
         for (int j = 0; j < m; ++j) row[col[j]] = j;
         return {cost, row};
     }
-    vector<int> pot_row(n + 1), pot_col(m + 1), match(m + 1), prev_col(m + 1);
+    vector<int> pot_row(n + 1), pot_col(m + 1);
+    vector<int> match(m + 1), prev_col(m + 1);
     for (int i = 1; i <= n; ++i) {
         match[0] = i;
         int col = 0;
@@ -31,9 +36,13 @@ pair<int, vector<int>> hungarian(const vector<vector<int>> &g) {
             }
             col = next_col;
         } while (match[col] != 0);
-        while (col != 0) match[col] = match[prev_col[col]], col = prev_col[col];
+        while (col != 0) {
+            match[col] = match[prev_col[col]], col = prev_col[col];
+        }
     }
     vector<int> answer(n, -1);
-    for (int j = 1; j <= m; ++j) if (match[j] != 0) answer[match[j] - 1] = j - 1;
+    for (int j = 1; j <= m; ++j) {
+        if (match[j] != 0) answer[match[j] - 1] = j - 1;
+    }
     return {-pot_col[0], answer};
 }

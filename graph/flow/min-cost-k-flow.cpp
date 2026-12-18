@@ -3,6 +3,7 @@
 // Note: cost_flow returns {cost, flow}, {-1, -1} on a negative cycle
 // Note: with no negative cost, start h with zeros instead of spfa
 struct min_cost_k_flow {
+    static constexpr int inf = 1e18;
     struct edge { int b, i, w, c; bool o; };
 
     int n;

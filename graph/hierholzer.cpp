@@ -2,7 +2,7 @@
 // Time: O(V + E) | Space: O(V + E)
 // Note: g[a] has {b, id}, ids from 0, undirected edges in both lists
 // Note: returns the vertices of the walk, or {} if it misses an edge
-vector<int> hierholzer(auto &g, int s) {
+vector<int> hierholzer(vector<vector<pair<int, int>>> &g, int s) {
     int m = 0;
     for (auto &v : g) for (auto [b, id] : v) m = max(m, id + 1);
     vector<bool> used(m);
@@ -24,7 +24,7 @@ vector<int> hierholzer(auto &g, int s) {
 // Eulerian Path: uses every edge exactly once, from s to t
 // Time: O(V + E) | Space: O(V + E) | needs hierholzer
 // Note: s or t = -1 means any | undirected if every id appears twice
-vector<int> eulerian_path(auto &g, int s = -1, int t = -1) {
+vector<int> eulerian_path(vector<vector<pair<int, int>>> &g, int s = -1, int t = -1) {
     int n = g.size(), first = 0, m = 0, k = 0;
     vector<int> d(n), odd;
     for (auto &v : g) for (auto [b, id] : v) m = max(m, id + 1), k++;
@@ -51,7 +51,7 @@ vector<int> eulerian_path(auto &g, int s = -1, int t = -1) {
 
 // Eulerian Circuit: an eulerian path that ends where it starts
 // Time: O(V + E) | Space: O(V + E) | needs eulerian_path
-vector<int> eulerian_circuit(auto &g, int s = -1) {
+vector<int> eulerian_circuit(vector<vector<pair<int, int>>> &g, int s = -1) {
     vector<int> p = eulerian_path(g, s, s);
     return p.size() and p[0] == p.back() ? p : vector<int>();
 }
