@@ -1,6 +1,6 @@
 // Line Container: dynamic convex hull trick for maximum
 // Time: insert/query O(log N) | Space: O(N)
-// Note: computes max(ax + b) | change '<' to '>' in line operator for min
+// Note: for min, change '<' to '>' in the first operator of line
 struct line {
     mutable int a, b, last;
 
@@ -14,6 +14,8 @@ struct line {
 };
 
 struct line_container : multiset<line, less<>> {
+    static constexpr int inf = 2e18;
+
     int floor(int n, int d) {
         return n / d - ((n ^ d) < 0 and n % d != 0);
     }
@@ -26,10 +28,17 @@ struct line_container : multiset<line, less<>> {
     }
 
     void insert(int a, int b) {
-        auto curr = multiset::insert({a, b, 0}), after = next(curr), before = curr;
-        while (intersect(curr, after)) after = erase(after);
-        if (before != begin() and intersect(--before, curr)) intersect(before, curr = erase(curr));
-        while ((curr = before) != begin() and (--before)->last >= curr->last) intersect(before, erase(curr));
+        auto cur = multiset::insert({a, b, 0});
+        auto after = next(cur), before = cur;
+        while (intersect(cur, after)) after = erase(after);
+        if (before != begin() and intersect(--before, cur)) {
+            intersect(before, cur = erase(cur));
+        }
+        while (before != begin()) {
+            cur = before--;
+            if (before->last < cur->last) break;
+            intersect(before, erase(cur));
+        }
     }
 
     int query(int x) {

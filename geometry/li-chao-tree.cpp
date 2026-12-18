@@ -2,6 +2,8 @@
 // Time: O(log U) line and query, O(log^2 U) segment | Space: O(N log U)
 // Note: for min, insert (-a, -b) and take -query(x)
 struct li_chao_tree {
+    static constexpr int inf = 2e18;
+
     struct line {
         int a, b;
 
