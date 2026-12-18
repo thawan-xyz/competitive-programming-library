@@ -3,12 +3,12 @@
 // Note: a tree is its root, 0 is the empty tree
 // Note: merge(a, b) returns the union and reuses the nodes of a and b
 // Note: + joins children, merges leaves and applies updates
-// Note: node() must be the identity | kth needs sum = count
+// Note: node() must be the identity | kth uses cnt as the count
 struct merge_segment_tree {
     struct node {
-        int sum = 0;
+        int cnt = 0;
 
-        node operator+(const node &o) const { return {sum + o.sum}; }
+        node operator+(const node &o) const { return {cnt + o.cnt}; }
     };
 
     int low, high;
@@ -50,7 +50,7 @@ struct merge_segment_tree {
     int kth(int p, int k) {
         int l = low, r = high;
         while (l < r) {
-            int m = l + (r - l) / 2, c = t[left[p]].sum;
+            int m = l + (r - l) / 2, c = t[left[p]].cnt;
             if (k < c) p = left[p], r = m;
             else k -= c, p = right[p], l = m + 1;
         }
