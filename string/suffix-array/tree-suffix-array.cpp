@@ -67,8 +67,8 @@ struct tree_suffix_array {
             }
             return 0;
         };
-        int l = partition_point(suf.begin(), suf.end(), [&](int i) {return cmp(i) < 0;}) - suf.begin();
-        int r = partition_point(suf.begin() + l, suf.end(), [&](int i) {return cmp(i) == 0;}) - suf.begin();
+        int l = partition_point(suf.begin(), suf.end(), [&](int i) { return cmp(i) < 0; }) - suf.begin();
+        int r = partition_point(suf.begin() + l, suf.end(), [&](int i) { return cmp(i) == 0; }) - suf.begin();
         return {l, r};
     }
 

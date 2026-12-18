@@ -47,7 +47,7 @@ struct suffix_automaton {
 
     void count_occurrences() {
         vector<int> ord(tree.size() - 2); iota(ord.begin(), ord.end(), 2);
-        sort(ord.rbegin(), ord.rend(), [&](int i, int j) {return tree[i].len < tree[j].len;});
+        sort(ord.rbegin(), ord.rend(), [&](int i, int j) { return tree[i].len < tree[j].len; });
         for (int i : ord) {
             tree[tree[i].link].cnt += tree[i].cnt;
         }

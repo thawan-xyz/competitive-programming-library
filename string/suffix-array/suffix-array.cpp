@@ -44,9 +44,9 @@ struct suffix_array {
     }
 
     array<int, 2> search(const string &t) {
-        auto cmp = [&](int i) {return s.compare(i, t.size(), t);};
-        int l = partition_point(suf.begin(), suf.end(), [&](int i) {return cmp(i) < 0;}) - suf.begin();
-        int r = partition_point(suf.begin() + l, suf.end(), [&](int i) {return cmp(i) == 0;}) - suf.begin();
+        auto cmp = [&](int i) { return s.compare(i, t.size(), t); };
+        int l = partition_point(suf.begin(), suf.end(), [&](int i) { return cmp(i) < 0; }) - suf.begin();
+        int r = partition_point(suf.begin() + l, suf.end(), [&](int i) { return cmp(i) == 0; }) - suf.begin();
         return {l, r};
     }
 
@@ -67,7 +67,7 @@ struct suffix_array {
         while (true) {
             if (n - suf[l] == len) l++;
             char c = s[suf[l] + len];
-            int m = partition_point(suf.begin() + l, suf.begin() + r, [&](int i) {return s[i + len] <= c;}) - suf.begin();
+            int m = partition_point(suf.begin() + l, suf.begin() + r, [&](int i) { return s[i + len] <= c; }) - suf.begin();
             int cnt = pre[m] - pre[l] - (m - l) * len;
             if (k >= cnt) {
                 k -= cnt, l = m;
