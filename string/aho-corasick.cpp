@@ -5,48 +5,45 @@ struct aho_corasick {
         array<int, 26> next = {};
     };
 
-    vector<node> tree = {node()};
+    vector<node> t = {node()};
     vector<int> order;
 
     int insert(const string &s) {
         int a = 0;
         for (char h : s) {
             int c = h - 'a';
-            if (tree[a].next[c] == 0) {
-                tree[a].next[c] = tree.size();
-                tree.emplace_back();
+            if (t[a].next[c] == 0) {
+                t[a].next[c] = t.size(), t.emplace_back();
             }
-            a = tree[a].next[c];
+            a = t[a].next[c];
         }
-        tree[a].end++;
+        t[a].end++;
         return a;
     }
 
     void build() {
         order = {0};
         for (int i = 0; i < order.size(); ++i) {
-            int a = order[i], f = tree[a].fail;
-            tree[a].exit = (tree[f].end > 0) ? f : tree[f].exit;
+            int a = order[i], f = t[a].fail;
+            t[a].exit = (t[f].end > 0) ? f : t[f].exit;
             for (int c = 0; c < 26; ++c) {
-                int b = tree[a].next[c];
+                int b = t[a].next[c];
                 if (b == 0) {
-                    tree[a].next[c] = tree[f].next[c];
+                    t[a].next[c] = t[f].next[c];
                 } else {
-                    tree[b].fail = (a == 0) ? 0 : tree[f].next[c];
-                    tree[b].len = tree[a].len + 1;
-                    order.push_back(b);
+                    t[b].fail = (a == 0) ? 0 : t[f].next[c];
+                    t[b].len = t[a].len + 1, order.push_back(b);
                 }
             }
         }
     }
 
-    vector<array<int, 2>> match(const string &t) {
+    vector<array<int, 2>> match(const string &s) {
         vector<array<int, 2>> p;
-        int a = 0;
-        for (int i = 0; i < t.size(); ++i) {
-            a = tree[a].next[t[i] - 'a'];
-            for (int b = a; b != 0; b = tree[b].exit) {
-                if (tree[b].end > 0) p.push_back({i - tree[b].len + 1, b});
+        for (int i = 0, a = 0; i < s.size(); ++i) {
+            a = t[a].next[s[i] - 'a'];
+            for (int b = a; b != 0; b = t[b].exit) {
+                if (t[b].end > 0) p.push_back({i - t[b].len + 1, b});
             }
         }
         return p;
