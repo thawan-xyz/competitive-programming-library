@@ -4,7 +4,7 @@
 struct sparse_table {
     vector<vector<int>> t;
 
-    static int merge(int x, int y) { return gcd(x, y); }
+    int merge(int x, int y) { return gcd(x, y); }
 
     sparse_table(const vector<int> &a): t(1, a) {
         for (int k = 1; (1 << k) <= a.size(); ++k) {

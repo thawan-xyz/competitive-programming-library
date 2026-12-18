@@ -1,24 +1,34 @@
-// Sparse Table 2D: rectangle queries on a static matrix, for an idempotent merge like min, max, gcd, and, or
-// Time: O(N M log N log M) build, O(1) query | Space: O(N M log N log M)
-// Note: requires sparse_table, whose merge is used | query(r1, c1, r2, c2) covers rows [r1, r2] and columns [c1, c2]
+// Sparse Table 2D: static rectangle queries, idempotent merge
+// Time: O(N M log N log M) build, O(1) query | Space: the same
+// Note: query(r1, c1, r2, c2) covers rows [r1, r2], columns [c1, c2]
 struct sparse_table_2d {
-    vector<vector<sparse_table>> table;
+    vector<vector<vector<vector<int>>>> t;
 
-    sparse_table_2d(vector<vector<int>> &a): table(1) {
-        for (auto &row : a) table[0].emplace_back(row);
-        for (int k = 1; (1 << k) <= a.size(); ++k) {
-            table.emplace_back();
-            for (int i = 0; i + (1 << k) <= a.size(); ++i) {
-                vector<int> row = table[k - 1][i].table[0];
-                auto &other = table[k - 1][i + (1 << (k - 1))].table[0];
-                for (int j = 0; j < row.size(); ++j) row[j] = sparse_table::merge(row[j], other[j]);
-                table[k].emplace_back(row);
+    int merge(int x, int y) { return gcd(x, y); }
+
+    sparse_table_2d(const vector<vector<int>> &a) {
+        int n = a.size(), m = a[0].size();
+        int ln = __lg(n) + 1, lm = __lg(m) + 1;
+        t.assign(ln, vector(lm, a));
+        for (int x = 0; x < ln; ++x) {
+            for (int y = 0; y < lm; ++y) {
+                if (x == 0 and y == 0) continue;
+                auto &s = t[x][y], &p = x ? t[x - 1][y] : t[x][y - 1];
+                int dx = x ? 1 << (x - 1) : 0, dy = x ? 0 : 1 << (y - 1);
+                for (int i = 0; i + (1 << x) <= n; ++i) {
+                    for (int j = 0; j + (1 << y) <= m; ++j) {
+                        s[i][j] = merge(p[i][j], p[i + dx][j + dy]);
+                    }
+                }
             }
         }
     }
 
     int query(int r1, int c1, int r2, int c2) {
-        int k = __lg(r2 - r1 + 1);
-        return sparse_table::merge(table[k][r1].query(c1, c2), table[k][r2 - (1 << k) + 1].query(c1, c2));
+        int x = __lg(r2 - r1 + 1), y = __lg(c2 - c1 + 1);
+        r2 -= (1 << x) - 1, c2 -= (1 << y) - 1;
+        auto &s = t[x][y];
+        int top = merge(s[r1][c1], s[r1][c2]);
+        return merge(top, merge(s[r2][c1], s[r2][c2]));
     }
 };

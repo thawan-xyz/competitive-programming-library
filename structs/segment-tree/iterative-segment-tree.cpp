@@ -3,7 +3,7 @@ struct segment_tree {
     int n;
     vector<int> t;
 
-    static int merge(int l, int r) { return l + r; }
+    int merge(int l, int r) { return l + r; }
 
     segment_tree(int s): n(__bit_ceil(s)), t(2 * n, e) {}
 
