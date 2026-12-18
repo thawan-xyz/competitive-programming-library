@@ -32,7 +32,7 @@ Code files start with a three-line header, at most 120 characters per line:
 // Note: dependencies, usage conventions and remarks
 ```
 
-The code compiles with and without `#define int long long`, and assumes the names `inf`, `mod`, `rng` and `int128` from the template where used.
+The code compiles with and without `#define int long long`.
 
 ## Notebook
 
