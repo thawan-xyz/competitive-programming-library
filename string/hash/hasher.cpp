@@ -1,34 +1,36 @@
 const int mod = (1LL << 61) - 1;
-const int128 base = uniform_int_distribution<int>(256, mod - 1)(rng);
+using mint = mod_int<mod>;
+const mint base = uniform_int_distribution<int>(256, mod - 1)(rng);
 
 struct info {
-    int len = 0, norm = 0, rev = 0;
-    int128 pow = 1;
+    int len = 0;
+    mint norm = 0, rev = 0, pow = 1;
 
     bool operator==(const info &o) const {
-        return len == o.len and norm == o.norm;
+        return len == o.len and norm.v == o.norm.v;
+    }
+
+    info operator+(const info &o) const {
+        mint h = norm * o.pow + o.norm, r = o.rev * pow + rev;
+        return {len + o.len, h, r, pow * o.pow};
     }
 };
 
 struct hasher {
-    int n;
-    vector<int> pre, suf;
-    vector<int128> pows;
+    vector<mint> pre, suf, pows;
 
-    hasher(const string &s): n(s.size()), pre(n + 1), suf(n + 1), pows(n + 1, 1) {
+    hasher(const string &s) {
+        int n = s.size();
+        pre.assign(n + 1, 0), suf.assign(n + 1, 0), pows.assign(n + 1, 1);
         for (int i = 0; i < n; ++i) {
-            pre[i + 1] = (pre[i] * base + s[i]) % mod;
-            pows[i + 1] = pows[i] * base % mod;
+            pre[i + 1] = pre[i] * base + s[i];
+            suf[n - 1 - i] = suf[n - i] * base + s[n - 1 - i];
+            pows[i + 1] = pows[i] * base;
         }
-        for (int i = n - 1; i >= 0; --i) suf[i] = (suf[i + 1] * base + s[i]) % mod;
     }
 
     info query(int l, int r) {
-        info h;
-        h.len = r - l + 1;
-        h.pow = pows[h.len];
-        h.norm = (pre[r + 1] - pre[l] * h.pow % mod + mod) % mod;
-        h.rev = (suf[l] - suf[r + 1] * h.pow % mod + mod) % mod;
-        return h;
+        mint p = pows[r - l + 1];
+        return {r - l + 1, pre[r + 1] - pre[l] * p, suf[l] - suf[r + 1] * p, p};
     }
 };
