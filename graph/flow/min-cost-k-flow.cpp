@@ -1,9 +1,10 @@
 // Min Cost K-Flow: up to k units from s to t with minimum total cost
 // Time: O(F E log V) | Space: O(V + E) | needs spfa
-// Note: cost_flow returns {flow, cost}, {-1, -1} on a negative cycle
+// Note: cost_flow returns {cost, flow}, {-1, -1} on a negative cycle
 // Note: with no negative cost, start h with zeros instead of spfa
 struct min_cost_k_flow {
     struct edge { int b, i, w, c; bool o; };
+
     int n;
     vector<vector<edge>> g;
     vector<int> d, h, p, e;
