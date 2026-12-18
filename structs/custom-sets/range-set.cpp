@@ -10,26 +10,25 @@ struct range_set {
     uint from(int i) { return ~0ULL << (i & 63); }
     uint until(int i) { return ~0ULL >> (63 - (i & 63)); }
 
-    void each(int l, int r, auto f) {
-        for (int k = l >> 6; k <= r >> 6; ++k) {
-            uint m = ~0ULL;
-            if (k == l >> 6) m &= from(l);
-            if (k == r >> 6) m &= until(r);
-            f(k, m);
-        }
+    uint mask(int k, int l, int r) {
+        uint m = ~0ULL;
+        if (k == l >> 6) m &= from(l);
+        if (k == r >> 6) m &= until(r);
+        return m;
     }
 
     void update(int l, int r, bool on) {
-        each(l, r, [&](int k, uint m) {
+        for (int k = l >> 6; k <= r >> 6; ++k) {
+            uint m = mask(k, l, r);
             d[k] = on ? d[k] | m : d[k] & ~m;
-        });
+        }
     }
 
     int count(int l, int r) {
         int c = 0;
-        each(l, r, [&](int k, uint m) {
-            c += __builtin_popcountll(d[k] & m);
-        });
+        for (int k = l >> 6; k <= r >> 6; ++k) {
+            c += __builtin_popcountll(d[k] & mask(k, l, r));
+        }
         return c;
     }
 
