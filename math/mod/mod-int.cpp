@@ -4,14 +4,14 @@
 template<int mod> struct mod_int {
     int v;
     
-    mod_int(int x = 0) : v(x % mod) {if (v < 0) v += mod;}
+    mod_int(int x = 0) : v(x % mod) { if (v < 0) v += mod; }
     
-    mod_int operator+(mod_int o) const {if ((o.v += v) >= mod) o.v -= mod; return o;}
-    mod_int operator-(mod_int o) const {if ((o.v = v - o.v) < 0) o.v += mod; return o;}
-    mod_int operator*(mod_int o) const {o.v = v * o.v % mod; return o;}
-    mod_int operator/(mod_int o) const {return *this * o.inv();}
+    mod_int operator+(mod_int o) const { if ((o.v += v) >= mod) o.v -= mod; return o; }
+    mod_int operator-(mod_int o) const { if ((o.v = v - o.v) < 0) o.v += mod; return o; }
+    mod_int operator*(mod_int o) const { o.v = v * o.v % mod; return o; }
+    mod_int operator/(mod_int o) const { return *this * o.inv(); }
     
-    mod_int inv() const {return pow(mod - 2);}
+    mod_int inv() const { return pow(mod - 2); }
     
     mod_int pow(int e) const {
         mod_int r = 1, a = *this;
