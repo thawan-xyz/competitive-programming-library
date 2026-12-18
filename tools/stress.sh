@@ -20,7 +20,7 @@
 #
 #   int main(int argc, char *argv[]) {
 #       mt19937 rng(atoi(argv[1]));
-#       auto rand = [&](int l, int r) {return uniform_int_distribution<int>(l, r)(rng);};
+#       auto rand = [&](int l, int r) { return uniform_int_distribution<int>(l, r)(rng); };
 #       int n = rand(1, 8);
 #       cout << n << '\n';
 #       for (int i = 0; i < n; ++i) cout << rand(-10, 10) << ' ';
@@ -29,5 +29,5 @@ for i in {1..1000}; do
     ./gen $i > in
     ./main < in > a
     ./brute < in > b
-    diff -w a b > /dev/null || {echo $i; cat in; break;}
+    diff -w a b > /dev/null || { echo $i; cat in; break; }
 done
