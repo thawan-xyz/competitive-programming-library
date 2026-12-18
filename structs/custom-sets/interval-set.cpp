@@ -1,7 +1,11 @@
-// Interval Set: maintains disjoint intervals, merging the ones that touch, with the count of active elements
-// Time: insert and remove O(log N) amortized | contains O(log N) | Space: O(N)
-// Note: discrete = true for [l, r] (r - l + 1 elements), false for [l, r) (r - l) | s keeps them as [l, r + discrete)
+// Interval Set: disjoint intervals, merging the ones that touch
+// Time: O(log N) amortized per operation | Space: O(N)
+// Note: total = number of elements covered by the intervals
+// Note: discrete = true for [l, r], false for [l, r)
+// Note: s keeps them as [l, r + discrete)
 struct interval_set {
+    static constexpr int inf = 2e18;
+
     int total = 0, off;
     set<pair<int, int>> s;
 
@@ -36,20 +40,18 @@ struct interval_set {
     }
 };
 
-// Color Set: disjoint intervals [l, r], each with a color, painting a range and returning what was there before, with lazy moves of all positions
-// Time: paint and erase O(log N) amortized | contains and color O(log N) | shift and flip O(1) | Space: O(N)
-// Note: real position = sign * stored + offset | shift(k) = x -> x + k, flip(c) = x -> c - x (flip(l + r) mirrors [l, r])
+// Color Set: disjoint intervals [l, r], each one with a color
+// Time: O(log N) amortized, shift and flip O(1) | Space: O(N)
+// Note: paint and erase return the intervals that were there before
+// Note: shift(k) moves x -> x + k, flip(c) moves x -> c - x
+// Note: flip(l + r) mirrors [l, r] | real x = sign * stored + offset
 struct color_set {
-    struct node {
-        int l, r, color;
-    };
+    struct node { int l, r, color; };
 
     map<int, node> s;
     int sign = 1, offset = 0;
 
-    int stored(int x) {
-        return sign * (x - offset);
-    }
+    int stored(int x) { return sign * (x - offset); }
 
     node real(node a) {
         int l = sign * a.l + offset, r = sign * a.r + offset;
@@ -74,7 +76,9 @@ struct color_set {
         split(a), split(b + 1);
         vector<node> removed;
         auto first = s.lower_bound(a), last = s.lower_bound(b + 1);
-        for (auto it = first; it != last; ++it) removed.push_back(real(it->second));
+        for (auto it = first; it != last; ++it) {
+            removed.push_back(real(it->second));
+        }
         s.erase(first, last);
         if (sign == -1) reverse(removed.begin(), removed.end());
         return removed;
@@ -97,11 +101,6 @@ struct color_set {
         return prev(s.upper_bound(stored(x)))->second.color;
     }
 
-    void shift(int k) {
-        offset += k;
-    }
-
-    void flip(int c) {
-        sign = -sign, offset = c - offset;
-    }
+    void shift(int k) { offset += k; }
+    void flip(int c) { sign = -sign, offset = c - offset; }
 };
