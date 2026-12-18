@@ -5,9 +5,9 @@ struct sqrt_decomposition {
     int n, m;
     vector<int> arr, sum, lazy;
 
-    int first(int b) {return b * m;}
+    int first(int b) { return b * m; }
 
-    int last(int b) {return min(n, b * m + m) - 1;}
+    int last(int b) { return min(n, b * m + m) - 1; }
 
     sqrt_decomposition(const vector<int> &arr): n(arr.size()), m(max<int>(1, sqrt(n))), arr(arr) {
         sum.assign((n + m - 1) / m, 0);
