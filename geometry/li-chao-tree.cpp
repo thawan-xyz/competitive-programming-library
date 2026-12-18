@@ -27,10 +27,10 @@ struct li_chao_tree {
         auto down = [&](auto &self, line f, int p, int l, int r) -> int {
             if (p == 0) p = make();
             int m = l + (r - l) / 2;
-            bool is_l = f(l) > t[p].f(l), is_m = f(m) > t[p].f(m);
-            if (is_m) swap(f, t[p].f);
+            bool left = f(l) > t[p].f(l), middle = f(m) > t[p].f(m);
+            if (middle) swap(f, t[p].f);
             if (l == r) return p;
-            if (is_l != is_m) t[p].l = self(self, f, t[p].l, l, m);
+            if (left != middle) t[p].l = self(self, f, t[p].l, l, m);
             else t[p].r = self(self, f, t[p].r, m + 1, r);
             return p;
         };
