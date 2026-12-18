@@ -1,31 +1,23 @@
 struct bit {
     int n;
-    vector<int> tree;
+    vector<int> t;
 
-    int lsb(int i) {
-        return i & -i;
-    }
-
-    bit(int n): n(n), tree(n + 1) {}
+    bit(int n): n(n), t(n + 1) {}
 
     void update(int i, int x) {
-        for (i += 1; i <= n; i += lsb(i)) tree[i] += x;
+        for (i++; i <= n; i += i & -i) t[i] += x;
     }
 
     int prefix(int i) {
         int s = 0;
-        for (i += 1; i > 0; i -= lsb(i)) s += tree[i];
+        for (i++; i > 0; i -= i & -i) s += t[i];
         return s;
-    }
-
-    int query(int i, int j) {
-        return prefix(j) - prefix(i - 1);
     }
 
     int kth(int k) {
         int i = 0;
-        for (int s = 1 << __lg(n); s > 0; s >>= 1) {
-            if (i + s <= n and tree[i + s] <= k) i += s, k -= tree[i];
+        for (int s = 1 << __lg(n); s > 0; s /= 2) {
+            if (i + s <= n and t[i + s] <= k) i += s, k -= t[i];
         }
         return i;
     }

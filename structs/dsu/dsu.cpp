@@ -1,21 +1,14 @@
 struct dsu {
-    vector<int> p, s;
+    vector<int> p;
 
-    dsu(int n): p(n), s(n, 1) {
-        iota(p.begin(), p.end(), 0);
-    }
+    dsu(int n): p(n, -1) {}
 
-    int find(int a) {
-        if (p[a] == a) return a;
-        return p[a] = find(p[a]);
-    }
+    int find(int a) { return p[a] < 0 ? a : p[a] = find(p[a]); }
+    int size(int a) { return -p[find(a)]; }
 
-    void unite(int a, int b) {
-        a = find(a);
-        b = find(b);
-        if (a == b) return;
-        if (s[a] < s[b]) swap(a, b);
-        p[b] = a;
-        s[a] += s[b];
+    bool unite(int a, int b) {
+        if ((a = find(a)) == (b = find(b))) return false;
+        if (p[a] > p[b]) swap(a, b);
+        return p[a] += p[b], p[b] = a, true;
     }
 };
