@@ -32,7 +32,7 @@ Code files start with a three-line header, at most 120 characters per line:
 // Note: dependencies, usage conventions and remarks
 ```
 
-The code compiles with and without `#define int long long`.
+The code assumes `#define int long long` and `#define float double`.
 
 ## Notebook
 
