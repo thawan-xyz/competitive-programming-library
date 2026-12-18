@@ -1,46 +1,36 @@
-// Heavy-Light Decomposition: splits a path into O(log N) ranges of positions for an external structure
+// Heavy-Light Decomposition: splits a path into O(log N) id ranges
 // Time: O(N) build, O(log N) per path | Space: O(N)
-// Usage: hld h(g, false) values on vertices, hld h(g, true) values on edges | vertex v is at h.id[v], edge u-v at h.edge(u, v)
+// Usage: hld h(g, false) values on vertices, hld h(g, true) on edges
+// Note: vertex v is at h.id[v], edge u - v at h.edge(u, v)
 struct hld {
-    int t;
     bool e;
     vector<int> p, h, s, id;
 
-    hld(vector<vector<int>> &g, bool e): t(0), e(e) {
-        int n = g.size();
-        p.resize(n);
-        h.resize(n);
-        s.resize(n);
-        id.resize(n);
-        for (int i = 0; i < n; ++i) if (s[i] == 0) {
-            p[i] = h[i] = i;
-            dfs(i, g);
-            decompose(i, g);
-        }
-    }
-
-    void dfs(int a, vector<vector<int>> &g) {
-        s[a] = 1;
-        for (int &b : g[a]) if (b != p[a]) {
-            p[b] = a;
-            dfs(b, g);
-            s[a] += s[b];
-            if (g[a][0] == p[a] or s[b] > s[g[a][0]]) {
-                swap(b, g[a][0]);
+    hld(vector<vector<int>> &g, bool e): e(e) {
+        int n = g.size(), t = 0;
+        p = h = s = id = vector<int>(n);
+        auto dfs = [&](auto &self, int a) -> void {
+            s[a] = 1;
+            for (int &b : g[a]) if (b != p[a]) {
+                p[b] = a, self(self, b), s[a] += s[b];
+                if (g[a][0] == p[a] or s[b] > s[g[a][0]]) swap(b, g[a][0]);
             }
+        };
+        auto decompose = [&](auto &self, int a) -> void {
+            id[a] = t++;
+            for (int b : g[a]) if (b != p[a]) {
+                h[b] = (b == g[a][0] ? h[a] : b), self(self, b);
+            }
+        };
+        for (int i = 0; i < n; ++i) if (s[i] == 0) {
+            p[i] = h[i] = i, dfs(dfs, i), decompose(decompose, i);
         }
     }
 
-    void decompose(int a, vector<vector<int>> &g) {
-        id[a] = t++;
-        for (int b : g[a]) if (b != p[a]) {
-            h[b] = (b == g[a][0] ? h[a] : b);
-            decompose(b, g);
-        }
-    }
+    int edge(int u, int v) { return max(id[u], id[v]); }
 
-    int edge(int u, int v) {
-        return max(id[u], id[v]);
+    tuple<int, int> subtree(int v) {
+        return {id[v] + e, id[v] + s[v] - 1};
     }
 
     vector<tuple<int, int, bool>> path(int a, int b) {
@@ -61,9 +51,5 @@ struct hld {
         }
         up.insert(up.end(), down.rbegin(), down.rend());
         return up;
-    }
-
-    tuple<int, int> subtree(int v) {
-        return {id[v] + e, id[v] + s[v] - 1};
     }
 };
