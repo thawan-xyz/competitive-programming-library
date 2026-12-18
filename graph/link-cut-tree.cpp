@@ -1,115 +1,110 @@
-// Link-Cut Tree: dynamic forest with link, cut, connected, lca, path query, path update and set
+// Link-Cut Tree: dynamic forest with link, cut and path queries
 // Time: O(log N) amortized per operation | Space: O(N)
-// Note: vertices are 1-based (a[0] is ignored) | lca is 0 if not connected | edit node, pull and apply
+// Note: vertices are 1-based, a[0] is ignored | edit only tag and node
+// Note: lca is 0 if not connected | query and update use path a - b
 struct link_cut_tree {
-    struct node {
-        int val = 0, size = 0;
-        int sum = 0, lazy = 0;
-        bool rev = false;
-        int p = 0;
-        array<int, 2> c = {0, 0};
+    struct tag {
+        int x = 0;
+
+        bool operator==(const tag &) const = default;
     };
 
-    void pull(int n) {
-        node &a = tree[n], &l = tree[a.c[0]], &r = tree[a.c[1]];
-        a.size = l.size + 1 + r.size;
-        a.sum = l.sum + a.val + r.sum;
-    }
+    struct node {
+        int val = 0, sum = 0;
+        tag lazy;
 
-    void apply(int n, int x) {
-        if (n == 0) return;
-        tree[n].val += x;
-        tree[n].sum += x * tree[n].size;
-        tree[n].lazy += x;
-    }
-
-    vector<node> tree;
-
-    link_cut_tree(const vector<int> &a): tree(a.size()) {
-        for (int i = 1; i < a.size(); ++i) {
-            tree[i].val = a[i];
-            pull(i);
+        void pull(const node &l, const node &r) {
+            sum = l.sum + val + r.sum;
         }
+
+        void apply(const tag &t) {
+            val += t.x, sum += t.x * size;
+            lazy.x += t.x;
+        }
+
+        int size = 0, p = 0;
+        array<int, 2> c = {0, 0};
+        bool rev = false;
+    };
+
+    vector<node> t;
+
+    link_cut_tree(const vector<int> &a): t(a.size()) {
+        for (int i = 1; i < a.size(); ++i) t[i].val = a[i], pull(i);
+    }
+
+    void pull(int n) {
+        node &a = t[n];
+        a.size = t[a.c[0]].size + 1 + t[a.c[1]].size;
+        a.pull(t[a.c[0]], t[a.c[1]]);
     }
 
     void flip(int n) {
-        if (n == 0) return;
-        swap(tree[n].c[0], tree[n].c[1]);
-        tree[n].rev ^= 1;
+        if (n != 0) swap(t[n].c[0], t[n].c[1]), t[n].rev ^= 1;
     }
 
     void push(int n) {
-        if (tree[n].rev) flip(tree[n].c[0]), flip(tree[n].c[1]), tree[n].rev = false;
-        if (tree[n].lazy != tree[0].lazy) {
-            apply(tree[n].c[0], tree[n].lazy), apply(tree[n].c[1], tree[n].lazy);
-            tree[n].lazy = tree[0].lazy;
-        }
+        node &a = t[n];
+        if (a.rev) flip(a.c[0]), flip(a.c[1]), a.rev = false;
+        if (a.lazy == tag()) return;
+        for (int c : a.c) if (c != 0) t[c].apply(a.lazy);
+        a.lazy = tag();
     }
 
     bool is_root(int n) {
-        int p = tree[n].p;
-        return tree[p].c[0] != n and tree[p].c[1] != n;
+        int p = t[n].p;
+        return t[p].c[0] != n and t[p].c[1] != n;
     }
 
     void rotate(int n) {
-        int p = tree[n].p, g = tree[p].p, d = tree[p].c[1] == n;
-        if (not is_root(p)) tree[g].c[tree[g].c[1] == p] = n;
-        tree[n].p = g;
-        tree[p].c[d] = tree[n].c[d ^ 1];
-        if (tree[n].c[d ^ 1]) tree[tree[n].c[d ^ 1]].p = p;
-        tree[n].c[d ^ 1] = p;
-        tree[p].p = n;
+        int p = t[n].p, g = t[p].p, d = t[p].c[1] == n;
+        int b = t[n].c[d ^ 1];
+        if (not is_root(p)) t[g].c[t[g].c[1] == p] = n;
+        t[n].p = g, t[p].c[d] = b, t[n].c[d ^ 1] = p, t[p].p = n;
+        if (b != 0) t[b].p = p;
         pull(p), pull(n);
     }
 
     void splay(int n) {
         static vector<int> s;
         s = {n};
-        for (int a = n; not is_root(a); a = tree[a].p) s.push_back(tree[a].p);
+        for (int a = n; not is_root(a); a = t[a].p) s.push_back(t[a].p);
         while (s.size()) push(s.back()), s.pop_back();
         while (not is_root(n)) {
-            int p = tree[n].p, g = tree[p].p;
-            if (not is_root(p)) rotate((tree[g].c[1] == p) == (tree[p].c[1] == n) ? p : n);
+            int p = t[n].p, g = t[p].p;
+            bool zigzig = (t[g].c[1] == p) == (t[p].c[1] == n);
+            if (not is_root(p)) rotate(zigzig ? p : n);
             rotate(n);
         }
     }
 
     int access(int a) {
         int last = 0;
-        for (int x = a; x != 0; x = tree[x].p) {
-            splay(x);
-            tree[x].c[1] = last;
-            pull(x);
-            last = x;
+        for (int x = a; x != 0; x = t[x].p) {
+            splay(x), t[x].c[1] = last, pull(x), last = x;
         }
         splay(a);
         return last;
     }
 
-    void make_root(int a) {
-        access(a);
-        flip(a);
-    }
+    void make_root(int a) { access(a), flip(a); }
 
     int find_root(int a) {
         access(a);
-        while (tree[a].c[0] != 0) push(a), a = tree[a].c[0];
+        while (t[a].c[0] != 0) push(a), a = t[a].c[0];
         splay(a);
         return a;
     }
 
     void link(int a, int b) {
         make_root(a);
-        if (find_root(b) != a) tree[a].p = b;
+        if (find_root(b) != a) t[a].p = b;
     }
 
     void cut(int a, int b) {
-        make_root(a);
-        access(b);
-        if (tree[b].c[0] == a and tree[a].c[1] == 0) {
-            tree[b].c[0] = tree[a].p = 0;
-            pull(b);
-        }
+        make_root(a), access(b);
+        if (t[b].c[0] != a or t[a].c[1] != 0) return;
+        t[b].c[0] = t[a].p = 0, pull(b);
     }
 
     bool connected(int a, int b) {
@@ -122,21 +117,14 @@ struct link_cut_tree {
         return access(b);
     }
 
-    void set(int a, int x) {
-        access(a);
-        tree[a].val = x;
-        pull(a);
-    }
+    void set(int a, int x) { access(a), t[a].val = x, pull(a); }
 
-    void update(int a, int b, int x) {
-        make_root(a);
-        access(b);
-        apply(b, x);
+    void update(int a, int b, const tag &x) {
+        make_root(a), access(b), t[b].apply(x);
     }
 
     node query(int a, int b) {
-        make_root(a);
-        access(b);
-        return tree[b];
+        make_root(a), access(b);
+        return t[b];
     }
 };
