@@ -1,3 +1,5 @@
+// Segment Tree: range update and range query with lazy propagation
+// tag() and node() are identities
 struct segment_tree {
     struct tag {
         int x = 0;
@@ -9,6 +11,7 @@ struct segment_tree {
         int sum = 0;
         tag lazy;
 
+        // l + r, with l on the left
         node operator+(const node &r) const {
             const node &l = *this;
             node m;
@@ -16,17 +19,20 @@ struct segment_tree {
             return m;
         }
 
+        // tag t on a node with len positions
         void apply(const tag &t, int len) {
             sum += t.x * len;
             lazy.x += t.x;
         }
 
+        // once true on a[l..r], true on every larger range
         bool good(int x) const { return sum >= x; }
     };
 
     int n;
     vector<node> t;
 
+    // a[0..n-1] = node() | O(n) | S(n)
     segment_tree(int n): n(n), t(4 * n) {}
 
     void push(int p, int l, int r) {
@@ -39,9 +45,10 @@ struct segment_tree {
 
     void pull(int p) { t[p] = t[2 * p] + t[2 * p + 1]; }
 
-    void build(const vector<node> &a) {
+    // a = v | O(n)
+    void build(const vector<node> &v) {
         auto rec = [&](auto &self, int p, int l, int r) -> void {
-            if (l == r) return void(t[p] = a[l]);
+            if (l == r) return void(t[p] = v[l]);
             int m = (l + r) / 2;
             self(self, 2 * p, l, m), self(self, 2 * p + 1, m + 1, r);
             pull(p);
@@ -49,6 +56,7 @@ struct segment_tree {
         rec(rec, 1, 0, n - 1);
     }
 
+    // a[i] = x | O(log n)
     void set(int i, const node &x) {
         auto rec = [&](auto &self, int p, int l, int r) -> void {
             if (l == r) return void(t[p] = x);
@@ -61,6 +69,7 @@ struct segment_tree {
         rec(rec, 1, 0, n - 1);
     }
 
+    // tag x on a[ql..qr] | O(log n)
     void update(int ql, int qr, const tag &x) {
         auto rec = [&](auto &self, int p, int l, int r) -> void {
             if (qr < l or r < ql) return;
@@ -73,6 +82,7 @@ struct segment_tree {
         rec(rec, 1, 0, n - 1);
     }
 
+    // a[ql] + ... + a[qr] | O(log n)
     node query(int ql, int qr) {
         auto rec = [&](auto &self, int p, int l, int r) -> node {
             if (qr < l or r < ql) return node();
@@ -85,6 +95,7 @@ struct segment_tree {
         return rec(rec, 1, 0, n - 1);
     }
 
+    // max l with good(x) on a[l..qr], or -1 | O(log n)
     int left(int qr, int x) {
         node acc;
         auto rec = [&](auto &self, int p, int l, int r) -> int {
@@ -99,6 +110,7 @@ struct segment_tree {
         return rec(rec, 1, 0, n - 1);
     }
 
+    // min r with good(x) on a[ql..r], or n | O(log n)
     int right(int ql, int x) {
         node acc;
         auto rec = [&](auto &self, int p, int l, int r) -> int {

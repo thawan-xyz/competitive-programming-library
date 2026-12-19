@@ -1,24 +1,25 @@
-// Wavelet Matrix: range quantile, range frequency, k-th smallest
-// Time: build O(N log V) | Queries O(log V) | Space: O(N log V)
-// Note: kth is 0-indexed
+// Wavelet Matrix: array a with k-th smallest and counts in ranges
 struct wavelet_matrix {
-    int n, log = 1;
+    int n, log;
     vector<int> vals, zeros;
     vector<vector<int>> pref;
 
-    wavelet_matrix(vector<int> a): n(a.size()), vals(a) {
+    // a = v | O(n log n) | S(n log n)
+    wavelet_matrix(vector<int> v): n(v.size()), vals(v) {
         sort(vals.begin(), vals.end());
         vals.erase(unique(vals.begin(), vals.end()), vals.end());
-        for (int &x : a) x = lower_bound(vals.begin(), vals.end(), x) - vals.begin();
-        while ((1 << log) < vals.size()) log++;
+        for (int &x : v) x = lower_bound(vals.begin(), vals.end(), x) - vals.begin();
+        log = bit_width(vals.size() - 1);
         zeros.resize(log);
         pref.assign(log, vector<int>(n + 1));
         for (int b = log - 1; b >= 0; --b) {
-            for (int i = 0; i < n; ++i) pref[b][i + 1] = pref[b][i] + !(a[i] >> b & 1);
-            zeros[b] = stable_partition(a.begin(), a.end(), [&](int x) { return !(x >> b & 1); }) - a.begin();
+            for (int i = 0; i < n; ++i) pref[b][i + 1] = pref[b][i] + !(v[i] >> b & 1);
+            auto zero = [&](int x) { return !(x >> b & 1); };
+            zeros[b] = stable_partition(v.begin(), v.end(), zero) - v.begin();
         }
     }
 
+    // k-th smallest of a[l..r], 0-indexed | O(log n)
     int kth(int l, int r, int k) {
         int x = 0;
         r++;
@@ -30,6 +31,7 @@ struct wavelet_matrix {
         return vals[x];
     }
 
+    // number of i in [l, r] with a[i] <= x | O(log n)
     int less_equal(int l, int r, int x) {
         int t = upper_bound(vals.begin(), vals.end(), x) - vals.begin(), c = 0;
         if (t == (1 << log)) return r - l + 1;

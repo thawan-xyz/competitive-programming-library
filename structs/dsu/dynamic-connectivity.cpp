@@ -1,12 +1,13 @@
-// Dynamic Connectivity: offline number of components at each time, with edges alive in time intervals
-// Time: O(q + k log q log n) | Space: O(n + q + k log q), with k calls to insert
-// Note: requires rollback dsu; insert(a, b, l, r) means edge (a, b) exists at times l..r of [0, q - 1]
+// Dynamic Connectivity: offline components while edges come and go
+// needs rollback_dsu | k = number of calls to insert
 struct dynamic_connectivity {
     int n, q;
     vector<vector<pair<int, int>>> tree;
 
+    // n vertices at times 0..q-1, no edges | O(q) | S(q)
     dynamic_connectivity(int n, int q): n(n), q(q), tree(4 * q) {}
 
+    // edge (a, b) alive at times ql..qr | O(log q) | S(log q)
     void insert(int a, int b, int ql, int qr) {
         auto rec = [&](auto &self, int p, int l, int r) -> void {
             if (qr < l or r < ql) return;
@@ -18,6 +19,7 @@ struct dynamic_connectivity {
         rec(rec, 1, 0, q - 1);
     }
 
+    // ans[t] = number of components at time t | O(q + k log q log n)
     vector<int> compute() {
         rollback_dsu dsu(n);
         vector<int> ans(q);

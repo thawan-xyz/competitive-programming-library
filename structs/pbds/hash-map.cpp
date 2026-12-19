@@ -1,10 +1,14 @@
+// Hash Map: gp_hash_table safe against anti-hash tests
+// m[k], m.find(k) and m.erase(k) | O(1) expected
 #include <ext/pb_ds/assoc_container.hpp>
-#define uint unsigned long long
 using namespace __gnu_pbds;
 
 struct safe_hash {
+    using uint = unsigned long long;
+
     static uint mix(uint x) {
-        static const uint seed = rng();
+        static const auto now = chrono::steady_clock::now();
+        static const uint seed = now.time_since_epoch().count();
         x += seed;
         x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;
         x = (x ^ (x >> 27)) * 0x94d049bb133111eb;
@@ -30,4 +34,5 @@ struct safe_hash {
     }
 };
 
-template <typename K, typename V> using hash_map = gp_hash_table<K, V, safe_hash>;
+template <typename K, typename V>
+using hash_map = gp_hash_table<K, V, safe_hash>;
