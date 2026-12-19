@@ -1,6 +1,4 @@
-// Slope Trick: convex piecewise linear f(x), kept by its breakpoints
-// Time: O(log N) per operation, O(N log N) for get | Space: O(N)
-// Note: f starts as 0 | min_f is the minimum of f
+// Slope Trick: convex piecewise linear f, kept by its breakpoints
 struct slope_trick {
     static constexpr int inf = 1e18;
     int min_f = 0, add_l = 0, add_r = 0;
@@ -11,31 +9,31 @@ struct slope_trick {
     void push_l(int a) { l.push(a - add_l); }
     void push_r(int a) { r.push(add_r - a); }
 
-    // f(x) += max(0, x - a)
+    // f(x) += max(0, x - a) | O(log n)
     void add_right(int a) {
         min_f += max<int>(0, top_l() - a);
         push_l(a), push_r(top_l()), l.pop();
     }
 
-    // f(x) += max(0, a - x)
+    // f(x) += max(0, a - x) | O(log n)
     void add_left(int a) {
         min_f += max<int>(0, a - top_r());
         push_r(a), push_l(top_r()), r.pop();
     }
 
-    // f(x) += |x - a|
+    // f(x) += abs(x - a) | O(log n)
     void add_abs(int a) { add_right(a), add_left(a); }
 
-    // f(x) = min f(y) with y <= x
+    // f(x) = min of f(y) for y <= x | O(1)
     void prefix_min() { r = {}; }
 
-    // f(x) = min f(y) with y >= x
+    // f(x) = min of f(y) for y >= x | O(1)
     void suffix_min() { l = {}; }
 
-    // f(x) = min f(y) with x - b <= y <= x - a, needs a <= b
+    // a <= b | f(x) = min of f(y) for x - b <= y <= x - a | O(1)
     void shift(int a, int b) { add_l += a, add_r += b; }
 
-    // value of f(x)
+    // f(x) | O(n log n)
     int get(int x) {
         int y = min_f;
         for (auto h = l; h.size(); h.pop()) {
