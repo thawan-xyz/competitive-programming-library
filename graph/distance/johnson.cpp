@@ -1,7 +1,5 @@
-// Johnson: all pairs shortest paths with negative edges
-// Time: O(V E log V) | Space: O(V^2 + E)
-// Note: needs spfa and dijkstra(s, g) | d[i][j] = inf if unreachable
-// Note: returns {} on a negative cycle
+// Johnson: d[i][j] = dist(i, j), {} on a negative cycle | O(n m log n)
+// Warn: needs spfa and dijkstra(s, g), both with inf = 1e18
 vector<vector<int>> johnson(vector<vector<pair<int, int>>> g) {
     const int inf = 1e18;
     int n = g.size();

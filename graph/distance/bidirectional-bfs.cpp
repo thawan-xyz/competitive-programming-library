@@ -1,6 +1,4 @@
-// Bidirectional BFS: shortest distance from s to t if it is at most k, always growing the smaller side by one layer
-// Time: O(V + E) | Space: O(V)
-// Note: undirected graph, returns -1 if the distance is more than k
+// Bidirectional BFS: dist(s, t) <= k, or -1 | O(n + m)
 int bidirectional_bfs(const vector<vector<int>> &g, int s, int t, int k) {
     if (s == t) return 0;
     vector<int> d1(g.size(), -1), d2(g.size(), -1);

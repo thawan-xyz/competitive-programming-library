@@ -1,7 +1,4 @@
 // Dinic: max flow from s to t, with a min cut and the saturated edges
-// Time: O(V^2 E), O(E sqrt(V)) with unit capacities | Space: O(V + E)
-// Note: after flow, source_side(a) = a is on the s side of a min cut
-// Note: saturated_edges = inserted edges a -> b that are full
 struct dinic {
     static constexpr int inf = 1e18;
     struct edge { int b, c, i; bool o; };
@@ -9,8 +6,10 @@ struct dinic {
     vector<vector<edge>> g;
     vector<int> lvl, ptr;
 
+    // n vertices, no edges | O(n) | S(n)
     dinic(int n): g(n), lvl(n), ptr(n) {}
 
+    // edge a -> b with capacity c, both ways if undirected | O(1)
     void insert(int a, int b, int c, bool undirected = false) {
         int i = g[b].size(), j = g[a].size();
         g[a].push_back({b, c, i, true});
@@ -28,6 +27,7 @@ struct dinic {
         return 0;
     }
 
+    // max flow s -> t | O(n^2 m), O(m sqrt(n)) if every c = 1
     int flow(int s, int t) {
         int f = 0;
         while (true) {
@@ -44,8 +44,10 @@ struct dinic {
         }
     }
 
+    // after flow | a is on the s side of a min cut | O(1)
     bool source_side(int a) { return lvl[a] != -1; }
 
+    // after flow | inserted edges a -> b with flow = c | O(m)
     vector<pair<int, int>> saturated_edges() {
         vector<pair<int, int>> r;
         for (int a = 0; a < g.size(); ++a) {

@@ -1,3 +1,5 @@
+// Floyd-Warshall: d[i][j] = dist(i, j) | O(n^3)
+// Warn: g[i][j] = 1e18 if no edge | d[i][i] < 0 on a negative cycle
 vector<vector<int>> floyd_warshall(int n, vector<vector<int>> &g) {
     const int inf = 1e18;
     vector<vector<int>> d = g;

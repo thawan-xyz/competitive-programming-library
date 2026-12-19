@@ -1,3 +1,5 @@
+// Bellman-Ford: d[v] = dist(s, v), or {} on a negative cycle | O(n m)
+// Warn: e has {a, b, w} | d[v] = 1e18 if unreachable from s
 vector<int> bellman_ford(int s, int n, vector<array<int, 3>> &e) {
     const int inf = 1e18;
     vector<int> d(n, inf);
@@ -16,6 +18,8 @@ vector<int> bellman_ford(int s, int n, vector<array<int, 3>> &e) {
     return d;
 }
 
+// SPFA: d[v] = dist(s, v), or {} on a negative cycle | O(n m)
+// Warn: g[a] has {b, w} | d[v] = 1e18 if unreachable from s
 vector<int> spfa(int s, vector<vector<pair<int, int>>> &g) {
     const int inf = 1e18;
     int n = g.size();

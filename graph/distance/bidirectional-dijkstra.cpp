@@ -1,7 +1,4 @@
-// Bidirectional Dijkstra: shortest s - t distance, if it is at most k
-// Time: O((V + E) log V) | Space: O(V + E)
-// Note: undirected, weights >= 0 | returns -1 if more than k
-// Note: always grows the side with the smaller heap
+// Bidirectional Dijkstra: dist(s, t) <= k, or -1 | O((n + m) log n)
 int bidirectional_dijkstra(const vector<vector<pair<int, int>>> &g, int s, int t, int k) {
     const int inf = 1e18;
     if (s == t) return 0;

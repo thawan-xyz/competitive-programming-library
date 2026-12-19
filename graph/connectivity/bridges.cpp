@@ -1,3 +1,4 @@
+// Bridges: edges that disconnect their component when removed | O(n + m)
 vector<pair<int, int>> bridges(vector<vector<int>> &g) {
     int n = g.size(), t = 0;
     vector<int> tin(n, -1), low(n);
