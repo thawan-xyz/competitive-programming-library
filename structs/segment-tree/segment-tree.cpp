@@ -1,5 +1,5 @@
 // Segment Tree: range update and range query with lazy propagation
-// tag() and node() are identities
+// Warn: tag() and node() are identities
 struct segment_tree {
     struct tag {
         int x = 0;
