@@ -1,6 +1,5 @@
-// Segmented Sieve: primes in [l, r], crossing out the multiples of the primes up to sqrt(r)
-// Time: O((r - l) log log r + sqrt(r)) | Space: O(r - l + sqrt(r))
-// Note: uses linear_sieve | is_prime[i - l] tells if i is prime
+// Segmented Sieve: primes in [l, r] | O((r - l) log log r + sqrt(r))
+// Warn: needs linear sieve
 vector<int> segmented_sieve(int l, int r) {
     vector<int> primes = linear_sieve(sqrt(r));
     vector<bool> is_prime(r - l + 1, true);
