@@ -15,7 +15,6 @@ Algorithms, data structures and theory for competitive programming, organized by
 | `square-root/` | Square root decomposition techniques |
 | `string/` | String algorithms and data structures |
 | `structs/` | Data structures |
-| `template/` | What goes at the top of a solution: macros, pragmas and the random generator |
 | `tools/` | What runs in the terminal: `stress.sh` for brute force tests and `hash.py` to check typed code |
 | `latex/` | Notebook generator |
 | `pdf/` | Generated notebook and reference material |
@@ -24,15 +23,33 @@ Algorithms, data structures and theory for competitive programming, organized by
 
 ## Conventions
 
-Code files start with a three-line header, at most 120 characters per line:
+The code assumes `#define int long long` and `#define float double`.
+
+### Comments
+
+The file starts with the name and what it does:
 
 ```cpp
-// Name: what the structure or algorithm does
-// Time: time complexity | Space: space complexity
-// Note: dependencies, usage conventions and remarks
+// Name: what it does
 ```
 
-The code assumes `#define int long long` and `#define float double`.
+A standalone function also has its cost on the first line:
+
+```cpp
+// Name: what it does | O(time) | S(memory)
+```
+
+Each public function has one comment above it:
+
+```cpp
+// requirement | what it does | O(time) | S(memory)
+```
+
+- **what it does** uses math when possible
+- **O(time)** is always there, with lowercase variables
+- **requirement** and **S(memory)** appear only when they matter: a requirement that, if forgotten, gives a wrong answer without any error, and memory that the function allocates
+
+Internal functions have no comment.
 
 ## Notebook
 
