@@ -1,3 +1,5 @@
+// Aho-Corasick: every occurrence of many patterns in a text
+// Warn: strings in a..z | call build after the inserts
 struct aho_corasick {
     struct node {
         int len = 0, end = 0;
@@ -8,6 +10,7 @@ struct aho_corasick {
     vector<node> t = {node()};
     vector<int> order;
 
+    // adds the pattern s, returns its end node | O(len(s)) | S(len(s))
     int insert(const string &s) {
         int a = 0;
         for (char h : s) {
@@ -21,6 +24,7 @@ struct aho_corasick {
         return a;
     }
 
+    // fail and exit links, order = nodes in bfs order | O(26 n)
     void build() {
         order = {0};
         for (int i = 0; i < order.size(); ++i) {
@@ -38,6 +42,7 @@ struct aho_corasick {
         }
     }
 
+    // {start, end node} of every match in s | O(len(s) + matches)
     vector<array<int, 2>> match(const string &s) {
         vector<array<int, 2>> p;
         for (int i = 0, a = 0; i < s.size(); ++i) {

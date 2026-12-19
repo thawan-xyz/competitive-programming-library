@@ -1,6 +1,5 @@
-// KMP Automaton: aut[i][c] is the matched length of s after reading c with i chars matched
-// Time: O(26 N) | Space: O(26 N)
-// Note: aut[n] continues after a full match, so it counts the occurrences of s in t
+// KMP Automaton: aut[i][c] = length matched after i, then c | O(26 n)
+// Warn: s in a..z | aut[n] goes on after a full match of s
 vector<array<int, 26>> kmp_automaton(const string &s) {
     int n = s.size();
     vector<array<int, 26>> aut(n + 1);

@@ -1,11 +1,11 @@
-// Suffix Array: sorts all suffixes of s, with pattern search and k-th smallest substring (counting repeats or not)
-// Time: build O(N log N) | search O(M log N) | kth O(N log N) | kth_distinct O(N) | Space: O(N)
-// Note: suf = sorted suffix starts | rank = position of the suffix i in suf | search = [l, r) | kth = (start, len)
+// Suffix Array: sorted suffixes of s, pattern search and k-th substring
+// Warn: kth_distinct needs longest_common_prefix first | k from 0
 struct suffix_array {
     int n;
     string s;
     vector<int> suf, rank, lcp;
 
+    // suf = sorted suffix starts, rank[suf[i]] = i | O(n log n) | S(n)
     suffix_array(const string &s): n(s.size()), s(s), suf(n + 1), rank(n + 1) {
         vector<int> temp(n + 1), cnt(max<int>(256, n + 1));
         auto sort = [&]() {
@@ -33,6 +33,7 @@ struct suffix_array {
         for (int i = 0; i < n; ++i) rank[suf[i]] = i;
     }
 
+    // lcp[i] = lcp(suf[i - 1], suf[i]) | O(n)
     void longest_common_prefix() {
         lcp.assign(n, 0);
         for (int i = 0, h = 0; i < n; ++i) if (rank[i] > 0) {
@@ -43,13 +44,17 @@ struct suffix_array {
         }
     }
 
+    // [l, r) of suf where t is a prefix | O(len(t) log n)
     array<int, 2> search(const string &t) {
-        auto cmp = [&](int i) { return s.compare(i, t.size(), t); };
-        int l = partition_point(suf.begin(), suf.end(), [&](int i) { return cmp(i) < 0; }) - suf.begin();
-        int r = partition_point(suf.begin() + l, suf.end(), [&](int i) { return cmp(i) == 0; }) - suf.begin();
+        auto less = [&](int i) { return s.compare(i, t.size(), t) < 0; };
+        auto equal = [&](int i) { return s.compare(i, t.size(), t) == 0; };
+        auto b = suf.begin(), e = suf.end();
+        int l = partition_point(b, e, less) - b;
+        int r = partition_point(b + l, e, equal) - b;
         return {l, r};
     }
 
+    // k-th distinct substring, {start, len} or {-1, -1} | O(n)
     array<int, 2> kth_distinct(int k) {
         for (int i = 0; i < n; ++i) {
             int cnt = n - suf[i] - lcp[i];
@@ -59,15 +64,18 @@ struct suffix_array {
         return {-1, -1};
     }
 
+    // k-th substring with repeats, {start, len} or {-1, -1} | O(n log n)
     array<int, 2> kth(int k) {
         vector<int> pre(n + 1);
         for (int i = 0; i < n; ++i) pre[i + 1] = pre[i] + n - suf[i];
         if (k >= pre[n]) return {-1, -1};
         int l = 0, r = n, len = 0;
+        auto b = suf.begin();
         while (true) {
             if (n - suf[l] == len) l++;
             char c = s[suf[l] + len];
-            int m = partition_point(suf.begin() + l, suf.begin() + r, [&](int i) { return s[i + len] <= c; }) - suf.begin();
+            auto at_most = [&](int i) { return s[i + len] <= c; };
+            int m = partition_point(b + l, b + r, at_most) - b;
             int cnt = pre[m] - pre[l] - (m - l) * len;
             if (k >= cnt) {
                 k -= cnt, l = m;

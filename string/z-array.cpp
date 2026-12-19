@@ -1,3 +1,4 @@
+// Z Array: z[i] = lcp(s, s[i..]), with z[0] = 0 | O(n)
 vector<int> z_array(string &s) {
     int n = s.size();
     vector<int> z(n);
