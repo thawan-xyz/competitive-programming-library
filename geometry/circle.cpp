@@ -1,24 +1,22 @@
+// T = float | center of the circle inside abc, {} if flat | O(1)
 point incircle(point a, point b, point c) {
-    assert(is_floating_point_v<T>);
     T ab = sqrt(dist2(a, b)), bc = sqrt(dist2(b, c)), ac = sqrt(dist2(a, c)), p = ab + bc + ac;
     if (sign(p) == 0) return {};
     return (a * bc + b * ac + c * ab) / p;
 }
 
+// T = float | center of the circle through abc, {} if collinear | O(1)
 point circumcircle(point a, point b, point c) {
-    assert(is_floating_point_v<T>);
     point v = b - a, w = c - a;
     T h = cross(v, w);
     if (sign(h) == 0) return {};
     return a + perp(v * norm(w) - w * norm(v)) / (2 * h);
 }
 
-// Minimum Enclosing Circle: smallest circle that contains all points, returns {o, r}
-// Time: O(N) expected | Space: O(N)
-// Note: shuffles a copy of the points, every point that falls outside is on the border of the new circle
+// T = float | {o, r} of the smallest circle containing p | O(n) expected
 pair<point, T> min_enclosing_circle(vector<point> p) {
-    assert(is_floating_point_v<T>);
-    shuffle(p.begin(), p.end(), rng);
+    auto now = chrono::steady_clock::now().time_since_epoch();
+    shuffle(p.begin(), p.end(), mt19937(now.count()));
     point o = p[0];
     T r2 = 0;
     auto out = [&](point q) { return sign(dist2(o, q) - r2) > 0; };
@@ -26,14 +24,16 @@ pair<point, T> min_enclosing_circle(vector<point> p) {
         o = p[i], r2 = 0;
         for (int j = 0; j < i; ++j) if (out(p[j])) {
             o = (p[i] + p[j]) / T(2), r2 = dist2(o, p[i]);
-            for (int k = 0; k < j; ++k) if (out(p[k])) o = circumcircle(p[i], p[j], p[k]), r2 = dist2(o, p[i]);
+            for (int k = 0; k < j; ++k) if (out(p[k])) {
+                o = circumcircle(p[i], p[j], p[k]), r2 = dist2(o, p[i]);
+            }
         }
     }
     return {o, T(sqrt(r2))};
 }
 
+// T = float | points of the circle on the line l | O(1)
 vector<point> circle_line_inter(point o, T r, line l) {
-    assert(is_floating_point_v<T>);
     T h2 = r * r - l.side(o) * l.side(o) / norm(l.v);
     if (sign(h2) < 0) return {};
     point p = l.proj(o);
@@ -42,8 +42,8 @@ vector<point> circle_line_inter(point o, T r, line l) {
     return {p - h, p + h};
 }
 
+// T = float | points of the circle on the segment ab | O(1)
 vector<point> circle_segment_inter(point o, T r, point a, point b) {
-    assert(is_floating_point_v<T>);
     if (a == b) {
         if (sign(dist2(a, o) - r * r) == 0) return {a};
         return {};
@@ -53,8 +53,8 @@ vector<point> circle_segment_inter(point o, T r, point a, point b) {
     return h;
 }
 
+// T = float | points where the two circles meet, {} if o1 = o2 | O(1)
 vector<point> circle_inter(point o1, T r1, point o2, T r2) {
-    assert(is_floating_point_v<T>);
     point v = o2 - o1;
     T d2 = norm(v);
     if (sign(d2) == 0) return {};
@@ -66,8 +66,8 @@ vector<point> circle_inter(point o1, T r1, point o2, T r2) {
     return {p - h, p + h};
 }
 
+// T = float | area of the intersection of the two disks | O(1)
 T circle_inter_area(point o1, T r1, point o2, T r2) {
-    assert(is_floating_point_v<T>);
     T d = sqrt(dist2(o1, o2));
     if (sign(d - r1 - r2) >= 0) return 0;
     if (sign(d - abs(r1 - r2)) <= 0) return acos(T(-1)) * min(r1, r2) * min(r1, r2);
@@ -76,8 +76,8 @@ T circle_inter_area(point o1, T r1, point o2, T r2) {
     return (r1 * r1 * (h1 - sin(h1)) + r2 * r2 * (h2 - sin(h2))) / 2;
 }
 
+// T = float | points of the circle touched by the tangents from p | O(1)
 vector<point> circle_tangents(point o, T r, point p) {
-    assert(is_floating_point_v<T>);
     point v = p - o;
     T d2 = norm(v), h2 = d2 - r * r;
     if (sign(h2) < 0) return {};
@@ -87,8 +87,8 @@ vector<point> circle_tangents(point o, T r, point p) {
     return {q - h, q + h};
 }
 
+// T = float | common tangents as {point on 1, point on 2} | O(1)
 vector<pair<point, point>> circle_circle_tangents(point o1, T r1, point o2, T r2) {
-    assert(is_floating_point_v<T>);
     point v = o2 - o1;
     T d2 = norm(v);
     if (sign(d2) == 0) return {};
