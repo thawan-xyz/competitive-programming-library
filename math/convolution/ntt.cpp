@@ -1,5 +1,5 @@
 // Number Theoretic Transform: product of polynomials modulo mod
-// Warn: mod = c * 2^e + 1 with root 3
+// Note: mod = c * 2^e + 1 with root 3
 template<int mod = 998244353> void ntt(vector<int> &f, bool inv) {
     static vector<int> roots = {0, 1};
     int n = f.size();

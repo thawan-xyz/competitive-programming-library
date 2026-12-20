@@ -1,15 +1,10 @@
-// Harmonic Lemma: quotient blocks in a specific range [l, r]
-// Time: O(sqrt(N)) | Space: O(1)
-// Note: iterates over ranges [i, j] inside [l, r] where floor(n / k) is exactly q
+// Harmonic Lemma: sum of floor(n / i) for l <= i <= r | O(sqrt(n))
+// Note: n / i is the same q for every i in each block [i, j]
 int harmonic_lemma(int n, int l, int r) {
     int s = 0;
     for (int i = l, j; i <= r; i = j + 1) {
         int q = n / i;
-        if (q == 0) {
-            j = r;
-        } else {
-            j = min(r, n / q);
-        }
+        j = (q == 0) ? r : min(r, n / q);
         s += q * (j - i + 1);
     }
     return s;

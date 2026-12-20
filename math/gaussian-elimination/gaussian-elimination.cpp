@@ -1,12 +1,21 @@
-// Gaussian Elimination: solves A x = b from the augmented matrix a = [A | b], with n equations and m variables
-// Time: O(n m min(n, m)) | Space: O(m) auxiliary
-// Note: uses mod and mod_pow | a is int (values in [0, mod)) or float | returns {0: none, 1: unique, 2: infinite, x}, free variables are 0
-template<class T> pair<int, vector<T>> gaussian_elimination(vector<vector<T>> &a) {
+// Gaussian Elimination: A x = b from a = [A | b] | O(n m min(n, m))
+// Note: returns {0 none, 1 unique, 2 infinite, x}, free variables = 0
+// Warn: T int needs mod and mod pow, with values in [0, mod)
+template <typename T>
+pair<int, vector<T>> gaussian_elimination(vector<vector<T>> &a) {
     constexpr bool real = is_floating_point_v<T>;
-    auto fix = [](T x) -> T { if constexpr (real) return x; else return (x % mod + mod) % mod; };
-    auto inv = [](T x) -> T { if constexpr (real) return 1 / x; else return mod_pow(x, mod - 2, mod); };
-    auto zero = [](T x) -> bool { if constexpr (real) return abs(x) < 1e-9; else return x == 0; };
-
+    auto fix = [](T x) -> T {
+        if constexpr (real) return x;
+        else return (x % mod + mod) % mod;
+    };
+    auto inv = [](T x) -> T {
+        if constexpr (real) return 1 / x;
+        else return mod_pow(x, mod - 2, mod);
+    };
+    auto zero = [](T x) -> bool {
+        if constexpr (real) return abs(x) < 1e-9;
+        else return x == 0;
+    };
     int n = a.size(), m = a[0].size() - 1, r = 0;
     vector<int> col(n);
     for (int c = 0; c < m and r < n; ++c) {

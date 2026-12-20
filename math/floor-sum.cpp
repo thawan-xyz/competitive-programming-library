@@ -1,6 +1,5 @@
-// Floor Sum: calculates sum_{i=0}^{n-1} floor((a * i + b) / c)
-// Time: O(log c) | Space: O(log c)
-// Note: requires n >= 0 and c >= 1
+// Floor Sum: sum of floor((a * i + b) / c) for 0 <= i < n | O(log c)
+// Warn: n >= 0 and c >= 1
 int floor_sum(int n, int a, int b, int c) {
     if (n == 0) return 0;
     int x = (a % c + c) % c, y = (b % c + c) % c;
@@ -9,9 +8,7 @@ int floor_sum(int n, int a, int b, int c) {
     return r + floor_sum(t / c, c, t % c, x);
 }
 
-// Floor Sum Range: calculates sum_{i=l}^{r-1} floor((a * i + b) / c)
-// Time: O(log c) | Space: O(log c)
-// Note: requires l < r and c >= 1
+// sum of floor((a * i + b) / c) for l <= i < r | O(log c)
 int floor_sum_range(int l, int r, int a, int b, int c) {
     return floor_sum(r - l, a, a * l + b, c);
 }
