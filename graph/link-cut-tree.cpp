@@ -1,8 +1,8 @@
 // Link-Cut Tree: dynamic forest with link, cut and path queries
-// Time: O(log N) amortized per operation | Space: O(N)
-// Note: vertices are 1-based, a[0] is ignored | edit only tag and node
-// Note: lca is 0 if not connected | query and update use path a - b
+// Note: edit only tag and node | every O(log n) is amortized
+// Warn: vertices 1..n, a[0] is ignored | update and query reroot at a
 struct link_cut_tree {
+    // tag() is the identity
     struct tag {
         int x = 0;
 
@@ -13,10 +13,12 @@ struct link_cut_tree {
         int val = 0, sum = 0;
         tag lazy;
 
+        // l + val + r, with l on the left
         void pull(const node &l, const node &r) {
             sum = l.sum + val + r.sum;
         }
 
+        // tag t on a node with size positions
         void apply(const tag &t) {
             val += t.x, sum += t.x * size;
             lazy.x += t.x;
@@ -29,6 +31,7 @@ struct link_cut_tree {
 
     vector<node> t;
 
+    // value of i = a[i], no edges | O(n) | S(n)
     link_cut_tree(const vector<int> &a): t(a.size()) {
         for (int i = 1; i < a.size(); ++i) t[i].val = a[i], pull(i);
     }
@@ -87,8 +90,10 @@ struct link_cut_tree {
         return last;
     }
 
+    // a becomes the root of its tree | O(log n)
     void make_root(int a) { access(a), flip(a); }
 
+    // root of the tree of a | O(log n)
     int find_root(int a) {
         access(a);
         while (t[a].c[0] != 0) push(a), a = t[a].c[0];
@@ -96,33 +101,40 @@ struct link_cut_tree {
         return a;
     }
 
+    // edge a - b, if a and b are not connected | O(log n)
     void link(int a, int b) {
         make_root(a);
         if (find_root(b) != a) t[a].p = b;
     }
 
+    // remove the edge a - b, if it exists | O(log n)
     void cut(int a, int b) {
         make_root(a), access(b);
         if (t[b].c[0] != a or t[a].c[1] != 0) return;
         t[b].c[0] = t[a].p = 0, pull(b);
     }
 
+    // a and b are in the same tree | O(log n)
     bool connected(int a, int b) {
         return find_root(a) == find_root(b);
     }
 
+    // lca for the current root, or 0 if not connected | O(log n)
     int lca(int a, int b) {
         if (not connected(a, b)) return 0;
         access(a);
         return access(b);
     }
 
+    // value of a = x | O(log n)
     void set(int a, int x) { access(a), t[a].val = x, pull(a); }
 
+    // tag x on the path a - b | O(log n)
     void update(int a, int b, const tag &x) {
         make_root(a), access(b), t[b].apply(x);
     }
 
+    // node of the path a - b | O(log n)
     node query(int a, int b) {
         make_root(a), access(b);
         return t[b];

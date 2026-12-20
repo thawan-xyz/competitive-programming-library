@@ -1,7 +1,6 @@
-// Min Cost K-Flow: up to k units from s to t with minimum total cost
-// Time: O(F E log V) | Space: O(V + E) | needs spfa
-// Note: cost_flow returns {cost, flow}, {-1, -1} on a negative cycle
-// Note: with no negative cost, start h with zeros instead of spfa
+// Min Cost K-Flow: up to k units from s to t with min total cost
+// Note: without negative costs, h can start as zeros instead of spfa
+// Warn: needs spfa
 struct min_cost_k_flow {
     static constexpr int inf = 1e18;
     struct edge { int b, i, w, c; bool o; };
@@ -10,8 +9,10 @@ struct min_cost_k_flow {
     vector<vector<edge>> g;
     vector<int> d, h, p, e;
 
+    // n vertices, no edges | O(n) | S(n)
     min_cost_k_flow(int n): n(n), g(n), d(n), h(n), p(n), e(n) {}
 
+    // edge a -> b with capacity w and cost c | O(1)
     void insert(int a, int b, int w, int c) {
         int i = g[b].size(), j = g[a].size();
         g[a].push_back({b, i, w, c, true});
@@ -23,7 +24,8 @@ struct min_cost_k_flow {
         priority_queue<pair<int, int>> pq;
         pq.push({0, s});
         while (pq.size()) {
-            auto [x, a] = pq.top(); pq.pop();
+            auto [x, a] = pq.top();
+            pq.pop();
             if (d[a] < -x) continue;
             for (int i = 0; i < g[a].size(); ++i) {
                 auto [b, j, w, c, o] = g[a][i];
@@ -35,10 +37,13 @@ struct min_cost_k_flow {
         return d[t] != inf;
     }
 
+    // {cost, flow}, flow <= k, {-1, -1} on negative cycle | O(f m log n)
     pair<int, int> cost_flow(int s, int t, int k = inf) {
         vector<vector<pair<int, int>>> adj(n);
         for (int a = 0; a < n; ++a) {
-            for (auto &x : g[a]) if (x.w > 0) adj[a].push_back({x.b, x.c});
+            for (auto &x : g[a]) {
+                if (x.w > 0) adj[a].push_back({x.b, x.c});
+            }
         }
         h = spfa(s, adj);
         if (h.empty()) return {-1, -1};
@@ -56,6 +61,7 @@ struct min_cost_k_flow {
         return {cost, f};
     }
 
+    // after cost flow | inserted edges a -> b with flow = w | O(m)
     vector<pair<int, int>> saturated_edges() {
         vector<pair<int, int>> r;
         for (int a = 0; a < n; ++a) {
