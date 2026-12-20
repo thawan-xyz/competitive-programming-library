@@ -1,25 +1,27 @@
+// Masks: submasks and sums over subsets and supersets
+// Warn: submasks needs process
+
+// process(s) for every s subset of mask | O(2^popcount(mask))
 void submasks(int mask) {
-    for (int sub = mask; sub > 0; sub = mask & (sub - 1)) {
-        process(sub);
-    }
+    for (int s = mask; s > 0; s = mask & (s - 1)) process(s);
     process(0);
 }
 
+// g[mask] = sum of f[s] for s subset of mask | O(n 2^n)
 vector<int> sum_over_subsets(int n, vector<int> f) {
     for (int i = 0; i < n; ++i) {
-        int bit = 1 << i;
-        for (int mask = 0; mask < (1 << n); ++mask) if (mask & bit) {
-            f[mask] += f[mask ^ bit];
+        for (int mask = 0; mask < (1 << n); ++mask) {
+            if (mask >> i & 1) f[mask] += f[mask ^ (1 << i)];
         }
     }
     return f;
 }
 
+// g[mask] = sum of f[s] for mask subset of s | O(n 2^n)
 vector<int> sum_over_supersets(int n, vector<int> f) {
     for (int i = 0; i < n; ++i) {
-        int bit = 1 << i;
-        for (int mask = 0; mask < (1 << n); ++mask) if (not (mask & bit)) {
-            f[mask] += f[mask | bit];
+        for (int mask = 0; mask < (1 << n); ++mask) {
+            if (not (mask >> i & 1)) f[mask] += f[mask | (1 << i)];
         }
     }
     return f;

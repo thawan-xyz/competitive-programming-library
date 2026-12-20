@@ -1,16 +1,27 @@
-// Dont Cares: splits [l, r] into aligned blocks, each with a fixed prefix and free low bits (don't cares)
-// Time: O(log(r - l + 1)) | Space: O(log(r - l + 1))
-// Note: 0 <= l <= r | blocks are disjoint and sorted, at most 2 per bit | bit(i) is 0 or 1 if fixed, -1 if don't care
+// Dont Cares: [l, r] as blocks of fixed high bits and free low bits
+// Note: blocks are disjoint and sorted, at most 2 per bit
+// Warn: 0 <= l <= r
 struct pattern {
     int low, free;
 
     int high() const { return low | ((1LL << free) - 1); }
+
     int size() const { return 1LL << free; }
+
+    // -1 if bit i is free, else bit i
     int bit(int i) const { return i < free ? -1 : (low >> i) & 1; }
+
+    // x in [low, high]
     bool contains(int x) const { return (x >> free) == (low >> free); }
-    int count(int i, int b) const { return i < free ? size() / 2 : bit(i) == b ? size() : 0; }
+
+    // number of x in [low, high] with bit i of x = b
+    int count(int i, int b) const {
+        if (i < free) return size() / 2;
+        return bit(i) == b ? size() : 0;
+    }
 };
 
+// blocks that cover exactly [l, r] | O(log(r - l))
 vector<pattern> decompose(int l, int r) {
     vector<pattern> p;
     while (l <= r) {
