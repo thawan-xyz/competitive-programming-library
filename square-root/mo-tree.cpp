@@ -1,48 +1,55 @@
-// Mo's Algorithm on Trees: offline path queries on vertex values
-// Time: O((N + Q) sqrt N) | Space: O(N + Q)
-// Note: requires hilbert (mo) | q elements: {u, v, lca(u, v)} | implement 'insert', 'remove' and 'curr' like in mo
-vector<int> mo_tree(vector<vector<int>> &g, vector<int> &a, vector<array<int, 3>> &q) {
+// Mo Tree: ans[i] = answer on a - b of query {a, b, c, i} | O(n sqrt(q))
+// Note: fill cur, insert and remove | v[a] = value of a
+// Warn: c = lca(a, b) with the tree rooted at 0
+vector<int> mo_tree(vector<vector<int>> &g, vector<int> &v, vector<array<int, 4>> &q) {
     int n = g.size();
     vector<int> tin(n), tout(n), order;
-    auto dfs = [&](auto &self, int u, int p) -> void {
-        tin[u] = order.size();
-        order.push_back(u);
-        for (int v : g[u]) if (v != p) self(self, v, u);
-        tout[u] = order.size();
-        order.push_back(u);
+    auto dfs = [&](auto &self, int a, int p) -> void {
+        tin[a] = order.size();
+        order.push_back(a);
+        for (int b : g[a]) if (b != p) self(self, b, a);
+        tout[a] = order.size();
+        order.push_back(a);
     };
     dfs(dfs, 0, -1);
-
-    vector<array<int, 5>> qs;
-    for (int k = 0; k < q.size(); ++k) {
-        auto [u, v, p] = q[k];
-        if (tin[u] > tin[v]) swap(u, v);
-        int l = p == u ? tin[u] : tout[u], r = tin[v];
-        qs.push_back({hilbert(l, r), l, r, p == u ? -1 : p, k});
-    }
-    sort(qs.begin(), qs.end());
-
-    int curr = 0;
-    auto insert = [&](int x) -> void {};
-    auto remove = [&](int x) -> void {};
-
-    vector<bool> on(n);
-    auto toggle = [&](int u) -> void {
-        if (on[u]) remove(a[u]);
-        else insert(a[u]);
-        on[u] = not on[u];
+    auto hilbert = [&](int x, int y) {
+        int h = 0;
+        for (int s = 25; s >= 0; --s) {
+            int rx = (x >> s) & 1, ry = (y >> s) & 1;
+            h = (h << 2) | ((3 * rx) ^ ry);
+            if (ry == 0) {
+                x ^= -rx, y ^= -rx;
+                swap(x, y);
+            }
+        }
+        return h;
     };
-
+    vector<array<int, 5>> s;
+    for (auto [a, b, c, i] : q) {
+        if (tin[a] > tin[b]) swap(a, b);
+        int ql = c == a ? tin[a] : tout[a], qr = tin[b];
+        s.push_back({hilbert(ql, qr), ql, qr, c == a ? -1 : c, i});
+    }
+    sort(s.begin(), s.end());
+    int cur = 0;
+    auto insert = [&](int x) {};
+    auto remove = [&](int x) {};
+    vector<bool> on(n);
+    auto toggle = [&](int a) {
+        if (on[a]) remove(v[a]);
+        else insert(v[a]);
+        on[a] = not on[a];
+    };
     vector<int> ans(q.size());
-    int i = 0, j = -1;
-    for (auto [h, l, r, p, id] : qs) {
-        while (i > l) toggle(order[--i]);
-        while (j < r) toggle(order[++j]);
-        while (i < l) toggle(order[i++]);
-        while (j > r) toggle(order[j--]);
-        if (p != -1) insert(a[p]);
-        ans[id] = curr;
-        if (p != -1) remove(a[p]);
+    int l = 0, r = -1;
+    for (auto [h, ql, qr, c, i] : s) {
+        while (l > ql) toggle(order[--l]);
+        while (r < qr) toggle(order[++r]);
+        while (l < ql) toggle(order[l++]);
+        while (r > qr) toggle(order[r--]);
+        if (c != -1) insert(v[c]);
+        ans[i] = cur;
+        if (c != -1) remove(v[c]);
     }
     return ans;
 }

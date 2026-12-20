@@ -1,6 +1,4 @@
-// Sqrt Decomposition: point set, range add and range sum with ceil(n / m) blocks of size m = sqrt(n)
-// Time: O(n / m + m) per operation | Space: O(n)
-// Note: 0-based | the value at i is arr[i] + lazy[i / m], and sum[b] is the sum of arr in block b
+// Sqrt Decomposition: point set, range add and range sum
 struct sqrt_decomposition {
     int n, m;
     vector<int> arr, sum, lazy;
@@ -9,7 +7,9 @@ struct sqrt_decomposition {
 
     int last(int b) { return min(n, b * m + m) - 1; }
 
-    sqrt_decomposition(const vector<int> &arr): n(arr.size()), m(max<int>(1, sqrt(n))), arr(arr) {
+    // a = v | O(n) | S(n)
+    sqrt_decomposition(const vector<int> &v): n(v.size()), arr(v) {
+        m = max<int>(1, sqrt(n));
         sum.assign((n + m - 1) / m, 0);
         lazy.assign(sum.size(), 0);
         for (int b = 0; b < sum.size(); ++b) pull(b);
@@ -20,12 +20,14 @@ struct sqrt_decomposition {
         for (int i = first(b); i <= last(b); ++i) sum[b] += arr[i];
     }
 
+    // a[i] = x | O(sqrt(n))
     void set(int i, int x) {
         int b = i / m;
         arr[i] = x - lazy[b];
         pull(b);
     }
 
+    // a[l..r] += x | O(sqrt(n))
     void update(int l, int r, int x) {
         int bl = l / m, br = r / m;
         if (bl == br) {
@@ -38,6 +40,7 @@ struct sqrt_decomposition {
         update(first(br), r, x);
     }
 
+    // a[l] + ... + a[r] | O(sqrt(n))
     int query(int l, int r) {
         int bl = l / m, br = r / m, ans = 0;
         if (bl == br) {
