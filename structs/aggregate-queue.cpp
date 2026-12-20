@@ -1,28 +1,33 @@
-// Aggregate Queue: queue that keeps the sum of its elements
-// Time: O(1) amortized per operation | Space: O(N)
-// Note: + only needs to be associative, no inverse (gcd, min, matrix)
-// Note: node() must be the identity | query() = front + ... + back
-struct node {
-    int x = 0;
-
-    node operator+(const node &o) const { return {gcd(x, o.x)}; }
-};
-
+// Aggregate Queue: queue with the sum of its elements
+// Warn: node() is the identity
 struct aggregate_queue {
+    struct node {
+        int x = 0;
+
+        // l + r, with l on the left
+        node operator+(const node &r) const {
+            const node &l = *this;
+            return {gcd(l.x, r.x)};
+        }
+    };
+
     vector<node> in, out;
-    node sum_in;
+    node sum;
 
     int size() { return in.size() + out.size(); }
-    node top() { return out.size() ? out.back() : node(); }
-    node query() { return top() + sum_in; }
-    void push(node v) { in.push_back(v), sum_in = sum_in + v; }
 
+    node top() { return out.size() ? out.back() : node(); }
+
+    // a[front] + ... + a[back] | O(1)
+    node query() { return top() + sum; }
+
+    void push(node x) { in.push_back(x), sum = sum + x; }
+
+    // remove the front | O(1) amortized
     void pop() {
         if (out.empty()) {
-            while (in.size()) {
-                out.push_back(in.back() + top()), in.pop_back();
-            }
-            sum_in = node();
+            while (in.size()) out.push_back(in.back() + top()), in.pop_back();
+            sum = node();
         }
         out.pop_back();
     }

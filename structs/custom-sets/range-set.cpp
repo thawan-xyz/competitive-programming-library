@@ -1,13 +1,15 @@
-// Range Set: bitset optimized for range updates and queries
-// Time: O(N/64) per operation | Space: O(N/64)
-// Note: uint = uint64_t (unsigned long long)
+// Range Set: bitset with range update and range count
 struct range_set {
+    using uint = unsigned long long;
+
     int n;
     vector<uint> d;
 
+    // a[0..n-1] = 0 | O(n / 64) | S(n / 64)
     range_set(int n): n(n), d((n + 63) / 64) {}
 
     uint from(int i) { return ~0ULL << (i & 63); }
+
     uint until(int i) { return ~0ULL >> (63 - (i & 63)); }
 
     uint mask(int k, int l, int r) {
@@ -17,6 +19,7 @@ struct range_set {
         return m;
     }
 
+    // a[l..r] = on | O(n / 64)
     void update(int l, int r, bool on) {
         for (int k = l >> 6; k <= r >> 6; ++k) {
             uint m = mask(k, l, r);
@@ -24,6 +27,7 @@ struct range_set {
         }
     }
 
+    // a[l] + ... + a[r] | O(n / 64)
     int count(int l, int r) {
         int c = 0;
         for (int k = l >> 6; k <= r >> 6; ++k) {
@@ -32,16 +36,19 @@ struct range_set {
         return c;
     }
 
+    // every a[i] = 0 | O(n / 64)
     bool empty() { return count(0, n - 1) == 0; }
 
+    // max j <= i with a[j] = 1, or -1 | O(n / 64)
     int prev(int i) {
         for (int k = i >> 6; k >= 0; --k, i = 63) {
             uint m = d[k] & until(i);
             if (m) return (k << 6) + 63 - __builtin_clzll(m);
         }
-        return n;
+        return -1;
     }
 
+    // min j >= i with a[j] = 1, or n | O(n / 64)
     int next(int i) {
         for (int k = i >> 6; k < d.size(); ++k, i = 0) {
             uint m = d[k] & from(i);
@@ -50,6 +57,7 @@ struct range_set {
         return n;
     }
 
+    // number of maximal blocks of 1s | O(n / 64)
     int segments() {
         int s = 0;
         for (int k = 0; k < d.size(); ++k) {

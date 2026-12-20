@@ -1,15 +1,15 @@
-// Sparse Table 2D: static rectangle queries, idempotent merge
-// Time: O(N M log N log M) build, O(1) query | Space: the same
-// Note: query(r1, c1, r2, c2) covers rows [r1, r2], columns [c1, c2]
+// Sparse Table 2D: static rectangle query
 struct sparse_table_2d {
     vector<vector<vector<vector<int>>>> t;
 
+    // merge(x, x) = x
     int merge(int x, int y) { return gcd(x, y); }
 
-    sparse_table_2d(const vector<vector<int>> &a) {
-        int n = a.size(), m = a[0].size();
+    // a = v | O(n m log n log m) | S(n m log n log m)
+    sparse_table_2d(const vector<vector<int>> &v) {
+        int n = v.size(), m = v[0].size();
         int ln = __lg(n) + 1, lm = __lg(m) + 1;
-        t.assign(ln, vector(lm, a));
+        t.assign(ln, vector(lm, v));
         for (int x = 0; x < ln; ++x) {
             for (int y = 0; y < lm; ++y) {
                 if (x == 0 and y == 0) continue;
@@ -24,6 +24,7 @@ struct sparse_table_2d {
         }
     }
 
+    // merge of a[r1..r2][c1..c2] | O(1)
     int query(int r1, int c1, int r2, int c2) {
         int x = __lg(r2 - r1 + 1), y = __lg(c2 - c1 + 1);
         r2 -= (1 << x) - 1, c2 -= (1 << y) - 1;

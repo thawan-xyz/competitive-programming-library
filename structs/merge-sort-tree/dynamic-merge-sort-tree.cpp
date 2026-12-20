@@ -1,19 +1,18 @@
-// Dynamic Merge Sort Tree: range queries with point updates
-// Time: build O(N log^2 N) | Update/Query: O(log^2 N) | Space: O(N log N)
-// Note: uses ordered set | pair<int, int> handles duplicate values
+// Dynamic Merge Sort Tree: count values <= x in a range, with point set
+// Warn: needs ordered set
 struct dynamic_merge_sort_tree {
     int n;
     vector<int> a;
     vector<ordered_set<pair<int, int>>> tree;
 
-    dynamic_merge_sort_tree(vector<int> &a): n(a.size()), a(a), tree(2 * n) {
+    // a = v | O(n log^2 n) | S(n log n)
+    dynamic_merge_sort_tree(const vector<int> &v): n(v.size()), a(v), tree(2 * n) {
         for (int i = 0; i < n; ++i) {
-            for (int j = i + n; j > 0; j >>= 1) {
-                tree[j].insert({a[i], i});
-            }
+            for (int j = i + n; j > 0; j >>= 1) tree[j].insert({a[i], i});
         }
     }
 
+    // a[i] = x | O(log^2 n)
     void update(int i, int x) {
         for (int j = i + n; j > 0; j >>= 1) {
             tree[j].erase({a[i], i});
@@ -22,11 +21,12 @@ struct dynamic_merge_sort_tree {
         a[i] = x;
     }
 
-    int less_or_equal(int i, int j, int x) {
+    // number of i in [l, r] with a[i] <= x | O(log^2 n)
+    int query(int l, int r, int x) {
         int c = 0;
-        for (i += n, j += n + 1; i < j; i >>= 1, j >>= 1) {
-            if (i & 1) c += tree[i++].order_of_key({x, n});
-            if (j & 1) c += tree[--j].order_of_key({x, n});
+        for (l += n, r += n + 1; l < r; l >>= 1, r >>= 1) {
+            if (l & 1) c += tree[l++].order_of_key({x, n});
+            if (r & 1) c += tree[--r].order_of_key({x, n});
         }
         return c;
     }
