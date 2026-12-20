@@ -1,20 +1,15 @@
-// Binomial Inversion: transforms subset group counts into exact frequency counts
-// Time: O(n^2) | Space: O(n)
-// Formula: exact[i] = sum_{j=i}^{n} (-1)^(j-i) * comb(j, i) * subsets[j]
-vector<int> binomial_inversion(const vector<int> &subsets) {
-    int n = subsets.size() - 1;
-    vector<int> exact(n + 1);
-    for (int i = 0; i <= n; ++i) {
-        int cnt = 0;
-        for (int j = i; j <= n; ++j) {
-            int term = (comb(j, i) * subsets[j]) % mod;
-            if ((j - i) & 1) {
-                cnt = (cnt - term + mod) % mod;
-            } else {
-                cnt = (cnt + term) % mod;
-            }
+// Binomial Inversion: f from g | O(n^2) | S(n)
+// Note: g[i] = sum of C(j, i) * f[j] for j >= i
+// Note: f[i] = sum of (-1)^(j - i) * C(j, i) * g[j] for j >= i
+// Warn: needs mod and comb
+vector<int> binomial_inversion(const vector<int> &g) {
+    int n = g.size();
+    vector<int> f(n);
+    for (int i = 0; i < n; ++i) {
+        for (int j = i; j < n; ++j) {
+            int x = comb(j, i) * g[j] % mod;
+            f[i] = ((j - i) % 2 == 0 ? f[i] + x : f[i] - x + mod) % mod;
         }
-        exact[i] = cnt;
     }
-    return exact;
+    return f;
 }
