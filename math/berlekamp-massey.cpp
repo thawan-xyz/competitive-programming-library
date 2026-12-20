@@ -1,4 +1,5 @@
 // Berlekamp-Massey: min c with f[i] = sum c[j] * f[i - j - 1] | O(n^2)
+// Note: f[i] = c[0] * f[i - 1] + ... + c[l - 1] * f[i - l]
 // Warn: needs mod and mod pow | needs at least 2 * l terms
 vector<int> berlekamp_massey(const vector<int> &f) {
     int n = f.size(), len = 0, gap = 0, last = 1;
