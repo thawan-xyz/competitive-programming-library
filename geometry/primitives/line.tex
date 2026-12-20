@@ -1,8 +1,10 @@
 \section{Reta}
 
-Uma reta guarda a direção \texttt{v} e a constante \texttt{c}: são os pontos $p$ com \texttt{cross(v, p)} $= c$.
-Dá para criar por dois pontos \texttt{line(p, q)} (direção $q - p$), por direção e constante \texttt{line(v, c)} ou
-pela equação $ax + by = c$ com \texttt{line(a, b, c)}.
+Uma \texttt{line<T>} guarda a direção \texttt{v} e a constante \texttt{c}: são os pontos $p$ com
+\texttt{cross(v, p)} $= c$. Dá para criar por dois pontos \texttt{line(p, q)} (direção $q - p$), por direção e
+constante \texttt{line(v, c)} ou pela equação $ax + by = c$ com \texttt{line(a, b, c)}. O que é só da reta é método
+(\texttt{l.side(p)}, \texttt{l.proj(p)}); \texttt{dist} e \texttt{inter} são funções comuns, com o mesmo nome para
+todas as formas.
 
 \subsection*{Lado, distância, projeção e reflexão}
 
@@ -23,7 +25,10 @@ pela equação $ax + by = c$ com \texttt{line(a, b, c)}.
 \begin{itemize}
   \item \texttt{side(p)} $=$ \texttt{cross(v, p)} $- c$: positivo se $p$ está à esquerda de $v$, negativo à
         direita e zero na reta. Vale $|v|$ vezes a distância com sinal, e é exato com \texttt{T} inteiro.
-  \item \texttt{dist(p)} $= |\text{side}(p)| / |v|$, a distância de $p$ até a reta.
+  \item \texttt{dist(l, p)} $= |\text{side}(p)| / |v|$, a distância de $p$ até a reta. \texttt{dist(l, r)} entre
+        duas retas é $0$ se elas se cruzam; se são paralelas, com $r.v = k \cdot l.v$, todo ponto $p$ de $r$ tem
+        \texttt{cross(l.v, p)} $= r.c / k$, então a distância é $|r.c / k - l.c| / |l.v|$, com
+        $k = \text{dot}(l.v, r.v) / |l.v|^2$.
   \item \texttt{proj(p)} é o ponto da reta mais perto de $p$, e \texttt{refl(p)} é o espelho de $p$ pela reta
         (o dobro do caminho até a projeção).
   \item \texttt{comp(p, q)} diz se $p$ vem antes de $q$ andando no sentido de $v$, comparando as projeções.
@@ -65,10 +70,10 @@ esquerda de $v$ (para a direita se $t < 0$), útil para faixas de largura fixa; 
   \node at (6.4,-0.9) {reta e segmentos};
 \end{drawing}
 
-\texttt{line\_inter(l, r)} devolve o ponto de encontro, ou vazio se as retas são paralelas.
-\texttt{line\_segment\_inter(l, a, b)} devolve onde o segmento $[a, b]$ corta a reta: vazio se as pontas estão do
-mesmo lado, um ponto se ele atravessa ou só encosta, e as duas pontas se o segmento está em cima da reta.
+\texttt{inter(l, r)} devolve o ponto de encontro, ou vazio se as retas são paralelas.
+\texttt{inter(l, s)}, que fica no \texttt{segment}, devolve onde o segmento $s$ corta a reta: vazio se as pontas
+estão do mesmo lado, um ponto se ele atravessa ou só encosta, e as duas pontas se o segmento está em cima da reta.
 
 \textbf{Exato ou real.} \texttt{side}, \texttt{dist}, \texttt{comp}, \texttt{perp\_through} e
 \texttt{parallel\_through} funcionam com \texttt{T} inteiro. \texttt{shift}, \texttt{proj}, \texttt{refl} e as
-interseções exigem \texttt{T} real (têm \texttt{assert}).
+interseções exigem \texttt{T} real.

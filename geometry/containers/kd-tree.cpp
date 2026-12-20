@@ -1,12 +1,11 @@
 // KD-Tree: static 2D points, nearest point and rectangle count
-// Time: O(N log N) build, nearest O(log N) average, count O(sqrt N)
-// Note: nearest returns the squared distance, inf if there are none
 struct kd_tree {
     static constexpr int inf = 9e18;
     vector<pair<int, int>> p;
     vector<array<int, 4>> box;
 
-    kd_tree(const vector<pair<int, int>> &a): p(a), box(a.size()) {
+    // points v | O(n log n) | S(n)
+    kd_tree(const vector<pair<int, int>> &v): p(v), box(v.size()) {
         auto build = [&](auto &self, int l, int r, int k) -> void {
             if (l >= r) return;
             int m = (l + r) / 2;
@@ -27,6 +26,7 @@ struct kd_tree {
         build(build, 0, p.size(), 0);
     }
 
+    // min dist2 from (x, y) to a point, or inf | O(log n) average
     int nearest(int x, int y) {
         int best = inf;
         auto rec = [&](auto &self, int l, int r, int k) -> void {
@@ -51,6 +51,7 @@ struct kd_tree {
         return best;
     }
 
+    // number of points in [qx1, qx2] x [qy1, qy2] | O(sqrt(n))
     int count(int qx1, int qy1, int qx2, int qy2) {
         auto rec = [&](auto &self, int l, int r) -> int {
             if (l >= r) return 0;

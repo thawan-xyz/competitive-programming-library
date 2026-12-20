@@ -1,8 +1,11 @@
 \section{Ponto}
 
-\texttt{point} é um \texttt{complex<T>}: \texttt{p.x} e \texttt{p.y} são as coordenadas, soma e subtração são de
-vetores e \texttt{norm(p)} $= x^2 + y^2$. Com \texttt{T} inteiro os testes são exatos; com \texttt{T} real dá para
-construir pontos novos (interseções, projeções).
+\texttt{point<T>} guarda as coordenadas \texttt{p.x} e \texttt{p.y}; soma, subtração, $-p$, $p \cdot k$ e
+$p / k$ são de vetores. As funções ficam dentro da struct como \texttt{friend}: são chamadas como funções comuns,
+\texttt{cross(a, b)}, sem precisar de \texttt{template} em cada uma, e aceitam chaves, como \texttt{dist(s, \{1, 2\})}.
+Com \texttt{T} inteiro os testes são exatos; com \texttt{T} real dá para construir pontos novos (interseções,
+projeções). Para coordenadas até $10^9$ use \texttt{long long} ou \texttt{long double}: o \texttt{double} só guarda
+inteiros exatos até $\approx 9 \cdot 10^{15}$ e erra o sinal do \texttt{cross} em pontos quase colineares.
 
 \subsection*{Produto escalar e vetorial}
 
@@ -57,11 +60,12 @@ negativo se está à direita e zero se os três são colineares. A área do tri�
 \texttt{perp(p)} $= (-y, x)$ gira $p$ em $90^\circ$ no sentido anti-horário, e \texttt{rotate(p, a)} gira $p$ em $a$ radianos (só com \texttt{T} real). \texttt{angle(v, w)} é o ângulo com
 sinal de $v$ até $w$, em $[-\pi, \pi]$: negativo quando $w$ está à direita de $v$.
 
-\subsection*{sign e dist2}
+\subsection*{sign, norm, abs e dist2}
 
 \texttt{sign(v)} devolve $-1$, $0$ ou $1$; com \texttt{T} real, valores em $[-10^{-9}, 10^{-9}]$ contam como zero.
-Use sempre \texttt{sign} ao comparar com zero. O \texttt{==} entre pontos também usa \texttt{sign} em cada coordenada, então pontos construídos que deveriam coincidir são iguais. \texttt{dist2(a, b)} $= |a - b|^2$, exato com inteiros; a
-distância é \texttt{sqrt(dist2(a, b))}.
+Use sempre \texttt{sign} ao comparar com zero. O \texttt{==} entre pontos também usa \texttt{sign} em cada coordenada, então pontos construídos que deveriam coincidir são iguais. \texttt{norm(p)} $= |p|^2$ e
+\texttt{dist2(a, b)} $= |a - b|^2$ são exatos com inteiros; \texttt{abs(p)} $= |p|$, e a distância é
+\texttt{abs(a - b)}.
 
 \subsection*{Ordenação polar}
 
@@ -75,9 +79,11 @@ distância é \texttt{sqrt(dist2(a, b))}.
 \end{drawing}
 
 \texttt{polar\_sort(p, o, v)} ordena os pontos pelo ângulo em torno de $o$, no sentido anti-horário, começando logo
-depois da direção oposta a $v$ (tracejada). \texttt{is\_upper} separa as duas metades (o lado esquerdo de $v$, junto
-com a direção oposta, vem depois) e, dentro de cada metade, o \texttt{cross} decide a ordem; pontos na mesma direção
-saem do mais perto para o mais longe, como 4 e 5. Exato com \texttt{T} inteiro, sem \texttt{atan2}.
+depois da direção oposta a $v$ (tracejada), ou seja, pelo ângulo até $v$ em $(-\pi, \pi]$. A lambda \texttt{upper}
+separa as duas metades (o lado esquerdo de $v$, junto com a direção oposta, vem depois) e, dentro de cada metade, o
+\texttt{cross} decide a ordem; pontos na mesma direção
+saem do mais perto para o mais longe, como 4 e 5. Exato com \texttt{T} inteiro, sem \texttt{atan2}. Por padrão
+$o = (0, 0)$ e $v = (1, 0)$, a mesma ordem do \texttt{atan2}.
 
 \subsection*{Par mais próximo}
 

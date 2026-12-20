@@ -1,7 +1,7 @@
 \section{Semirreta}
 
-A semirreta \texttt{(a, b)} começa em $a$ e segue para sempre na direção de $b$. Se $a = b$, ela é só o ponto $a$.
-\texttt{on\_ray(a, b, p)} diz se $p$ está nela: na reta (\texttt{orient} $= 0$) e não atrás de $a$
+A semirreta \texttt{ray<T>\{a, b\}} começa em $a$ e segue para sempre na direção de $b$. Se $a = b$, ela é só o
+ponto $a$. \texttt{contains(r, p)} diz se $p$ está nela: na reta (\texttt{orient} $= 0$) e não atrás de $a$
 (\texttt{dot(b - a, p - a)} $\ge 0$).
 
 \subsection*{Distância de um ponto}
@@ -20,9 +20,15 @@ A semirreta \texttt{(a, b)} começa em $a$ e segue para sempre na direção de $
   \node[fig_accent] at (5.2,-1.1) {dot $> 0$};
 \end{drawing}
 
-\texttt{ray\_point(a, b, p)}: se $p$ está à frente de $a$ (região azul, \texttt{dot(b - a, p - a)} $> 0$), a
+\texttt{dist(r, p)}: se $p$ está à frente de $a$ (região azul, \texttt{dot(b - a, p - a)} $> 0$), a
 distância é até a reta, pela perpendicular. Se está atrás, como $p'$, o ponto mais perto da semirreta é a própria
 origem $a$.
+
+\subsection*{Distância até uma reta}
+
+\texttt{dist(l, r)}: a semirreta encosta na reta se a origem $a$ está nela (\texttt{side} $= 0$) ou se anda na direção
+dela, ou seja, se \texttt{side(a)} e \texttt{cross(l.v, b - a)} (quanto o \texttt{side} muda andando na semirreta)
+têm sinais opostos. Senão, ela se afasta da reta e a resposta é \texttt{dist(l, a)}.
 
 \subsection*{Distância entre duas semirretas}
 
@@ -41,9 +47,9 @@ origem $a$.
   \node at (6.2,-0.6) {não se cruzam};
 \end{drawing}
 
-\texttt{ray\_ray(a, b, c, d)}: as semirretas se encontram em $a + t \cdot v = c + s \cdot w$, com $v = b - a$ e
+\texttt{dist(r, q)}, com $r = \{a, b\}$ e $q = \{c, d\}$: as semirretas se encontram em $a + t \cdot v = c + s \cdot w$, com $v = b - a$ e
 $w = d - c$. Se não são paralelas (\texttt{cross(v, w)} $\ne 0$), elas se cruzam quando $t \ge 0$ e $s \ge 0$. Como
 \[ t = \frac{\text{cross}(c - a, w)}{\text{cross}(v, w)}, \qquad s = \frac{\text{cross}(c - a, v)}{\text{cross}(v, w)}, \]
 basta comparar o sinal dos numeradores com o do denominador, sem dividir: o teste é exato com \texttt{T} inteiro.
 Se não se cruzam (ou são paralelas), os pontos mais próximos incluem uma das origens, então a resposta é o menor entre
-\texttt{ray\_point(a, b, c)} e \texttt{ray\_point(c, d, a)}.
+\texttt{dist(r, c)} e \texttt{dist(q, a)}.

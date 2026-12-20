@@ -1,8 +1,8 @@
 \section{Círculo}
 
-Um círculo é dado pelo centro $o$ e pelo raio $r$. Todas as funções precisam de raiz quadrada, então \texttt{T} tem
-que ser ponto flutuante (o \texttt{assert} garante isso). As interseções e as tangentes devolvem um \texttt{vector}
-com os pontos encontrados.
+Um círculo \texttt{circle<T>\{o, r\}} tem centro $o$ e raio $r$. Quase todas as funções precisam de raiz quadrada,
+então \texttt{T} tem que ser real (o comentário de cada uma diz). \texttt{contains(c, p)} diz se $p$ está dentro ou na
+borda. As interseções e as tangentes devolvem um \texttt{vector} com os pontos encontrados.
 
 \subsection*{Incentro e circuncentro}
 
@@ -20,14 +20,14 @@ com os pontos encontrados.
   \draw[fig_highlight, dashed] (2,1) -- (4,0);
 \end{drawing}
 
-\texttt{incircle(a, b, c)} devolve o centro $i$ do círculo inscrito (azul), tangente aos três lados. Ele é a média
+\texttt{incircle(a, b, c)} devolve o círculo inscrito (azul), tangente aos três lados, com centro $i$. Ele é a média
 dos vértices com peso igual ao lado oposto: $i = (a \cdot |bc| + b \cdot |ac| + c \cdot |ab|) / (|ab| + |bc| + |ac|)$.
-O raio é a distância de $i$ a qualquer lado, ou $2 \cdot \text{área} / \text{perímetro}$.
+O raio é a distância de $i$ a qualquer lado, $2 \cdot \text{área} / \text{perímetro}$.
 
-\texttt{circumcircle(a, b, c)} devolve o centro $o$ do círculo que passa pelos três vértices (vermelho), o encontro das
+\texttt{circumcircle(a, b, c)} devolve o círculo que passa pelos três vértices (vermelho), com centro $o$ no encontro das
 mediatrizes. Com $v = b - a$ e $w = c - a$,
 \[ o = a + \frac{\text{perp}(v \, |w|^2 - w \, |v|^2)}{2 \, \text{cross}(v, w)}, \]
-e o raio é \texttt{sqrt(dist2(o, a))}. As duas devolvem $(0, 0)$ se o triângulo é degenerado (pontos colineares).
+e raio $|o - a|$. As duas devolvem \texttt{\{\}} (centro $(0, 0)$ e raio $0$) se o triângulo é degenerado.
 
 \subsection*{Menor círculo que cobre os pontos}
 
@@ -43,7 +43,7 @@ e o raio é \texttt{sqrt(dist2(o, a))}. As duas devolvem $(0, 0)$ se o triângul
   \fill[fig_accent] (0,0) circle (1.5pt) node[left] {$o$};
 \end{drawing}
 
-\texttt{min\_enclosing\_circle(p)} devolve \texttt{\{o, r\}}, o menor círculo com todos os pontos dentro. Ele é
+\texttt{min\_enclosing\_circle(p)} devolve o menor círculo com todos os pontos dentro. Ele é
 definido por 2 ou 3 pontos da borda (vermelhos). O algoritmo de Welzl embaralha os pontos e vai aumentando o círculo:
 se $p_i$ cai fora do círculo dos anteriores, $p_i$ está na borda do novo, então recomeça com o círculo só de $p_i$ e
 adiciona os anteriores; se $p_j$ também cai fora, os dois estão na borda (círculo de diâmetro $p_i p_j$); se $p_k$ cai
@@ -69,7 +69,7 @@ $3/i$, e o total esperado é $O(n)$.
   \fill[fig_highlight] (0,1.6) circle (2pt);
 \end{drawing}
 
-\texttt{circle\_line\_inter(o, r, l)}: $p$ é a projeção de $o$ na reta e a distância de $o$ à reta é
+\texttt{inter(c, l)}: $p$ é a projeção de $o$ na reta e a distância de $o$ à reta é
 $|\text{side}(o)| / |v|$. Por Pitágoras, $h^2 = r^2 - \text{dist}^2$. Se $h^2 < 0$ a reta passa por fora, se
 $h^2 = 0$ ela é tangente e a resposta é só $p$, e se $h^2 > 0$ os pontos são $p \pm h$ na direção de $v$.
 
@@ -86,8 +86,8 @@ $h^2 = 0$ ela é tangente e a resposta é só $p$, e se $h^2 > 0$ os pontos são
   \fill[fig_highlight] (1.386,0.8) circle (2pt);
 \end{drawing}
 
-\texttt{circle\_segment\_inter(o, r, a, b)} intersecta o círculo com a reta $ab$ e mantém só os pontos dentro do
-segmento (\texttt{in\_disk}). O ponto vazado está na reta, mas fora de $[a, b]$. Se $a = b$, o segmento é um ponto e
+\texttt{inter(c, s)}, com $s = \{a, b\}$, intersecta o círculo com a reta $ab$ e mantém só os pontos dentro do
+segmento (\texttt{contains}). O ponto vazado está na reta, mas fora de $[a, b]$. Se $a = b$, o segmento é um ponto e
 a resposta é ele mesmo se estiver na circunferência.
 
 \subsection*{Dois círculos}
@@ -110,7 +110,7 @@ a resposta é ele mesmo se estiver na circunferência.
   \fill[fig_highlight] (1.74,-0.986) circle (2pt);
 \end{drawing}
 
-\texttt{circle\_inter(o1, r1, o2, r2)}: com $v = o_2 - o_1$ e $d = |v|$, os pontos de interseção ficam na
+\texttt{inter(c, d)}, com $c = \{o_1, r_1\}$ e $d = \{o_2, r_2\}$: com $v = o_2 - o_1$ e $d = |v|$, os pontos de interseção ficam na
 perpendicular a $v$ que passa por $p$. Igualando $h^2$ nos dois triângulos retângulos,
 $|o_1 p| = (d^2 + r_1^2 - r_2^2) / 2d$ e $h^2 = r_1^2 - |o_1 p|^2$. O código guarda $\text{op} = d \cdot |o_1 p|$
 para não dividir antes da hora. Como antes, $h^2 < 0$ não tem interseção, $h^2 = 0$ é tangente, e senão os pontos
@@ -136,7 +136,7 @@ são $p \pm h$ na direção de \texttt{perp(v)}. Círculos com o mesmo centro de
   \node[fig_highlight] at (2.27,0) {$\theta_2$};
 \end{drawing}
 
-\texttt{circle\_inter\_area(o1, r1, o2, r2)}: a lente (azul) é a soma de dois segmentos circulares, um de cada
+\texttt{inter\_area(c, d)}: a lente (azul) é a soma de dois segmentos circulares, um de cada
 círculo, separados pela corda. O segmento do círculo $i$ com ângulo central $\theta_i$ tem área
 $r_i^2 (\theta_i - \sin \theta_i) / 2$, e $\theta_1 = 2 \arccos\big((d^2 + r_1^2 - r_2^2) / 2 d r_1\big)$ vem da
 lei dos cossenos (o \texttt{clamp} evita \texttt{acos} de $1 + \varepsilon$). Se $d \ge r_1 + r_2$ eles não se
@@ -159,7 +159,7 @@ tocam e a área é 0; se $d \le |r_1 - r_2|$ um está dentro do outro e a área 
   \fill[fig_highlight] (0.5625,-1.3905) circle (2pt) node[below right] {$t_1$};
 \end{drawing}
 
-\texttt{circle\_tangents(o, r, p)} devolve os pontos onde as retas que saem de $p$ tocam o círculo. O triângulo
+\texttt{tangents(c, p)} devolve os pontos onde as retas que saem de $p$ tocam o círculo. O triângulo
 $o\,t\,p$ tem ângulo reto em $t$, então, com $v = p - o$ e $d = |v|$, a sombra de $t - o$ em $v$ mede $r^2 / d$
 (o ponto $q$) e a altura mede $r \sqrt{d^2 - r^2} / d$, na direção de \texttt{perp(v)}. Se $p$ está dentro do
 círculo não há tangente; se está na borda, a resposta é o próprio $p$.
@@ -179,7 +179,7 @@ círculo não há tangente; se está na borda, a resposta é o próprio $p$.
   \foreach \p in {(0.533,1.075), (4.144,-0.717), (0.533,-1.075), (4.144,0.717)} \fill[fig_highlight] \p circle (2pt);
 \end{drawing}
 
-\texttt{circle\_circle\_tangents(o1, r1, o2, r2)} devolve cada tangente como o par de pontos onde ela toca os dois
+\texttt{tangents(c, d)} devolve cada tangente como o par de pontos onde ela toca os dois
 círculos, então \texttt{line(a, b)} é a reta. As externas (azul) deixam os círculos do mesmo lado e as internas
 (vermelho) passam entre eles. Se $w$ é a normal unitária da reta, a distância dela aos centros dá
 \texttt{dot(w, v)} $= r_1 - r_2$ nas externas; as internas são a mesma conta trocando $r_2$ por $-r_2$, e o laço em
