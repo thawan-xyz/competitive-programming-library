@@ -155,8 +155,8 @@ void print_code(const fs::path &path) {
     cout << "\\end{lstlisting}\n";
 }
 
-// sections are the folders of the root, files are found recursively and sorted by name, ignoring the subfolder,
-// with the .tex first
+// sections are the folders of the root, files are found recursively, the ones of the section first and then each
+// subfolder, sorted by name inside each, with the .tex first
 vector<pair<string, vector<file>>> load_sections() {
     vector<fs::path> folders;
     for (auto &e : fs::directory_iterator(root)) {
@@ -171,7 +171,7 @@ vector<pair<string, vector<file>>> load_sections() {
             fs::path p = e.path(), rel = fs::relative(p, folder);
             string ext = p.extension(), sub = rel.parent_path();
             if (not e.is_regular_file() or (ext != ".cpp" and ext != ".py" and ext != ".sh" and ext != ".tex")) continue;
-            string key = rel.stem().string() + (ext == ".tex" ? "." : ext) + "/" + sub;
+            string key = (sub.empty() ? "0" : "1" + sub) + "/" + rel.stem().string() + (ext == ".tex" ? "." : ext);
             ranges::transform(key, key.begin(), ::tolower);
             files.push_back({key, {p.stem(), sub.empty() ? "" : sub + "/", p}});
         }
@@ -206,7 +206,8 @@ int main(int argc, char **argv) {
     for (auto &[name, files] : sections) for (auto &f : files) if (f.path.extension() == ".cpp") cpps.push_back(f.path);
     load_hashes(cpps);
 
-    // index, a name that repeats in the same folder (like x.tex and x.cpp) appears once, linking to the first
+    // index, a name that repeats in the same folder (like x.tex and x.cpp) appears once, linking to the first, and each
+    // subfolder starts with its name
     cout << "\\tocbegin\n";
     for (int s = 0, id = 0; s < sections.size(); ++s) {
         auto &[name, files] = sections[s];
@@ -217,7 +218,11 @@ int main(int argc, char **argv) {
             if (i == 0 or files[i].name != files[i - 1].name or files[i].folder != files[i - 1].folder) items.push_back(i);
         }
         for (int i = 0; i < items.size(); ++i) {
-            cout << "\\tocitem{" << s + 1 << "}{" << id + items[i] + 1 << "}{" << escape(files[items[i]].name) << "}\n";
+            auto &f = files[items[i]];
+            if (f.folder != (i == 0 ? "" : files[items[i - 1]].folder)) {
+                cout << "\\tocsub{" << s + 1 << "}{" << escape(f.folder.substr(0, f.folder.size() - 1)) << "}\n";
+            }
+            cout << "\\tocitem{" << s + 1 << "}{" << id + items[i] + 1 << "}{" << escape(f.name) << "}\n";
             if (items.size() > 1 and (i == 0 or i == items.size() - 2)) cout << "\\nobreak\n";
         }
         id += files.size();

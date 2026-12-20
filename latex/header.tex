@@ -289,14 +289,22 @@
 
 \newcommand{\tocstyle}{\fontsize{6pt}{7pt}\selectfont\raggedright\clubpenalty=10000 \widowpenalty=10000 }
 
+% index: a bar for each section, the name of each subfolder with a line after it, and its files a little to the right
+\newif\iftocsub
 \newcommand{\tocbar}[2]{%
   \expandafter\gdef\csname secname#1\endcsname{#2}%
+  \global\tocsubfalse
   \barbox{sec#1}{\color{white}\fontsize{6pt}{7pt}\selectfont\bfseries}{#2}%
   \vskip 0.8pt\nobreak
 }
 \newcommand{\tocgap}{\par\vskip 2pt }
+\newcommand{\tocsub}[2]{%
+  \global\tocsubtrue
+  \par\vskip 1pt\noindent{\color{sec#1}\fontsize{5.6pt}{6.6pt}\selectfont\bfseries #2}\hskip 0.3em
+  {\color{sec#1!45}\leaders\hrule height 2.4pt depth -2pt\hfill}\par\nobreak
+}
 \newcommand{\tocitem}[3]{%
-  \noindent\hangindent=0.9em \hangafter=1
+  \noindent\iftocsub\hspace*{0.6em}\hangindent=1.5em \else\hangindent=0.9em \fi\hangafter=1
   \hyperref[f#2]{#3}\nobreak\hskip 0.25em{\color{black!40}\dotfill}\nobreak\hskip 0.25em
   \textbf{\pageref{f#2}}\par
 }
