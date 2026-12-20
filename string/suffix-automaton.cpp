@@ -1,7 +1,8 @@
 // Suffix Automaton: smallest automaton that reads every substring of s
-// Time: O(26 N) | Space: O(26 N)
-// Note: root = 1 | each state groups substrings with the same end positions
+// Note: a state groups the substrings with the same set of end positions
+// Warn: strings in a..z | root = 1, state 0 is null
 struct suffix_automaton {
+    // pos = end of the first occurrence | cnt = occurrences, after count
     struct node {
         int len = 0, pos = -1;
         int link = 0, cnt = 0;
@@ -11,6 +12,7 @@ struct suffix_automaton {
     int last = 1;
     vector<node> tree = {node(), node()};
 
+    // s += h | O(26) amortized
     void extend(char h) {
         int c = h - 'a', cur = tree.size(), i = last;
         tree.push_back({tree[last].len + 1, tree[last].len, 1, 1});
@@ -36,28 +38,29 @@ struct suffix_automaton {
         tree[cur].link = tree[j].link = clone;
     }
 
+    // state of t, or 0 if t is not a substring | O(size(t))
     int find(const string &t) {
         int i = 1;
-        for (char h : t) {
-            int c = h - 'a';
-            i = tree[i].next[c];
-        }
+        for (char h : t) i = tree[i].next[h - 'a'];
         return i;
     }
 
-    void count_occurrences() {
-        vector<int> ord(tree.size() - 2); iota(ord.begin(), ord.end(), 2);
-        sort(ord.rbegin(), ord.rend(), [&](int i, int j) { return tree[i].len < tree[j].len; });
-        for (int i : ord) {
-            tree[tree[i].link].cnt += tree[i].cnt;
-        }
+    // once, after the extends | fills cnt | O(n log n)
+    void count() {
+        vector<int> order(tree.size() - 2);
+        iota(order.begin(), order.end(), 2);
+        sort(order.begin(), order.end(), [&](int i, int j) {
+            return tree[i].len > tree[j].len;
+        });
+        for (int i : order) tree[tree[i].link].cnt += tree[i].cnt;
     }
 
-    int distinct_substrings() {
-        int dist = 0;
+    // number of distinct nonempty substrings | O(n)
+    int distinct() {
+        int ans = 0;
         for (int i = 2; i < tree.size(); ++i) {
-            dist += tree[i].len - tree[tree[i].link].len;
+            ans += tree[i].len - tree[tree[i].link].len;
         }
-        return dist;
+        return ans;
     }
 };

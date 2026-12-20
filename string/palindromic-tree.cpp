@@ -1,42 +1,31 @@
+// Palindromic Tree: one node for each distinct palindrome of s
+// Note: link = longest proper palindromic suffix | size(tree) - 2 nodes
+// Warn: strings in a..z | 0 is the root of len 0, 1 the root of len -1
 struct palindromic_tree {
     struct node {
-        int length, fail;
-        array<int, 26> child = {};
-
-        node(int length): length(length), fail(0) {}
+        int len, link = 0;
+        array<int, 26> next = {};
     };
 
-    int suffix;
-    vector<char> text;
-    vector<node> tree;
+    int last = 0;
+    string s = "$";
+    vector<node> tree = {{0, 1}, {-1, 0}};
 
-    palindromic_tree(int n): suffix(0) {
-        text.reserve(n + 5);
-        text.push_back('$');
-        tree.reserve(n + 5);
-        tree.push_back(node(0));
-        tree.push_back(node(-1));
-        tree[0].fail = 1;
+    int follow(int i) {
+        while (s[s.size() - tree[i].len - 2] != s.back()) i = tree[i].link;
+        return i;
     }
 
-    int follow(int id) {
-        while (text[(text.size() - tree[id].length) - 2] != text.back()) {
-            id = tree[id].fail;
+    // s += h, last = longest palindromic suffix | O(1) amortized
+    void extend(char h) {
+        int c = h - 'a';
+        s += h;
+        last = follow(last);
+        if (tree[last].next[c] == 0) {
+            int link = tree[follow(tree[last].link)].next[c];
+            tree.push_back({tree[last].len + 2, link});
+            tree[last].next[c] = tree.size() - 1;
         }
-        return id;
-    }
-
-    void insert(char c) {
-        text.push_back(c);
-        suffix = follow(suffix);
-
-        if (not tree[suffix].child[c - 'a']) {
-            int id = tree.size();
-            tree.push_back(node(tree[suffix].length + 2));
-
-            tree[id].fail = tree[follow(tree[suffix].fail)].child[c - 'a'];
-            tree[suffix].child[c - 'a'] = id;
-        }
-        suffix = tree[suffix].child[c - 'a'];
+        last = tree[last].next[c];
     }
 };
