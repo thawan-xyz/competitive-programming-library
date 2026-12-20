@@ -1,20 +1,22 @@
-// Segment Tree Merge: sparse segment trees over [low, high] that merge
-// Time: O(log U) update, query and kth | O(N log U) all the merges
-// Note: a tree is its root, 0 is the empty tree
-// Note: merge(a, b) returns the union and reuses the nodes of a and b
-// Note: + joins children, merges leaves and applies updates
-// Note: node() must be the identity | kth uses cnt as the count
+// Merge Segment Tree: sparse segment trees over [low, high] that merge
+// Note: a tree is its root, 0 is the empty tree | u = high - low
+// Warn: node() is the identity
 struct merge_segment_tree {
     struct node {
         int cnt = 0;
 
-        node operator+(const node &o) const { return {cnt + o.cnt}; }
+        // l + r, also joins two leaves and applies updates
+        node operator+(const node &r) const {
+            const node &l = *this;
+            return {l.cnt + r.cnt};
+        }
     };
 
     int low, high;
     vector<node> t = {node()};
     vector<int> left = {0}, right = {0};
 
+    // positions in [low, high], no trees | O(1)
     merge_segment_tree(int low, int high): low(low), high(high) {}
 
     int make() {
@@ -24,6 +26,7 @@ struct merge_segment_tree {
 
     void pull(int p) { t[p] = t[left[p]] + t[right[p]]; }
 
+    // a[i] = a[i] + x in the tree p, returns its root | O(log u)
     int update(int p, int i, node x) {
         auto rec = [&](auto &self, int p, int l, int r) -> int {
             if (p == 0) p = make();
@@ -36,6 +39,7 @@ struct merge_segment_tree {
         return rec(rec, p, low, high);
     }
 
+    // a[ql] + ... + a[qr] in the tree p | O(log u)
     node query(int p, int ql, int qr) {
         auto rec = [&](auto &self, int p, int l, int r) -> node {
             if (p == 0 or qr < l or r < ql) return node();
@@ -47,6 +51,7 @@ struct merge_segment_tree {
         return rec(rec, p, low, high);
     }
 
+    // k < cnt of p | min i with cnt of a[low..i] > k | O(log u)
     int kth(int p, int k) {
         int l = low, r = high;
         while (l < r) {
@@ -57,6 +62,7 @@ struct merge_segment_tree {
         return l;
     }
 
+    // union of a and b, using their nodes | O(n log u) for all merges
     int merge(int a, int b) {
         auto rec = [&](auto &self, int a, int b, int l, int r) -> int {
             if (a == 0 or b == 0) return a + b;
