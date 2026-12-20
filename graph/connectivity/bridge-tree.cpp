@@ -1,7 +1,6 @@
-// Bridge Tree: condenses 2-edge-connected components into single nodes
-// Time: O(V + E) | Space: O(V + E)
-// Note: returns a tree and an id array where id[a] is the new node id of original vertex a
-pair<vector<vector<int>>, vector<int>> bridge_tree(vector<vector<int>> &g) {
+// Bridge Tree: one node for each 2-edge-connected component | O(n + m)
+// Note: returns {tree, id}, id[a] = node of a | tree edges = bridges
+pair<vector<vector<int>>, vector<int>> bridge_tree(const vector<vector<int>> &g) {
     int n = g.size(), t = 0;
     vector<int> tin(n, -1), low(n), id(n), st;
     vector<vector<int>> bt;
@@ -16,32 +15,23 @@ pair<vector<vector<int>>, vector<int>> bridge_tree(vector<vector<int>> &g) {
             }
             if (tin[b] != -1) {
                 low[a] = min(low[a], tin[b]);
-            } else {
-                self(self, b, a);
-                low[a] = min(low[a], low[b]);
+                continue;
             }
+            self(self, b, a);
+            low[a] = min(low[a], low[b]);
         }
-        if (low[a] == tin[a]) {
-            int i = bt.size();
-            bt.emplace_back();
-            while (true) {
-                int c = st.back(); st.pop_back();
-                id[c] = i;
-                if (c == a) break;
-            }
+        if (low[a] != tin[a]) return;
+        int c = -1;
+        while (c != a) {
+            c = st.back();
+            st.pop_back();
+            id[c] = bt.size();
         }
+        bt.emplace_back();
     };
-    for (int i = 0; i < n; ++i) {
-        if (tin[i] == -1) {
-            dfs(dfs, i, -1);
-        }
-    }
+    for (int a = 0; a < n; ++a) if (tin[a] == -1) dfs(dfs, a, -1);
     for (int a = 0; a < n; ++a) {
-        for (int b : g[a]) {
-            if (id[a] != id[b]) {
-                bt[id[a]].push_back(id[b]);
-            }
-        }
+        for (int b : g[a]) if (id[a] != id[b]) bt[id[a]].push_back(id[b]);
     }
     return {bt, id};
 }

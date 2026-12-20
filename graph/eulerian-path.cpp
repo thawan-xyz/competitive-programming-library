@@ -1,7 +1,8 @@
-// Hierholzer: walks from s using every edge exactly once
-// Time: O(V + E) | Space: O(V + E)
-// Note: g[a] has {b, id}, ids from 0, undirected edges in both lists
-// Note: returns the vertices of the walk, or {} if it misses an edge
+// Eulerian Path: walk that uses every edge exactly once
+// Note: g[a] has {b, id} | undirected if every id appears twice
+// Warn: the ids are 0..m-1
+
+// walk from s with every edge, or {} if it misses one | O(n + m)
 vector<int> hierholzer(vector<vector<pair<int, int>>> &g, int s) {
     int m = 0;
     for (auto &v : g) for (auto [b, id] : v) m = max(m, id + 1);
@@ -21,17 +22,17 @@ vector<int> hierholzer(vector<vector<pair<int, int>>> &g, int s) {
     return path;
 }
 
-// Eulerian Path: uses every edge exactly once, from s to t
-// Time: O(V + E) | Space: O(V + E) | needs hierholzer
-// Note: s or t = -1 means any | undirected if every id appears twice
+// eulerian path from s to t, -1 for any, or {} if none | O(n + m)
 vector<int> eulerian_path(vector<vector<pair<int, int>>> &g, int s = -1, int t = -1) {
     int n = g.size(), first = 0, m = 0, k = 0;
     vector<int> d(n), odd;
     for (auto &v : g) for (auto [b, id] : v) m = max(m, id + 1), k++;
     bool undirected = k == 2 * m;
-    for (int a = 0; a < n; ++a) for (auto [b, id] : g[a]) {
-        if (undirected) d[a] ^= 1;
-        else d[a]++, d[b]--;
+    for (int a = 0; a < n; ++a) {
+        for (auto [b, id] : g[a]) {
+            if (undirected) d[a] ^= 1;
+            else d[a]++, d[b]--;
+        }
     }
     for (int a = n - 1; a >= 0; --a) {
         if (abs(d[a]) > 1) return {};
@@ -49,8 +50,7 @@ vector<int> eulerian_path(vector<vector<pair<int, int>>> &g, int s = -1, int t =
     return path;
 }
 
-// Eulerian Circuit: an eulerian path that ends where it starts
-// Time: O(V + E) | Space: O(V + E) | needs eulerian_path
+// eulerian path from s back to s, -1 for any, or {} if none | O(n + m)
 vector<int> eulerian_circuit(vector<vector<pair<int, int>>> &g, int s = -1) {
     vector<int> p = eulerian_path(g, s, s);
     return p.size() and p[0] == p.back() ? p : vector<int>();

@@ -1,9 +1,10 @@
-// Dominator Tree: a dominates b if every path from s to b passes through a, the tree links each vertex to its closest dominator
-// Time: O((V + E) log V) | Space: O(V + E)
-// Note: returns the children of each vertex in the tree rooted at s | vertices not reachable from s are left out
-vector<vector<int>> dominator_tree(int s, vector<vector<int>> &g) {
+// Dominator Tree: tree[a] = b whose closest dominator is a | O(m log n)
+// Note: a dominates b if every path from s to b passes through a
+// Warn: tree rooted at s, without the vertices not reachable from s
+vector<vector<int>> dominator_tree(int s, const vector<vector<int>> &g) {
     int n = g.size();
-    vector<int> tin(n, -1), order, parent(n), semi(n), idom(n), anc(n), best(n);
+    vector<int> tin(n, -1), order, parent(n), semi(n);
+    vector<int> idom(n), anc(n), best(n);
     vector<vector<int>> rev(n), bucket(n);
     auto dfs = [&](auto &self, int a) -> void {
         tin[a] = order.size(), order.push_back(a);
