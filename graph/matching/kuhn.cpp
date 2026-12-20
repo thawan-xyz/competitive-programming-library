@@ -1,4 +1,4 @@
-// Kuhn: max matching of a bipartite graph | O(n m), usually much faster | S(n)
+// Kuhn: max matching of a bipartite graph | O(n m) | S(n)
 // Note: match[a] = vertex matched with a, or -1
 vector<int> kuhn(const vector<vector<int>> &g) {
     int n = g.size(), itr = 0;

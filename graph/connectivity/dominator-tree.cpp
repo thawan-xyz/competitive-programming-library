@@ -1,4 +1,4 @@
-// Dominator Tree: tree[a] = b whose closest dominator is a | O(m log n)
+// Dominator Tree: tree[a] = b whose closest dominator is a | O(m log n) | S(n + m)
 // Note: a dominates b if every path from s to b passes through a
 // Warn: tree rooted at s, without the vertices not reachable from s
 vector<vector<int>> dominator_tree(int s, const vector<vector<int>> &g) {

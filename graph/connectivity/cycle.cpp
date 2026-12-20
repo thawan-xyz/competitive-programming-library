@@ -1,4 +1,4 @@
-// Cycle: vertices of some cycle in order, or {} if none | O(n + m)
+// Cycle: vertices of a cycle in order, or {} if none | O(n + m) | S(n)
 // Note: undirected skips the edge back to the parent only once
 vector<int> find_cycle(const vector<vector<int>> &g, bool undirected) {
     int n = g.size();

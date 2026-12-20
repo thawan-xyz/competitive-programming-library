@@ -1,4 +1,4 @@
-// Hungarian: min cost matching of rows and columns | O(n m min(n, m)) | S(n m)
+// Hungarian: min cost row-column matching | O(n m min(n, m)) | S(n m)
 // Note: {cost, ans}, ans[i] = column of row i, or -1 | for max, negate g
 pair<int, vector<int>> hungarian(const vector<vector<int>> &g) {
     const int inf = 1e18;

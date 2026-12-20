@@ -1,5 +1,5 @@
 // Steiner Tree: min tree with terminals 0..k-1 | O(3^k n + 2^k m log n)
-// Note: dp[mask][a] = min tree with a and the terminals in mask
+// Note: dp[mask][a] = min tree with a and terminals in mask | S(2^k n)
 // Warn: undirected, weights >= 0
 vector<vector<int>> steiner_tree(int k, const vector<vector<pair<int, int>>> &g) {
     const int inf = 1e18;

@@ -1,4 +1,4 @@
-// Leaf Peeling: {diameter in edges, centers} of the tree g | O(n)
+// Leaf Peeling: {diameter in edges, centers} of the tree g | O(n) | S(n)
 // Warn: vertices are first..size(g)-1, first = 0 or 1
 pair<int, vector<int>> leaf_peeling(int first, const vector<vector<int>> &g) {
     int n = g.size() - first, layers = 0;

@@ -1,4 +1,4 @@
-// Max Clique: vertices of a maximum clique | O(3^(n / 3))
+// Max Clique: vertices of a maximum clique | O(3^(n / 3)) | S(n)
 // Note: max independent set = max clique of the complement
 vector<int> max_clique(const vector<vector<int>> &g) {
     auto size = [](int x) -> int { return __builtin_popcountll(x); };
