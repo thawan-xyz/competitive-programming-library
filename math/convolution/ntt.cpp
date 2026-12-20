@@ -1,5 +1,5 @@
-vector<int> roots = {0, 1};
-
+// Number Theoretic Transform: product of polynomials modulo mod
+// Warn: mod = c * 2^e + 1 with root 3
 template<int mod = 998244353> void ntt(vector<int> &f, bool inv) {
     static vector<int> roots = {0, 1};
     int n = f.size();
@@ -29,6 +29,7 @@ template<int mod = 998244353> void ntt(vector<int> &f, bool inv) {
     }
 }
 
+// c[k] = sum of a[i] * b[j] for i + j = k, % mod | O(n log n)
 template<int mod = 998244353> vector<int> convolution(vector<int> a, vector<int> b) {
     if (a.empty() or b.empty()) return {};
     int n = a.size() + b.size() - 1, m = 1;
