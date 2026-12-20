@@ -1,5 +1,5 @@
 // Multi Extended GCD: c with sum of a[i] * c[i] = gcd(a) | O(n log m)
-// Warn: needs extended gcd | c[i] can grow fast with n
+// Warn: needs extended_gcd | c[i] can grow fast with n
 vector<int> multi_extended_gcd(const vector<int> &a) {
     int n = a.size(), g = a[0];
     vector<int> c(n, 1), h(n);

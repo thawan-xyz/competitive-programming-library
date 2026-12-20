@@ -1,6 +1,6 @@
 // XOR Basis: reduced basis of the inserted numbers, for subset xors
 // Note: basis[i] has highest bit i | results are bitsets
-// Warn: ways needs mod and mod pow | kth needs k < 2^r
+// Warn: ways needs mod and mod_pow | kth needs k < 2^r
 template<int bits>
 struct xor_basis {
     int n = 0, r = 0;
