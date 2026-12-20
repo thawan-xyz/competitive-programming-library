@@ -1,5 +1,6 @@
 // Dynamic Connectivity: offline components while edges come and go
-// needs rollback_dsu | k = number of calls to insert
+// Note: k = number of calls to insert
+// Warn: needs rollback_dsu
 struct dynamic_connectivity {
     int n, q;
     vector<vector<pair<int, int>>> tree;

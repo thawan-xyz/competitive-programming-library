@@ -1,5 +1,5 @@
 // Dynamic Merge Sort Tree: count values <= x in a range, with point set
-// Warn: needs ordered set
+// Warn: needs ordered_set
 struct dynamic_merge_sort_tree {
     int n;
     vector<int> a;

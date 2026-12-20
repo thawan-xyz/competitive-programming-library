@@ -1,5 +1,5 @@
 // Range BIT: range add and prefix sum
-// Warn: needs BIT
+// Warn: needs bit
 struct range_bit {
     bit m, s;
 
