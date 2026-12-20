@@ -1,16 +1,12 @@
-// Bounded Subset Sum: maximizes subset sum without exceeding the target
-// Time: O(N * max(W)) | Space: O(max(W))
-// Note: efficient for huge targets with small weights
-int bounded_subset_sum(const vector<int> &w, int target) {
+// Bounded Subset Sum: max subset sum <= t | O(n max(w)) | S(max(w))
+// Note: fast for a huge t with small weights
+int bounded_subset_sum(const vector<int> &w, int t) {
     int n = w.size(), k = 0, s = 0;
-    while (k < n and s + w[k] <= target) {
-        s += w[k++];
-    }
+    while (k < n and s + w[k] <= t) s += w[k++];
     if (k == n) return s;
     int m = *max_element(w.begin(), w.end());
-    vector<int> pre;
-    vector<int> cur(2 * m, -1);
-    cur[s - target + m] = k;
+    vector<int> cur(2 * m, -1), pre;
+    cur[s - t + m] = k;
     for (int i = k; i < n; ++i) {
         pre = cur;
         for (int x = 0; x < m; ++x) {
@@ -24,5 +20,5 @@ int bounded_subset_sum(const vector<int> &w, int target) {
     }
     int x = m;
     while (cur[x] == -1) x--;
-    return x + target - m;
+    return x + t - m;
 }

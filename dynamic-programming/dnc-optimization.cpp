@@ -1,7 +1,6 @@
-// Divide and Conquer Optimization: 1..n in k contiguous groups, min cost
-// Time: O(K N log N) calls of cost | Space: O(N)
-// Note: needs cost(l, r), the cost of the group [l, r]
-// Note: the best end of a group never moves left as its start grows
+// DnC Optimization: min cost of 1..n in k groups | O(k n log n)
+// Note: best end of the group starting at l never decreases as l grows
+// Warn: needs cost(l, r) of the group [l, r]
 int dnc_optimization(int n, int k) {
     const int inf = 1e18;
     vector<int> prev(n + 2, inf), cur(n + 2, inf);
