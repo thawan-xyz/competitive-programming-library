@@ -1,7 +1,5 @@
-/*
-Bounded Subset Sum: max subset sum <= t | O(n max(w)) | S(max(w))
-Note: fast for a huge t with small weights
-*/
+// Bounded Subset Sum: max subset sum <= t | O(n max(w)) | S(max(w))
+// Note: fast for a huge t with small weights
 int bounded_subset_sum(const vector<int> &w, int t) {
     int n = w.size(), k = 0, s = 0;
     while (k < n and s + w[k] <= t) s += w[k++];

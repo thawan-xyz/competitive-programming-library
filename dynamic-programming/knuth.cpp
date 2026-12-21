@@ -1,9 +1,7 @@
-/*
-Knuth Optimization: ans[1][n] of an interval dp | O(n^2) | S(n^2)
-Note: ans[l][r] = min of ans[l][k] + ans[k + 1][r] + cost(l, r)
-Note: opt[l][r - 1] <= opt[l][r] <= opt[l + 1][r]
-Warn: needs cost(l, r), also used for ans[l][l] = cost(l, l)
-*/
+// Knuth Optimization: ans[1][n] of an interval dp | O(n^2) | S(n^2)
+// Note: ans[l][r] = min of ans[l][k] + ans[k + 1][r] + cost(l, r)
+// Note: opt[l][r - 1] <= opt[l][r] <= opt[l + 1][r]
+// Warn: needs cost(l, r), also used for ans[l][l] = cost(l, l)
 int knuth(int n) {
     const int inf = 1e18;
     vector<vector<int>> ans(n + 2, vector<int>(n + 2)), opt = ans;
