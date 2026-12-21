@@ -4,23 +4,24 @@ template <typename T> int sign(T v) {
     else return (v > 0) - (v < 0);
 }
 
+// cross(p, q): > 0 if q is to the left of p
+// norm(p): abs(p)^2
+// orient(a, b, c): > 0 if c is to the left of a -> b
+// perp(p): p rotated by 90 degrees counter-clockwise
+// rotate(p, a): T float | p rotated by a radians counter-clockwise
+// angle(v, w): angle from v to w in [-pi, pi], > 0 if counter-clockwise
+// closest_pair(p): n >= 2 | {min dist2, i, j} | O(n log n)
+// Note: every function is O(1), except closest_pair
 template <typename T> struct point {
     T x = 0, y = 0;
 
     point() {}
-
     point(T x, T y): x(x), y(y) {}
-
     point operator+(point o) const { return {x + o.x, y + o.y}; }
-
     point operator-(point o) const { return {x - o.x, y - o.y}; }
-
     point operator-() const { return {-x, -y}; }
-
     point operator*(T k) const { return {x * k, y * k}; }
-
     point operator/(T k) const { return {x / k, y / k}; }
-
     bool operator<(point o) const { return pair(x, y) < pair(o.x, o.y); }
 
     bool operator==(point o) const {
@@ -32,36 +33,25 @@ template <typename T> struct point {
     }
 
     friend T dot(point p, point q) { return p.x * q.x + p.y * q.y; }
-
-    // > 0 if q is to the left of p
     friend T cross(point p, point q) { return p.x * q.y - p.y * q.x; }
-
-    // abs(p)^2
     friend T norm(point p) { return dot(p, p); }
-
     friend float abs(point p) { return sqrt(norm(p)); }
-
     friend T dist2(point a, point b) { return norm(a - b); }
 
-    // > 0 if c is to the left of a -> b
     friend T orient(point a, point b, point c) {
         return cross(b - a, c - a);
     }
 
-    // p rotated by 90 degrees counter-clockwise
     friend point perp(point p) { return {-p.y, p.x}; }
 
-    // T float | p rotated by a radians counter-clockwise | O(1)
     friend point rotate(point p, T a) {
         return {p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a)};
     }
 
-    // angle from v to w in [-pi, pi], > 0 if counter-clockwise | O(1)
     friend float angle(point v, point w) {
         return atan2(cross(v, w), dot(v, w));
     }
 
-    // size(p) >= 2 | {dist2, i, j} of the closest p[i], p[j] | O(n log n)
     friend tuple<T, int, int> closest_pair(const vector<point> &p) {
         int n = p.size();
         vector<int> id(n);

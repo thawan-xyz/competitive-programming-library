@@ -1,13 +1,17 @@
+// contains(c, p): p is inside c or on its border
+// inter(c, x): T float | points of c on x, {} if concentric circles
+// inter_area(c, d): T float | area of the intersection of the disks c, d
+// tangents(c, p): T float | points of c touched by the tangents from p
+// tangents(c, d): T float | common tangents as {point on c, point on d}
+// Note: every function is O(1)
 template <typename T> struct circle {
     point<T> o;
     T r;
 
-    // p is inside c or on its border | O(1)
     friend bool contains(circle c, point<T> p) {
         return sign(dist2(c.o, p) - c.r * c.r) <= 0;
     }
 
-    // T float | points of c on l | O(1)
     friend vector<point<T>> inter(circle c, line<T> l) {
         auto [o, r] = c;
         T h2 = r * r - l.side(o) * l.side(o) / norm(l.v);
@@ -18,7 +22,6 @@ template <typename T> struct circle {
         return {p - h, p + h};
     }
 
-    // T float | points of c on s | O(1)
     friend vector<point<T>> inter(circle c, segment<T> s) {
         auto [a, b] = s;
         if (a == b) {
@@ -32,7 +35,6 @@ template <typename T> struct circle {
         return res;
     }
 
-    // T float | points where c and d meet, {} if same center | O(1)
     friend vector<point<T>> inter(circle c, circle d) {
         auto [o1, r1] = c;
         auto [o2, r2] = d;
@@ -47,7 +49,6 @@ template <typename T> struct circle {
         return {p - h, p + h};
     }
 
-    // T float | area of the intersection of the disks c and d | O(1)
     friend T inter_area(circle c, circle d) {
         auto [o1, r1] = c;
         auto [o2, r2] = d;
@@ -63,7 +64,6 @@ template <typename T> struct circle {
         return (r1 * r1 * (h1 - sin(h1)) + r2 * r2 * (h2 - sin(h2))) / 2;
     }
 
-    // T float | points of c touched by the tangents from p | O(1)
     friend vector<point<T>> tangents(circle c, point<T> p) {
         auto [o, r] = c;
         point<T> v = p - o;
@@ -75,7 +75,6 @@ template <typename T> struct circle {
         return {q - h, q + h};
     }
 
-    // T float | common tangents as {point on c, point on d} | O(1)
     friend vector<pair<point<T>, point<T>>> tangents(circle c, circle d) {
         auto [o1, r1] = c;
         auto [o2, r2] = d;

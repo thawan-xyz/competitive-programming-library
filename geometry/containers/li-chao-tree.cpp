@@ -1,4 +1,8 @@
 // Li Chao Tree: max of lines and segments a x + b at a point x
+// li_chao_tree(low, high): x in [low, high], no lines | O(1)
+// insert_segment(a, b, ql, qr): add a x + b on [ql, qr] | O(log^2 u)
+// insert_line(a, b): add a x + b | O(log u)
+// query(x): max of the lines at x, or -inf | O(log u)
 // Note: u = high - low | for min, insert (-a, -b) and take -query(x)
 struct li_chao_tree {
     static constexpr int inf = 2e18;
@@ -17,7 +21,6 @@ struct li_chao_tree {
     int low, high;
     vector<node> t = {node(), node()};
 
-    // x in [low, high], no lines | O(1)
     li_chao_tree(int low, int high): low(low), high(high) {}
 
     int make() {
@@ -25,7 +28,6 @@ struct li_chao_tree {
         return t.size() - 1;
     }
 
-    // add a x + b for x in [ql, qr] | O(log^2 u)
     void insert_segment(int a, int b, int ql, int qr) {
         auto down = [&](auto &self, line f, int p, int l, int r) -> int {
             if (p == 0) p = make();
@@ -48,10 +50,8 @@ struct li_chao_tree {
         rec(rec, 1, low, high);
     }
 
-    // add a x + b | O(log u)
     void insert_line(int a, int b) { insert_segment(a, b, low, high); }
 
-    // max of the lines at x, or -inf | O(log u)
     int query(int x) {
         int y = -inf, p = 1, l = low, r = high;
         while (p != 0) {

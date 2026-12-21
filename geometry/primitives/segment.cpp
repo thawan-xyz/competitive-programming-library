@@ -1,13 +1,17 @@
+// contains(s, p): p is on s
+// proper(s, t): s and t cross at one point inside both
+// intersects(s, t): s and t share a point
+// inter(a, b): T float | points of a and b, both ends if they overlap
+// dist(a, b): distance between a and b
+// Note: every function is O(1)
 template <typename T> struct segment {
     point<T> a, b;
 
-    // p is on s | O(1)
     friend bool contains(segment s, point<T> p) {
         auto [a, b] = s;
         return sign(orient(a, b, p)) == 0 and sign(dot(a - p, b - p)) <= 0;
     }
 
-    // s and t cross at one point inside both | O(1)
     friend bool proper(segment s, segment t) {
         auto [a, b] = s;
         auto [c, d] = t;
@@ -16,14 +20,12 @@ template <typename T> struct segment {
         return ab < 0 and cd < 0;
     }
 
-    // s and t share a point | O(1)
     friend bool intersects(segment s, segment t) {
         if (proper(s, t)) return true;
         bool ends = contains(t, s.a) or contains(t, s.b);
         return ends or contains(s, t.a) or contains(s, t.b);
     }
 
-    // T float | points of s and t, both ends if they overlap | O(1)
     friend vector<point<T>> inter(segment s, segment t) {
         auto [a, b] = s;
         auto [c, d] = t;
@@ -39,7 +41,6 @@ template <typename T> struct segment {
         return p;
     }
 
-    // T float | points of l and s, both ends if s is on l | O(1)
     friend vector<point<T>> inter(line<T> l, segment s) {
         auto [a, b] = s;
         T sa = l.side(a), sb = l.side(b);
@@ -52,7 +53,6 @@ template <typename T> struct segment {
         return {(a * sb - b * sa) / (sb - sa)};
     }
 
-    // distance from p to s | O(1)
     friend float dist(segment s, point<T> p) {
         auto [a, b] = s;
         bool inside = dot(b - a, p - a) > 0 and dot(a - b, p - b) > 0;
@@ -60,20 +60,17 @@ template <typename T> struct segment {
         return min(abs(p - a), abs(p - b));
     }
 
-    // distance between l and s | O(1)
     friend float dist(line<T> l, segment s) {
         auto [a, b] = s;
         if (sign(l.side(a)) * sign(l.side(b)) <= 0) return 0;
         return min(dist(l, a), dist(l, b));
     }
 
-    // distance between s and t | O(1)
     friend float dist(segment s, segment t) {
         if (proper(s, t)) return 0;
         return min({dist(s, t.a), dist(s, t.b), dist(t, s.a), dist(t, s.b)});
     }
 
-    // distance between s and r | O(1)
     friend float dist(segment s, ray<T> r) {
         auto [a, b] = s;
         auto [c, d] = r;

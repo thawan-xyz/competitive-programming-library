@@ -1,22 +1,22 @@
 // from a through b
+// contains(r, p): p is on r
+// dist(a, b): distance between a and b
+// Note: every function is O(1)
 template <typename T> struct ray {
     point<T> a, b;
 
-    // p is on r | O(1)
     friend bool contains(ray r, point<T> p) {
         auto [a, b] = r;
         if (a == b) return p == a;
         return sign(orient(a, b, p)) == 0 and sign(dot(b - a, p - a)) >= 0;
     }
 
-    // distance from p to r | O(1)
     friend float dist(ray r, point<T> p) {
         auto [a, b] = r;
         if (a != b and dot(b - a, p - a) > 0) return dist(line(a, b), p);
         return abs(p - a);
     }
 
-    // distance between l and r | O(1)
     friend float dist(line<T> l, ray r) {
         auto [a, b] = r;
         int sa = sign(l.side(a)), sv = sign(cross(l.v, b - a));
@@ -24,7 +24,6 @@ template <typename T> struct ray {
         return dist(l, a);
     }
 
-    // distance between r and q | O(1)
     friend float dist(ray r, ray q) {
         auto [a, b] = r;
         auto [c, d] = q;

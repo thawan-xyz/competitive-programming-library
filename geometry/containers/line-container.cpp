@@ -1,4 +1,6 @@
 // Line Container: max of lines a x + b at a point x
+// insert(a, b): add a x + b | O(log n) amortized
+// query(x): not empty | max of the lines at x | O(log n)
 // Note: for min, insert (-a, -b) and take -query(x)
 struct line_container {
     static constexpr int inf = 2e18;
@@ -26,7 +28,6 @@ struct line_container {
         return x->last >= y->last;
     }
 
-    // add a x + b | O(log n) amortized
     void insert(int a, int b) {
         auto cur = s.insert({a, b, 0});
         auto after = next(cur), before = cur;
@@ -41,7 +42,6 @@ struct line_container {
         }
     }
 
-    // not empty | max of the lines at x | O(log n)
     int query(int x) {
         auto l = s.lower_bound(x);
         return l->a * x + l->b;
