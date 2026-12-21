@@ -1,4 +1,6 @@
 // Trie: multiset of strings with prefix counts
+// find(s): node of the prefix s, or -1 | O(len(s))
+// update(s, d): count of s += d | O(len(s)) | S(len(s))
 // Warn: strings in a..z
 struct trie {
     struct node {
@@ -8,7 +10,6 @@ struct trie {
 
     vector<node> tree = {node()};
 
-    // node of the prefix s, or -1 | O(len(s))
     int find(const string &s) {
         int a = 0;
         for (char h : s) {
@@ -19,7 +20,6 @@ struct trie {
         return a;
     }
 
-    // d more copies of s, d < 0 removes | O(len(s)) | S(len(s))
     void update(const string &s, int d) {
         int a = 0;
         tree[a].pref += d;

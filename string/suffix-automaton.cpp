@@ -1,4 +1,8 @@
 // Suffix Automaton: smallest automaton that reads every substring of s
+// extend(h): s += h | O(26) amortized
+// find(t): state of t, or 0 if t is not a substring | O(size(t))
+// count(): once, after the extends | fills cnt | O(n log n)
+// distinct(): number of distinct nonempty substrings | O(n)
 // Note: a state groups the substrings with the same set of end positions
 // Warn: strings in a..z | root = 1, state 0 is null
 struct suffix_automaton {
@@ -12,7 +16,6 @@ struct suffix_automaton {
     int last = 1;
     vector<node> tree = {node(), node()};
 
-    // s += h | O(26) amortized
     void extend(char h) {
         int c = h - 'a', cur = tree.size(), i = last;
         tree.push_back({tree[last].len + 1, tree[last].len, 1, 1});
@@ -38,14 +41,12 @@ struct suffix_automaton {
         tree[cur].link = tree[j].link = clone;
     }
 
-    // state of t, or 0 if t is not a substring | O(size(t))
     int find(const string &t) {
         int i = 1;
         for (char h : t) i = tree[i].next[h - 'a'];
         return i;
     }
 
-    // once, after the extends | fills cnt | O(n log n)
     void count() {
         vector<int> order(tree.size() - 2);
         iota(order.begin(), order.end(), 2);
@@ -55,7 +56,6 @@ struct suffix_automaton {
         for (int i : order) tree[tree[i].link].cnt += tree[i].cnt;
     }
 
-    // number of distinct nonempty substrings | O(n)
     int distinct() {
         int ans = 0;
         for (int i = 2; i < tree.size(); ++i) {

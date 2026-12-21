@@ -1,4 +1,5 @@
 // Palindromic Tree: one node for each distinct palindrome of s
+// extend(h): s += h, last = longest palindromic suffix | O(1) amortized
 // Note: link = longest proper palindromic suffix | size(tree) - 2 nodes
 // Warn: strings in a..z | 0 is the root of len 0, 1 the root of len -1
 struct palindromic_tree {
@@ -16,7 +17,6 @@ struct palindromic_tree {
         return i;
     }
 
-    // s += h, last = longest palindromic suffix | O(1) amortized
     void extend(char h) {
         int c = h - 'a';
         s += h;

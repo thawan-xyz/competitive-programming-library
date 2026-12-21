@@ -1,11 +1,16 @@
 // Suffix Array: sorted suffixes of s, pattern search and k-th substring
+// suffix_array(s): suf sorted, rank[suf[i]] = i | O(n log n) | S(n)
+// longest_common_prefix(): lcp[i] = lcp(suf[i - 1], suf[i]) | O(n)
+// search(t): [l, r) of suf where t is a prefix | O(len(t) log n)
+// kth_distinct(k): {start, len} of the k-th distinct substring | O(n)
+// kth(k): {start, len} of the k-th substring with repeats | O(n log n)
+// Note: kth_distinct and kth give {-1, -1} if k is too big
 // Warn: kth_distinct needs longest_common_prefix first | k from 0
 struct suffix_array {
     int n;
     string s;
     vector<int> suf, rank, lcp;
 
-    // suf = sorted suffix starts, rank[suf[i]] = i | O(n log n) | S(n)
     suffix_array(const string &s): n(s.size()), s(s), suf(n + 1), rank(n + 1) {
         vector<int> temp(n + 1), cnt(max<int>(256, n + 1));
         auto sort = [&]() {
@@ -33,7 +38,6 @@ struct suffix_array {
         for (int i = 0; i < n; ++i) rank[suf[i]] = i;
     }
 
-    // lcp[i] = lcp(suf[i - 1], suf[i]) | O(n)
     void longest_common_prefix() {
         lcp.assign(n, 0);
         for (int i = 0, h = 0; i < n; ++i) if (rank[i] > 0) {
@@ -44,7 +48,6 @@ struct suffix_array {
         }
     }
 
-    // [l, r) of suf where t is a prefix | O(len(t) log n)
     array<int, 2> search(const string &t) {
         auto less = [&](int i) { return s.compare(i, t.size(), t) < 0; };
         auto equal = [&](int i) { return s.compare(i, t.size(), t) == 0; };
@@ -54,7 +57,6 @@ struct suffix_array {
         return {l, r};
     }
 
-    // k-th distinct substring, {start, len} or {-1, -1} | O(n)
     array<int, 2> kth_distinct(int k) {
         for (int i = 0; i < n; ++i) {
             int cnt = n - suf[i] - lcp[i];
@@ -64,7 +66,6 @@ struct suffix_array {
         return {-1, -1};
     }
 
-    // k-th substring with repeats, {start, len} or {-1, -1} | O(n log n)
     array<int, 2> kth(int k) {
         vector<int> pre(n + 1);
         for (int i = 0; i < n; ++i) pre[i + 1] = pre[i] + n - suf[i];

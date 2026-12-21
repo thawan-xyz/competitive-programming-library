@@ -1,4 +1,8 @@
 // Tree Suffix Array: nodes sorted by s[a], s[p(a)], ..., s[root]
+// tree_suffix_array(s, g): s[a] = letter of a | O(n log n) | S(n log n)
+// longest_common_prefix(a, b): lcp of the strings of a and b | O(log n)
+// search(t): [l, r) of i where t is a prefix of suf[i] | O(m log n)
+// less_equal(t): number of a with the string of a <= t | O(m log n)
 // Note: root = 0, m = size(t) | lcp[i] = lcp of suf[i - 1] and suf[i]
 struct tree_suffix_array {
     int n, log;
@@ -6,7 +10,6 @@ struct tree_suffix_array {
     vector<int> suf, depth, lcp;
     vector<vector<int>> up, rank;
 
-    // s[a] = letter of a in the tree g | O(n log n) | S(n log n)
     tree_suffix_array(const string &s, const vector<vector<int>> &g): n(s.size()), s(s) {
         suf.resize(n + 1), depth.resize(n + 1), lcp.resize(n);
         vector<int> p(n + 1, n), q = {0};
@@ -52,7 +55,6 @@ struct tree_suffix_array {
         }
     }
 
-    // lcp of the strings of a and b | O(log n)
     int longest_common_prefix(int a, int b) {
         if (rank[log][a] == rank[log][b]) return depth[a];
         int h = 0;
@@ -64,7 +66,6 @@ struct tree_suffix_array {
         return h;
     }
 
-    // [l, r) of i with the string of suf[i] starting with t | O(m log n)
     array<int, 2> search(const string &t) {
         auto cmp = [&](int a) {
             for (char c : t) {
@@ -82,7 +83,6 @@ struct tree_suffix_array {
         return {l, r};
     }
 
-    // number of a with the string of a <= t | O(m log n)
     int less_equal(const string &t) {
         auto cmp = [&](int a) {
             for (char c : t) {
