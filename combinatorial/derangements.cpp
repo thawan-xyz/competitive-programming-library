@@ -1,5 +1,7 @@
-// Derangements: d[i] = permutations p of i with p[j] != j | O(n) | S(n)
-// Warn: needs mod
+/*
+Derangements: d[i] = permutations p of i with p[j] != j | O(n) | S(n)
+Warn: needs mod
+*/
 vector<int> derangements(int n) {
     vector<int> d(n + 1);
     d[0] = 1;
