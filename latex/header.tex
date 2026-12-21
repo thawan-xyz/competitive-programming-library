@@ -128,6 +128,8 @@
 \makeatletter
 \newcommand{\guide}{\makebox[2\lst@width][l]{\color{black!18}\vrule width 0.3pt height 5.2pt depth 1.3pt}}
 \lstset{literate={\ \ }{{\guide}}2}
+% blank space of n characters, for the runs of spaces inside comments
+\newcommand{\codespace}[1]{\makebox[#1\lst@width]{}}
 \makeatother
 
 % block hash from extra/hash.py, at the right of the line that closes the block

@@ -56,7 +56,8 @@ vector<pair<string, string>> read_lines(const fs::path &path) {
 }
 
 // removes the space after the start of a comment outside strings and chars, the mark itself is hidden by header.tex,
-// so "// Time: O(n)" is shown as "Time: O(n)"
+// so "// Time: O(n)" is shown as "Time: O(n)", and the runs of spaces inside the comment become blank spaces, without
+// the indentation guides of the code
 string drop_comment_space(string line, const string &mark) {
     char quote = 0;
     for (int i = 0; i < line.size(); ++i) {
@@ -66,7 +67,16 @@ string drop_comment_space(string line, const string &mark) {
         } else if (line[i] == '"' or line[i] == '\'') {
             quote = line[i];
         } else if (line.compare(i, mark.size(), mark) == 0) {
-            if (i + mark.size() < line.size() and line[i + mark.size()] == ' ') line.erase(i + mark.size(), 1);
+            int s = i + mark.size();
+            if (s < line.size() and line[s] == ' ') line.erase(s, 1);
+            string rest;
+            for (int j = s; j < line.size();) {
+                int k = j;
+                while (k < line.size() and line[k] == ' ') k++;
+                if (k - j >= 2) rest += "(*@\\codespace{" + to_string(k - j) + "}@*)", j = k;
+                else rest += line[j++];
+            }
+            line = line.substr(0, s) + rest;
             break;
         }
     }
