@@ -1,5 +1,7 @@
-// Date and Time: dates as d/m/y and clock times as seconds
-// Note: every function is O(1)
+/*
+Date and Time: dates as d/m/y and clock times as seconds
+Note: every function is O(1)
+*/
 
 string pad(int x, int w) {
     string s = to_string(x);
@@ -7,7 +9,9 @@ string pad(int x, int w) {
     return s;
 }
 
-// seconds of "hh:mm:ss" since 00:00:00
+/*
+seconds of "hh:mm:ss" since 00:00:00
+*/
 int to_seconds(const string &t) {
     int h, m, s;
     char c;
@@ -15,12 +19,16 @@ int to_seconds(const string &t) {
     return h * 3600 + m * 60 + s;
 }
 
-// 0 <= x < 86400 | "hh:mm:ss" of x seconds since 00:00:00
+/*
+0 <= x < 86400 | "hh:mm:ss" of x seconds since 00:00:00
+*/
 string to_clock(int x) {
     return pad(x / 3600, 2) + ":" + pad(x / 60 % 60, 2) + ":" + pad(x % 60, 2);
 }
 
-// {d, m, y} of "dd/mm/yyyy"
+/*
+{d, m, y} of "dd/mm/yyyy"
+*/
 array<int, 3> parse(const string &t) {
     int d, m, y;
     char c;
@@ -28,7 +36,9 @@ array<int, 3> parse(const string &t) {
     return {d, m, y};
 }
 
-// "dd/mm/yyyy" of d/m/y
+/*
+"dd/mm/yyyy" of d/m/y
+*/
 string show(int d, int m, int y) {
     return pad(d, 2) + "/" + pad(m, 2) + "/" + pad(y, 4);
 }
@@ -42,14 +52,18 @@ int month_days(int m, int y) {
     return days[m - 1] + (m == 2 and is_leap(y));
 }
 
-// day number of d/m/y, with 01/01/0001 = 1
+/*
+day number of d/m/y, with 01/01/0001 = 1
+*/
 int to_days(int d, int m, int y) {
     const int before[] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
     int p = y - 1, leap = m > 2 and is_leap(y);
     return p * 365 + p / 4 - p / 100 + p / 400 + before[m - 1] + leap + d;
 }
 
-// {d, m, y} of the day number z, inverse of to_days
+/*
+{d, m, y} of the day number z, inverse of to_days
+*/
 array<int, 3> from_days(int z) {
     int y = z * 400 / 146097 + 1;
     while (to_days(1, 1, y) > z) y--;
@@ -60,22 +74,30 @@ array<int, 3> from_days(int z) {
     return {z, m, y};
 }
 
-// 0 = monday, ..., 6 = sunday
+/*
+0 = monday, ..., 6 = sunday
+*/
 int weekday(int d, int m, int y) {
     return (to_days(d, m, y) - 1) % 7;
 }
 
-// d/m/y + k days
+/*
+d/m/y + k days
+*/
 array<int, 3> add_days(int d, int m, int y, int k) {
     return from_days(to_days(d, m, y) + k);
 }
 
-// days from d1/m1/y1 to d2/m2/y2
+/*
+days from d1/m1/y1 to d2/m2/y2
+*/
 int days_between(int d1, int m1, int y1, int d2, int m2, int y2) {
     return to_days(d2, m2, y2) - to_days(d1, m1, y1);
 }
 
-// d/m/y + k months, with d clamped to the last day of the month
+/*
+d/m/y + k months, with d clamped to the last day of the month
+*/
 array<int, 3> add_months(int d, int m, int y, int k) {
     int t = y * 12 + m - 1 + k;
     y = t / 12, m = t % 12 + 1;
