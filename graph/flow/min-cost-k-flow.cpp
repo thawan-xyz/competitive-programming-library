@@ -1,4 +1,9 @@
 // Min Cost K-Flow: up to k units from s to t with min total cost
+// min_cost_k_flow(n): n vertices, no edges | O(n) | S(n)
+// insert(a, b, w, c): edge a -> b with capacity w and cost c | O(1)
+// cost_flow(s, t, k): {cost, flow} with flow <= k | O(f m log n)
+// saturated_edges(): after cost_flow | edges a -> b with flow = w | O(m)
+// Note: cost_flow gives {-1, -1} on a negative cycle
 // Note: without negative costs, h can start as zeros instead of spfa
 // Warn: needs spfa
 struct min_cost_k_flow {
@@ -9,10 +14,8 @@ struct min_cost_k_flow {
     vector<vector<edge>> g;
     vector<int> d, h, p, e;
 
-    // n vertices, no edges | O(n) | S(n)
     min_cost_k_flow(int n): n(n), g(n), d(n), h(n), p(n), e(n) {}
 
-    // edge a -> b with capacity w and cost c | O(1)
     void insert(int a, int b, int w, int c) {
         int i = g[b].size(), j = g[a].size();
         g[a].push_back({b, i, w, c, true});
@@ -37,7 +40,6 @@ struct min_cost_k_flow {
         return d[t] != inf;
     }
 
-    // {cost, flow}, flow <= k, {-1, -1} on negative cycle | O(f m log n)
     pair<int, int> cost_flow(int s, int t, int k = inf) {
         vector<vector<pair<int, int>>> adj(n);
         for (int a = 0; a < n; ++a) {
@@ -61,7 +63,6 @@ struct min_cost_k_flow {
         return {cost, f};
     }
 
-    // after cost flow | inserted edges a -> b with flow = w | O(m)
     vector<pair<int, int>> saturated_edges() {
         vector<pair<int, int>> r;
         for (int a = 0; a < n; ++a) {

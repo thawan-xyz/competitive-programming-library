@@ -1,10 +1,13 @@
 // Heavy-Light Decomposition: a path becomes O(log n) ranges of ids
+// hld(g, e): values on vertices, or on edges if e | O(n) | S(n)
+// edge(u, v): id of the edge u - v | O(1)
+// subtree(v): {l, r} = ids of the subtree of v | O(1)
+// path(a, b): {l, r, up} from a to b, up = true walks r -> l | O(log n)
 // Warn: v is at id[v] | if e, u - v is at edge(u, v)
 struct hld {
     bool e;
     vector<int> p, h, s, id;
 
-    // values on vertices, or on edges if e | O(n) | S(n)
     hld(vector<vector<int>> &g, bool e): e(e) {
         int n = g.size(), t = 0;
         p = h = s = id = vector<int>(n);
@@ -26,15 +29,12 @@ struct hld {
         }
     }
 
-    // id of the edge u - v | O(1)
     int edge(int u, int v) { return max(id[u], id[v]); }
 
-    // {l, r}: ids of the subtree of v | O(1)
     tuple<int, int> subtree(int v) {
         return {id[v] + e, id[v] + s[v] - 1};
     }
 
-    // {l, r, up} from a to b, up = true walks r -> l | O(log n)
     vector<tuple<int, int, bool>> path(int a, int b) {
         vector<tuple<int, int, bool>> up, down;
         while (h[a] != h[b]) {

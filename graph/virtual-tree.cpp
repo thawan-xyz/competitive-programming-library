@@ -1,10 +1,13 @@
 // Virtual Tree: the given vertices and their lcas, at most 2 * m - 1
+// virtual_tree(g, root): tree g rooted at root | O(n log n) | S(n log n)
+// lca(a, b): lca of a and b | O(1)
+// dist(a, b): number of edges between a and b | O(1)
+// build(v): v not empty | {a, parent} by tin, root with -1 | O(m log m)
 // Note: m = size(v) | edge p - a has depth[a] - depth[p] real edges
 struct virtual_tree {
     vector<int> tin, depth;
     vector<vector<int>> table;
 
-    // tree g rooted at root | O(n log n) | S(n log n)
     virtual_tree(const vector<vector<int>> &g, int root) {
         int n = g.size(), t = 0;
         tin.resize(n), depth.resize(n);
@@ -28,7 +31,6 @@ struct virtual_tree {
 
     int first(int a, int b) { return tin[a] < tin[b] ? a : b; }
 
-    // lca of a and b | O(1)
     int lca(int a, int b) {
         if (a == b) return a;
         if (tin[a] > tin[b]) swap(a, b);
@@ -36,12 +38,10 @@ struct virtual_tree {
         return first(table[j][l], table[j][r - (1 << j)]);
     }
 
-    // number of edges between a and b | O(1)
     int dist(int a, int b) {
         return depth[a] + depth[b] - 2 * depth[lca(a, b)];
     }
 
-    // v not empty | {a, parent} sorted by tin, root with -1 | O(m log m)
     vector<pair<int, int>> build(vector<int> v) {
         auto cmp = [&](int a, int b) { return tin[a] < tin[b]; };
         sort(v.begin(), v.end(), cmp);
