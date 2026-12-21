@@ -1,8 +1,6 @@
-/*
-DnC Queries: ans[i] for each query {ql, qr, i} on a | O((n + q) log n)
-Note: suf[x] = a[x..m] and pre[x] = a[m + 1..x], for the middle m
-Warn: edit both sweeps and ans[i] = suf[ql] + pre[qr]
-*/
+// DnC Queries: ans[i] for each query {ql, qr, i} on a | O((n + q) log n)
+// Note: suf[x] = a[x..m] and pre[x] = a[m + 1..x], for the middle m
+// Warn: edit both sweeps and ans[i] = suf[ql] + pre[qr]
 vector<int> dnc_queries(const vector<int> &a, vector<array<int, 3>> q) {
     int n = a.size();
     vector<int> suf(n + 1), pre(n + 1), ans(q.size());
