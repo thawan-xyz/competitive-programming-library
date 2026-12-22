@@ -1,9 +1,8 @@
 // Dont Cares: [l, r] as blocks of fixed high bits and free low bits
-// bit(i): -1 if bit i is free, else bit i | O(1)
-// contains(x): x in [low, high] | O(1)
-// count(i, b): number of x in [low, high] with bit i of x = b | O(1)
+// bit(i): -1 if bit i is free, else bit i O(1)
+// contains(x): x in [low, high] O(1)
+// count(i, b): number of x in [low, high] with bit i of x = b O(1)
 // Note: blocks are disjoint and sorted, at most 2 per bit
-// Warn: 0 <= l <= r
 struct pattern {
     int low, free;
 
@@ -18,7 +17,7 @@ struct pattern {
     }
 };
 
-// blocks that cover exactly [l, r] | O(log(r - l))
+// decompose(l, r): 0 <= l <= r | blocks that cover exactly [l, r] O(log(r - l))
 vector<pattern> decompose(int l, int r) {
     vector<pattern> p;
     while (l <= r) {

@@ -1,6 +1,6 @@
-// Parallel Binary Search: ans[i] = min t with check(i), or -1
-// Note: check(i) runs after reset() and insert(0..t) | O((n + q) log n)
-// Warn: needs reset, insert and check | check(i) stays true once true
+// Parallel Binary Search: ans[i] = min t with check(i), or -1 O((n + q) log n)
+// Note: check(i) runs after reset() and insert(0..t)
+// Note: check(i) stays true once true
 vector<int> parallel_binary_search(int n, int q) {
     vector<int> low(q), high(q, n - 1), ans(q, -1);
     while (true) {
