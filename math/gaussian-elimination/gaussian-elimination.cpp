@@ -1,8 +1,7 @@
 // Gaussian Elimination: A x = b from a = [A | b] O(n m min(n, m))
 // Note: returns {0 none, 1 unique, 2 infinite, x}, free variables = 0
 // Note: T int works modulo mod, with values in [0, mod)
-template <typename T>
-pair<int, vector<T>> gaussian_elimination(vector<vector<T>> &a) {
+template <typename T> pair<int, vector<T>> gaussian_elimination(vector<vector<T>> &a) {
     constexpr bool real = is_floating_point_v<T>;
     auto fix = [](T x) -> T {
         if constexpr (real) return x;

@@ -7,8 +7,7 @@
 // ways(x): number of subsets with xor x, % mod
 // Note: every function is O(bits^2 / 64)
 // Note: basis[i] has highest bit i | results are bitsets
-template <int bits>
-struct xor_basis {
+template <int bits> struct xor_basis {
     int n = 0, r = 0;
     vector<bitset<bits>> basis = vector<bitset<bits>>(bits);
 
