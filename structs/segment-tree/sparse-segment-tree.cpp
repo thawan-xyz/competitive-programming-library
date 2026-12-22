@@ -2,6 +2,12 @@
 // tag() and node() are identities | u = high - low + 1
 // keep = true keeps old versions, each call creates O(log u) nodes
 // v = root of the version to use, -1 = last | set, update -> new root
+// sparse_segment_tree(low, high, keep): a[low..high] = node() | O(1)
+// set(i, x, v): a[i] = x | O(log u) | S(log u)
+// update(ql, qr, x, v): tag x on a[ql..qr] | O(log u) | S(log u)
+// query(ql, qr, v): a[ql] + ... + a[qr] | O(log u)
+// left(qr, x, v): max l with good(x) on a[l..qr], or low - 1 | O(log u)
+// right(ql, x, v): min r with good(x) on a[ql..r], or high + 1 | O(log u)
 struct sparse_segment_tree {
     struct tag {
         int x = 0;
@@ -9,12 +15,14 @@ struct sparse_segment_tree {
         bool operator==(const tag &) const = default;
     };
 
+    // a + b: combines a and b, with a on the left
+    // apply(t, len): tag t on a node with len positions
+    // good(x): once true on a[l..r], true on every larger range
     struct node {
         int sum = 0;
         tag lazy;
         int l = 0, r = 0;
 
-        // a + b, with a on the left
         node operator+(const node &b) const {
             const node &a = *this;
             node c;
@@ -22,13 +30,11 @@ struct sparse_segment_tree {
             return c;
         }
 
-        // tag t on a node with len positions
         void apply(const tag &t, int len) {
             sum += t.x * len;
             lazy.x += t.x;
         }
 
-        // once true on a[l..r], true on every larger range
         bool good(int x) const { return sum >= x; }
     };
 
@@ -36,7 +42,6 @@ struct sparse_segment_tree {
     bool keep;
     vector<node> t = {node()};
 
-    // a[low..high] = node() | O(1)
     sparse_segment_tree(int low, int high, bool keep): low(low), high(high), keep(keep) {}
 
     int touch(int p) {
@@ -59,7 +64,6 @@ struct sparse_segment_tree {
         c.l = t[p].l, c.r = t[p].r, t[p] = c;
     }
 
-    // a[i] = x | O(log u) | S(log u)
     int set(int i, const node &x, int v = -1) {
         auto rec = [&](auto &self, int p, int l, int r) -> int {
             p = touch(p);
@@ -74,7 +78,6 @@ struct sparse_segment_tree {
         return root = rec(rec, v < 0 ? root : v, low, high);
     }
 
-    // tag x on a[ql..qr] | O(log u) | S(log u)
     int update(int ql, int qr, const tag &x, int v = -1) {
         auto rec = [&](auto &self, int p, int l, int r) -> int {
             if (qr < l or r < ql) return p;
@@ -90,7 +93,6 @@ struct sparse_segment_tree {
         return root = rec(rec, v < 0 ? root : v, low, high);
     }
 
-    // a[ql] + ... + a[qr] | O(log u)
     node query(int ql, int qr, int v = -1) {
         auto rec = [&](auto &self, int p, int l, int r) -> node {
             if (qr < l or r < ql) return node();
@@ -103,7 +105,6 @@ struct sparse_segment_tree {
         return rec(rec, v < 0 ? root : v, low, high);
     }
 
-    // max l with good(x) on a[l..qr], or low - 1 | O(log u)
     int left(int qr, int x, int v = -1) {
         node acc;
         auto rec = [&](auto &self, int p, int l, int r) -> int {
@@ -118,7 +119,6 @@ struct sparse_segment_tree {
         return rec(rec, v < 0 ? root : v, low, high);
     }
 
-    // min r with good(x) on a[ql..r], or high + 1 | O(log u)
     int right(int ql, int x, int v = -1) {
         node acc;
         auto rec = [&](auto &self, int p, int l, int r) -> int {

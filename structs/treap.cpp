@@ -1,4 +1,13 @@
 // Treap: array a with insert, remove, set, move, reverse and range ops
+// treap(v): a = v | O(n log n) | S(n)
+// insert(i, x): x enters at position i | O(log n)
+// remove(l, r): a[l..r] leaves the array | O(log n)
+// set(i, x): a[i] = x | O(log n)
+// move(l, r, k): a[l..r] goes to position k of the rest | O(log n)
+// reverse(l, r): a[l..r] is reversed | O(log n)
+// update(l, r, x): tag x on a[l..r] | O(log n)
+// query(l, r): a[l] + ... + a[r] | O(log n)
+// less(x): a sorted | number of elements < x | O(log n)
 struct treap {
     struct tag {
         int x = 0;
@@ -6,16 +15,16 @@ struct treap {
         bool operator==(const tag &) const = default;
     };
 
+    // pull(l, r): node of the subtree from l, this element and r
+    // apply(t): tag t on the whole subtree of this node
     struct node {
         int val = 0, sum = 0;
         tag lazy;
 
-        // node of the subtree from l, this element and r
         void pull(const node &l, const node &r) {
             sum = l.sum + val + r.sum;
         }
 
-        // tag t on the whole subtree of this node
         void apply(const tag &t) {
             val += t.x, sum += t.x * size;
             lazy.x += t.x;
@@ -28,7 +37,6 @@ struct treap {
     int root = 0;
     vector<node> t = {node()};
 
-    // a = v | O(n log n) | S(n)
     treap(const vector<int> &v = {}) {
         for (int x : v) root = merge(root, make(x));
     }
@@ -91,44 +99,37 @@ struct treap {
 
     void merge3(int a, int m, int c) { root = merge(merge(a, m), c); }
 
-    // x enters at position i | O(log n)
     void insert(int i, int x) {
         auto [a, b] = split(root, i);
         merge3(a, make(x), b);
     }
 
-    // a[l..r] leaves the array | O(log n)
     void remove(int l, int r) {
         auto [a, m, c] = split3(l, r);
         root = merge(a, c);
     }
 
-    // a[i] = x | O(log n)
     void set(int i, int x) {
         auto [a, m, c] = split3(i, i);
         t[m].val = x, pull(m), merge3(a, m, c);
     }
 
-    // a[l..r] is cut and pasted at position k of the rest | O(log n)
     void move(int l, int r, int k) {
         auto [a, m, c] = split3(l, r);
         auto [d, e] = split(merge(a, c), k);
         merge3(d, m, e);
     }
 
-    // a[l..r] is reversed | O(log n)
     void reverse(int l, int r) {
         auto [a, m, c] = split3(l, r);
         flip(m), merge3(a, m, c);
     }
 
-    // tag x on a[l..r] | O(log n)
     void update(int l, int r, const tag &x) {
         auto [a, m, c] = split3(l, r);
         t[m].apply(x), merge3(a, m, c);
     }
 
-    // a[l] + ... + a[r] | O(log n)
     node query(int l, int r) {
         auto [a, m, c] = split3(l, r);
         node q = t[m];
@@ -136,7 +137,6 @@ struct treap {
         return q;
     }
 
-    // a sorted | number of elements < x | O(log n)
     int less(int x) {
         int i = 0, n = root;
         while (n != 0) {

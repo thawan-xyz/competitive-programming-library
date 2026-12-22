@@ -8,6 +8,10 @@ template <typename T>
 using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 
 // Block Ordered Set: multiset with rank and k-th, in sorted blocks
+// insert(x): adds one x | O(B + n / B)
+// remove(x): removes one x, false if there is none | O(B + n / B)
+// less(x): number of elements < x | O(log n)
+// kth(k): k-th smallest, 0-indexed | O(log n)
 template <typename T, int B = 256>
 struct block_ordered_set {
     int n = 0;
@@ -37,7 +41,6 @@ struct block_ordered_set {
         return {low, lower_bound(b.begin(), b.end(), x) - b.begin()};
     }
 
-    // adds one x | O(B + n / B)
     void insert(const T &x) {
         auto [i, j] = find(x);
         block[i].insert(block[i].begin() + j, x), n++;
@@ -47,7 +50,6 @@ struct block_ordered_set {
         build();
     }
 
-    // removes one x, false if there is none | O(B + n / B)
     bool remove(const T &x) {
         auto [i, j] = find(x);
         if (j == block[i].size() or x < block[i][j]) return false;
@@ -60,14 +62,12 @@ struct block_ordered_set {
         return true;
     }
 
-    // number of elements < x | O(log n)
     int less(const T &x) {
         auto [i, j] = find(x);
         while (i > 0) j += bit[i], i -= i & -i;
         return j;
     }
 
-    // k-th smallest, 0-indexed | O(log n)
     T kth(int k) {
         int i = 0;
         for (int s = 1 << __lg(bit.size()); s > 0; s /= 2) {

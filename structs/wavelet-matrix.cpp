@@ -1,10 +1,12 @@
 // Wavelet Matrix: array a with k-th smallest and counts in ranges
+// wavelet_matrix(v): a = v | O(n log n) | S(n log n)
+// kth(l, r, k): k-th smallest of a[l..r], 0-indexed | O(log n)
+// less_equal(l, r, x): number of i in [l, r] with a[i] <= x | O(log n)
 struct wavelet_matrix {
     int n, log;
     vector<int> vals, zeros;
     vector<vector<int>> pref;
 
-    // a = v | O(n log n) | S(n log n)
     wavelet_matrix(vector<int> v): n(v.size()), vals(v) {
         sort(vals.begin(), vals.end());
         vals.erase(unique(vals.begin(), vals.end()), vals.end());
@@ -19,7 +21,6 @@ struct wavelet_matrix {
         }
     }
 
-    // k-th smallest of a[l..r], 0-indexed | O(log n)
     int kth(int l, int r, int k) {
         int x = 0;
         r++;
@@ -31,7 +32,6 @@ struct wavelet_matrix {
         return vals[x];
     }
 
-    // number of i in [l, r] with a[i] <= x | O(log n)
     int less_equal(int l, int r, int x) {
         int t = upper_bound(vals.begin(), vals.end(), x) - vals.begin(), c = 0;
         if (t == (1 << log)) return r - l + 1;

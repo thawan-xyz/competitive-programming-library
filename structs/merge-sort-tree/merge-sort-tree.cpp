@@ -1,9 +1,10 @@
 // Merge Sort Tree: count the values <= x in a range
+// merge_sort_tree(v): a = v | O(n log n) | S(n log n)
+// query(ql, qr, x): number of i in [ql, qr] with a[i] <= x | O(log^2 n)
 struct merge_sort_tree {
     int n;
     vector<vector<int>> tree;
 
-    // a = v | O(n log n) | S(n log n)
     merge_sort_tree(const vector<int> &v): n(v.size()), tree(4 * n) {
         auto build = [&](auto &self, int p, int l, int r) -> void {
             if (l == r) return void(tree[p] = {v[l]});
@@ -15,7 +16,6 @@ struct merge_sort_tree {
         build(build, 1, 0, n - 1);
     }
 
-    // number of i in [ql, qr] with a[i] <= x | O(log^2 n)
     int query(int ql, int qr, int x) {
         auto rec = [&](auto &self, int p, int l, int r) -> int {
             if (qr < l or r < ql) return 0;
