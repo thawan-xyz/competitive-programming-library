@@ -1,5 +1,4 @@
-// Segmented Sieve: primes in [l, r] | O((r - l) log log r + sqrt(r))
-// Warn: needs linear_sieve
+// Segmented Sieve: primes in [l, r] O((r - l) log log r + sqrt(r))
 vector<int> segmented_sieve(int l, int r) {
     vector<int> primes = linear_sieve(sqrt(r));
     vector<bool> is_prime(r - l + 1, true);

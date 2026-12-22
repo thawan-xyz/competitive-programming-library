@@ -1,4 +1,4 @@
-// Discrete Log: min x with a^x % m = b % m, or -1 | O(sqrt(m) log m)
+// Discrete Log: min x with a^x % m = b % m, or -1 O(sqrt(m) log m)
 int mod_log(int a, int b, int m) {
     a %= m, b %= m;
     int k = 1, steps = 0;

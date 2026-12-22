@@ -1,5 +1,5 @@
 // Fast Fourier Transform: product of polynomials with integer coefficients
-// Warn: exact while every c[k] < 1e14
+// Note: exact while every c[k] < 1e14
 void fft(vector<complex<float>> &f, bool inv) {
     static vector<complex<float>> roots = {{0, 1}};
     int n = f.size();
@@ -28,7 +28,7 @@ void fft(vector<complex<float>> &f, bool inv) {
     }
 }
 
-// c[k] = sum of a[i] * b[j] for i + j = k | O(n log n)
+// convolution(a, b): c[k] = sum of a[i] * b[j] for i + j = k O(n log n)
 vector<int> convolution(const vector<int> &a, const vector<int> &b) {
     if (a.empty() or b.empty()) return {};
     int n = a.size() + b.size() - 1, m = 1;

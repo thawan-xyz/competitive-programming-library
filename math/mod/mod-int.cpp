@@ -1,8 +1,8 @@
 // Modular Integer: integer modulo mod
-// a / b: mod prime | a * b^(-1) | O(log mod)
-// inv(): mod prime | a^(-1) | O(log mod)
-// pow(e): a^e | O(log e)
-// Warn: mod >= 2^31 needs (int128) v * o.v % mod in *
+// a / b: mod prime | a * b^(-1) O(log mod)
+// inv(): mod prime | a^(-1) O(log mod)
+// pow(e): a^e O(log e)
+// Note: mod >= 2^31 needs (int128) v * o.v % mod in *
 template <int mod> struct mod_int {
     int v;
 

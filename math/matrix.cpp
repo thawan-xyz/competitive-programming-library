@@ -1,10 +1,9 @@
 // Matrix: product and power modulo mod
-// Note: min-plus (min walk): 1e18, r[i][i] = 0, min of a[i][k] + b[k][j]
-// Note: max-plus (max walk): -1e18, r[i][i] = 0, max of a[i][k] + b[k][j]
-// Warn: needs mod
+// Note: min-plus (min walk): inf, r[i][i] = 0, min of a[i][k] + b[k][j]
+// Note: max-plus (max walk): -inf, r[i][i] = 0, max of a[i][k] + b[k][j]
 using matrix = vector<vector<int>>;
 
-// c[i][j] = sum of a[i][k] * b[k][j], % mod | O(n m h) | S(n m)
+// a * b: c[i][j] = sum of a[i][k] * b[k][j] O(n m h) S(n m)
 matrix operator*(const matrix &a, const matrix &b) {
     int n = a.size(), m = b[0].size(), h = b.size();
     matrix c(n, vector<int>(m));
@@ -18,7 +17,7 @@ matrix operator*(const matrix &a, const matrix &b) {
     return c;
 }
 
-// a^e, % mod | O(n^3 log e) | S(n^2)
+// mod_pow(a, e): a^e O(n^3 log e) S(n^2)
 matrix mod_pow(matrix a, int e) {
     int n = a.size();
     matrix r(n, vector<int>(n));

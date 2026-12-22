@@ -2,12 +2,11 @@
 // insert(x): adds x, false if x is already a subset xor
 // contains(x): x = xor of some subset
 // max(x): max of x ^ s over the subset xors s
-// kth(k): k-th smallest distinct subset xor
+// kth(k): k < 2^r | k-th smallest distinct subset xor
 // [k]: k-th smallest of the 2^n subset xors, with repeats
 // ways(x): number of subsets with xor x, % mod
 // Note: every function is O(bits^2 / 64)
 // Note: basis[i] has highest bit i | results are bitsets
-// Warn: ways needs mod and mod_pow | kth needs k < 2^r
 template <int bits>
 struct xor_basis {
     int n = 0, r = 0;

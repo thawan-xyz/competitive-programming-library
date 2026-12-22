@@ -1,5 +1,4 @@
-// Pollard Rho: a divisor d of n with 1 < d < n | O(n^(1/4)) expected
-// Warn: n is not prime
+// Pollard Rho: n not prime | a divisor d of n with 1 < d < n, expected O(n^(1/4))
 int pollard_rho(int n) {
     if (n % 2 == 0) return 2;
     for (int c = 1;; ++c) {
@@ -17,8 +16,7 @@ int pollard_rho(int n) {
     }
 }
 
-// Factorize: prime factors of n, sorted, with repeats | O(n^(1/4) log n)
-// Warn: needs miller_rabin
+// factorize(n): prime factors of n, sorted, with repeats O(n^(1/4) log n)
 vector<int> factorize(int n) {
     vector<int> primes, todo = {n};
     while (todo.size()) {

@@ -1,5 +1,5 @@
 // Modulo Transform Technique: product of polynomials modulo any mod
-// Warn: needs ntt | every c[k] < 7e25 before the mod
+// Note: every c[k] < 7e25 before the mod
 vector<int> mtt(const vector<int> &a, const vector<int> &b, int mod) {
     const int p = 998244353, q = 167772161, r = 469762049;
     vector<int> x = convolution<p>(a, b), y = convolution<q>(a, b), z = convolution<r>(a, b);

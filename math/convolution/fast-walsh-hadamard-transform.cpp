@@ -1,5 +1,5 @@
 // Fast Walsh-Hadamard Transform: bitwise product of vectors modulo mod
-// Warn: needs mod and mod_pow | values in [0, mod)
+// Note: values in [0, mod) | opr in &, |, ^
 void fwht(vector<int> &f, char opr, bool inv) {
     int n = f.size();
     for (int k = 1; k < n; k *= 2) {
@@ -19,7 +19,7 @@ void fwht(vector<int> &f, char opr, bool inv) {
     }
 }
 
-// c[k] = sum of a[i] * b[j] for i opr j = k, opr in &, |, ^ | O(n log n)
+// convolution(a, b, opr): c[k] = sum of a[i] * b[j] for i opr j = k O(n log n)
 vector<int> convolution(vector<int> a, vector<int> b, char opr) {
     int n = 1;
     while (n < max(a.size(), b.size())) n *= 2;

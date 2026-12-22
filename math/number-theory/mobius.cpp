@@ -1,4 +1,4 @@
-// Mobius: mu(n) = (-1)^k if n is k distinct primes, else 0 | O(sqrt(n))
+// Mobius: mu(n) = (-1)^k if n is k distinct primes, else 0 O(sqrt(n))
 int mobius(int n) {
     int mu = 1;
     for (int i = 2; i * i <= n; ++i) if (n % i == 0) {
@@ -10,7 +10,7 @@ int mobius(int n) {
     return mu;
 }
 
-// Mobius Sieve: mu[i] = mu(i) for i <= n | O(n) | S(n)
+// mobius_sieve(n): mu[i] = mu(i) for i <= n O(n) S(n)
 vector<int> mobius_sieve(int n) {
     vector<int> mu(n + 1), primes;
     vector<bool> composite(n + 1);

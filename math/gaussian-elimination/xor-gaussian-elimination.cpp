@@ -1,6 +1,6 @@
-// XOR Gaussian Elimination: x with A x = b, bits mod 2 | O(n m N / 64)
+// XOR Gaussian Elimination: x with A x = b, bits mod 2 O(n m N / 64)
 // Note: returns {r = rank, x}, or {-1, {}} | 2^(n - r) solutions
-// Warn: a[i][n] = b[i] | free variables of x are set to d
+// Note: a[i][n] = b[i] | free variables of x are set to d
 template<int N>
 pair<int, vector<int>> xor_gaussian_elimination(int n, vector<bitset<N + 1>> a, int d) {
     int m = a.size(), r = 0;

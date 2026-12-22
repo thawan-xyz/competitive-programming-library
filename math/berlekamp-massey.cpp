@@ -1,6 +1,6 @@
-// Berlekamp-Massey: min c with f[i] = sum c[j] * f[i - j - 1] | O(n^2)
+// Berlekamp-Massey: min c with f[i] = sum c[j] * f[i - j - 1] O(n^2)
 // Note: f[i] = c[0] * f[i - 1] + ... + c[l - 1] * f[i - l]
-// Warn: needs mod and mod_pow | needs at least 2 * l terms
+// Note: f has at least 2 * l terms
 vector<int> berlekamp_massey(const vector<int> &f) {
     int n = f.size(), len = 0, gap = 0, last = 1;
     vector<int> cur = {1}, old = {1};
@@ -23,8 +23,7 @@ vector<int> berlekamp_massey(const vector<int> &f) {
     return c;
 }
 
-// Kth Term: f[k] from f[0..l-1] and the recurrence c | O(l^2 log k)
-// Note: c can come from berlekamp massey | k from 0
+// kth_term(f, c, k): f[k] from f[0..l-1] and the recurrence c, k from 0 O(l^2 log k)
 int kth_term(const vector<int> &f, const vector<int> &c, int k) {
     if (k < f.size()) return f[k];
     int n = c.size();

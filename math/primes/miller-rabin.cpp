@@ -1,4 +1,4 @@
-// Miller-Rabin: true if n is prime, exact for every n < 2^64 | O(log n)
+// Miller-Rabin: true if n is prime, exact for every n < 2^64 O(log n)
 bool miller_rabin(int n) {
     if (n < 2) return false;
     for (int p : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) {
