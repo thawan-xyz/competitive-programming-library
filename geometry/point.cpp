@@ -82,8 +82,7 @@ template <typename T> struct point {
 };
 
 // polar_sort(p, o, v): by angle to v in (-pi, pi] around o, then distance O(n log n)
-template <typename T>
-void polar_sort(vector<point<T>> &p, point<T> o = {}, point<T> v = {1, 0}) {
+template <typename T> void polar_sort(vector<point<T>> &p, point<T> o = {}, point<T> v = {1, 0}) {
     auto upper = [&](point<T> a) {
         int c = sign(cross(v, a));
         return c > 0 or (c == 0 and sign(dot(v, a)) < 0);

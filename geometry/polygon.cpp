@@ -1,14 +1,12 @@
 // Polygon: p as a vector of points in order, area, hull and point location
 
 // area(a, b, c): area of the triangle abc O(1)
-template <typename T>
-float area(point<T> a, point<T> b, point<T> c) {
+template <typename T> float area(point<T> a, point<T> b, point<T> c) {
     return abs(orient(a, b, c)) / 2.0;
 }
 
 // area(p): area of p O(n)
-template <typename T>
-float area(const vector<point<T>> &p) {
+template <typename T> float area(const vector<point<T>> &p) {
     T a = 0;
     for (int i = 0, n = p.size(); i < n; ++i) {
         a += cross(p[i], p[(i + 1) % n]);
@@ -20,8 +18,7 @@ float area(const vector<point<T>> &p) {
 float picks_theorem(int i, int b) { return i + b / 2.0 - 1; }
 
 // boundary_points(p): integer vertices | integer points on the border of p O(n log c)
-template <typename T>
-int boundary_points(const vector<point<T>> &p) {
+template <typename T> int boundary_points(const vector<point<T>> &p) {
     int c = 0;
     for (int i = 0, n = p.size(); i < n; ++i) {
         point<T> d = p[(i + 1) % n] - p[i];
@@ -31,8 +28,7 @@ int boundary_points(const vector<point<T>> &p) {
 }
 
 // winding_number(p, a): turns of p around a, 0 if a is out or on the border O(n)
-template <typename T>
-int winding_number(const vector<point<T>> &p, point<T> a) {
+template <typename T> int winding_number(const vector<point<T>> &p, point<T> a) {
     int w = 0;
     for (int i = 0, n = p.size(); i < n; ++i) {
         point<T> s = p[i], t = p[(i + 1) % n];
@@ -44,8 +40,7 @@ int winding_number(const vector<point<T>> &p, point<T> a) {
 }
 
 // convex_hull(p, col): counter-clockwise hull, col keeps collinear points O(n log n)
-template <typename T>
-vector<point<T>> convex_hull(vector<point<T>> p, bool col) {
+template <typename T> vector<point<T>> convex_hull(vector<point<T>> p, bool col) {
     sort(p.begin(), p.end());
     p.erase(unique(p.begin(), p.end()), p.end());
     int n = p.size(), lim = not col;
@@ -70,8 +65,7 @@ vector<point<T>> convex_hull(vector<point<T>> p, bool col) {
 }
 
 // in_convex(p, a): p from convex_hull(p, false) | 1 in, 0 border, -1 out O(log n)
-template <typename T>
-int in_convex(const vector<point<T>> &p, point<T> a) {
+template <typename T> int in_convex(const vector<point<T>> &p, point<T> a) {
     int n = p.size();
     if (n < 3) return contains(segment<T>{p[0], p.back()}, a) ? 0 : -1;
     if (sign(orient(p[0], p[1], a)) < 0) return -1;
@@ -91,8 +85,7 @@ int in_convex(const vector<point<T>> &p, point<T> a) {
 }
 
 // farthest_pair(p): max dist2 between two points of p O(n log n)
-template <typename T>
-T farthest_pair(const vector<point<T>> &p) {
+template <typename T> T farthest_pair(const vector<point<T>> &p) {
     vector<point<T>> h = convex_hull(p, false);
     int n = h.size();
     if (n < 3) return dist2(h[0], h.back());
@@ -106,8 +99,7 @@ T farthest_pair(const vector<point<T>> &p) {
 }
 
 // polygon_cut(p, l): T float, p convex | part of p with l.side(x) >= 0 O(n)
-template <typename T>
-vector<point<T>> polygon_cut(const vector<point<T>> &p, line<T> l) {
+template <typename T> vector<point<T>> polygon_cut(const vector<point<T>> &p, line<T> l) {
     vector<point<T>> res;
     for (int i = 0, n = p.size(); i < n; ++i) {
         point<T> a = p[i], b = p[(i + 1) % n];
@@ -119,8 +111,7 @@ vector<point<T>> polygon_cut(const vector<point<T>> &p, line<T> l) {
 }
 
 // minkowski(p, q): p, q without col in convex_hull | a + b, a in p, b in q O(n + m)
-template <typename T>
-vector<point<T>> minkowski(vector<point<T>> p, vector<point<T>> q) {
+template <typename T> vector<point<T>> minkowski(vector<point<T>> p, vector<point<T>> q) {
     auto start = [](vector<point<T>> &v) {
         rotate(v.begin(), min_element(v.begin(), v.end()), v.end());
         v.push_back(v[0]), v.push_back(v[1]);

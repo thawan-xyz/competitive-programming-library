@@ -98,8 +98,7 @@ template <typename T> struct circle {
 };
 
 // incircle(a, b, c): T float | circle inside abc, {} if flat O(1)
-template <typename T>
-circle<T> incircle(point<T> a, point<T> b, point<T> c) {
+template <typename T> circle<T> incircle(point<T> a, point<T> b, point<T> c) {
     T ab = abs(b - a), bc = abs(c - b), ac = abs(c - a), p = ab + bc + ac;
     if (sign(p) == 0) return {};
     point<T> o = (a * bc + b * ac + c * ab) / p;
@@ -107,8 +106,7 @@ circle<T> incircle(point<T> a, point<T> b, point<T> c) {
 }
 
 // circumcircle(a, b, c): T float | circle through abc, {} if collinear O(1)
-template <typename T>
-circle<T> circumcircle(point<T> a, point<T> b, point<T> c) {
+template <typename T> circle<T> circumcircle(point<T> a, point<T> b, point<T> c) {
     point<T> v = b - a, w = c - a;
     T h = cross(v, w);
     if (sign(h) == 0) return {};
@@ -117,8 +115,7 @@ circle<T> circumcircle(point<T> a, point<T> b, point<T> c) {
 }
 
 // min_enclosing_circle(p): T float | smallest circle containing p, expected O(n)
-template <typename T>
-circle<T> min_enclosing_circle(vector<point<T>> p) {
+template <typename T> circle<T> min_enclosing_circle(vector<point<T>> p) {
     auto now = chrono::steady_clock::now().time_since_epoch();
     shuffle(p.begin(), p.end(), mt19937(now.count()));
     circle<T> c = {p[0], 0};
