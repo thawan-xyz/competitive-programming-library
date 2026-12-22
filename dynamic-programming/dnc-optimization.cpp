@@ -1,6 +1,5 @@
-// DnC Optimization: min cost of 1..n in k groups | O(k n log n)
+// DnC Optimization: min cost of 1..n in k groups O(k n log n)
 // Note: best end of the group starting at l never decreases as l grows
-// Warn: needs cost(l, r) of the group [l, r]
 int dnc_optimization(int n, int k) {
     const int inf = 1e18;
     vector<int> prev(n + 2, inf), cur(n + 2, inf);
