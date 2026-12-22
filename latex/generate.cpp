@@ -145,17 +145,17 @@ void print_code(const fs::path &path) {
     }
     while (not out.empty() and out.back().first.empty()) out.pop_back();
     // a cost after 2 or more spaces at the end of a comment goes to the right of the line, or to a line of its own
-    // when both do not fit in a column, of about 74 characters, or 84 with -compact
+    // when both do not fit in a column, of about 74 characters, or 82 with -compact
     if (path.extension() == ".cpp") {
         // the costs are the O(...) and S(...) at the end of a comment that is not a Note, after a single space
-        regex tail("^(\\s*// (?!Note:).*\\S) ((?:[OS]\\((?:[^()]|\\([^()]*\\))*\\) ?)+)$");
+        regex tail("^(\\s*// (?!Note:).*?\\S) ((?:[OS]\\((?:[^()]|\\([^()]*\\))*\\) ?)+)$");
         for (auto &[line, h] : out) line = regex_replace(line, tail, "$1  $2");
         vector<pair<string, string>> split;
         regex cost("^(\\s*//.*\\S)  +([OS]\\(.*)$");
         smatch m;
         for (auto &[line, h] : out) {
             int indent = line.find_first_not_of(' '), width = line.size() - indent + indent / 2 - 2;
-            if (regex_match(line, m, cost) and width > (compact ? 83 : 73)) {
+            if (regex_match(line, m, cost) and width > (compact ? 81 : 73)) {
                 split.push_back({m[1], h});
                 split.push_back({string(indent, ' ') + "//   " + string(m[2]), ""});
             } else {
