@@ -1,3 +1,4 @@
+// Line: cross(v, p) = c, the points p on the line with direction v
 // line(v, c): cross(v, p) = c
 // line(a, b, c): a x + b y = c
 // line(p, q): through p and q

@@ -1,7 +1,7 @@
 // Line Container: max of lines a x + b at a point x
-// insert(a, b): add a x + b | O(log n) amortized
-// query(x): not empty | max of the lines at x | O(log n)
-// Note: for min, insert (-a, -b) and take -query(x)
+// insert(a, b): add a x + b O(log n)
+// query(x): not empty | max of the lines at x O(log n)
+// Note: insert is amortized | for min, insert (-a, -b) and take -query(x)
 struct line_container {
     static constexpr int inf = 2e18;
 

@@ -1,11 +1,11 @@
 // Slope Trick: convex piecewise linear f, kept by its breakpoints
-// add_right(a): f(x) += max(0, x - a) | O(log n)
-// add_left(a): f(x) += max(0, a - x) | O(log n)
-// add_abs(a): f(x) += abs(x - a) | O(log n)
-// prefix_min(): f(x) = min of f(y) for y <= x | O(1)
-// suffix_min(): f(x) = min of f(y) for y >= x | O(1)
-// shift(a, b): a <= b | f(x) = min of f(y), x - b <= y <= x - a | O(1)
-// get(x): f(x) | O(n log n)
+// add_right(a): f(x) += max(0, x - a) O(log n)
+// add_left(a): f(x) += max(0, a - x) O(log n)
+// add_abs(a): f(x) += abs(x - a) O(log n)
+// prefix_min(): f(x) = min of f(y) for y <= x O(1)
+// suffix_min(): f(x) = min of f(y) for y >= x O(1)
+// shift(a, b): a <= b | f(x) = min of f(y), x - b <= y <= x - a O(1)
+// get(x): f(x) O(n log n)
 struct slope_trick {
     static constexpr int inf = 1e18;
     int min_f = 0, add_l = 0, add_r = 0;

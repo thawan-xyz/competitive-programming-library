@@ -1,3 +1,4 @@
+// Segment: from a to b
 // contains(s, p): p is on s
 // proper(s, t): s and t cross at one point inside both
 // intersects(s, t): s and t share a point

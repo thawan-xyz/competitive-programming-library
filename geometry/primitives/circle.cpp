@@ -1,3 +1,4 @@
+// Circle: center o and radius r
 // contains(c, p): p is inside c or on its border
 // inter(c, x): T float | points of c on x, {} if concentric circles
 // inter_area(c, d): T float | area of the intersection of the disks c, d
@@ -96,7 +97,7 @@ template <typename T> struct circle {
     }
 };
 
-// T float | circle inside abc, {} if flat | O(1)
+// incircle(a, b, c): T float | circle inside abc, {} if flat O(1)
 template <typename T>
 circle<T> incircle(point<T> a, point<T> b, point<T> c) {
     T ab = abs(b - a), bc = abs(c - b), ac = abs(c - a), p = ab + bc + ac;
@@ -105,7 +106,7 @@ circle<T> incircle(point<T> a, point<T> b, point<T> c) {
     return {o, 2 * area(a, b, c) / p};
 }
 
-// T float | circle through abc, {} if collinear | O(1)
+// circumcircle(a, b, c): T float | circle through abc, {} if collinear O(1)
 template <typename T>
 circle<T> circumcircle(point<T> a, point<T> b, point<T> c) {
     point<T> v = b - a, w = c - a;
@@ -115,7 +116,7 @@ circle<T> circumcircle(point<T> a, point<T> b, point<T> c) {
     return {o, abs(o - a)};
 }
 
-// T float | smallest circle containing p | O(n) expected
+// min_enclosing_circle(p): T float | smallest circle containing p, expected O(n)
 template <typename T>
 circle<T> min_enclosing_circle(vector<point<T>> p) {
     auto now = chrono::steady_clock::now().time_since_epoch();

@@ -1,8 +1,8 @@
 // Li Chao Tree: max of lines and segments a x + b at a point x
-// li_chao_tree(low, high): x in [low, high], no lines | O(1)
-// insert_segment(a, b, ql, qr): add a x + b on [ql, qr] | O(log^2 u)
-// insert_line(a, b): add a x + b | O(log u)
-// query(x): max of the lines at x, or -inf | O(log u)
+// li_chao_tree(low, high): x in [low, high], no lines O(1)
+// insert_segment(a, b, ql, qr): add a x + b on [ql, qr] O(log^2 u)
+// insert_line(a, b): add a x + b O(log u)
+// query(x): max of the lines at x, or -inf O(log u)
 // Note: u = high - low | for min, insert (-a, -b) and take -query(x)
 struct li_chao_tree {
     static constexpr int inf = 2e18;

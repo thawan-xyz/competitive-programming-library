@@ -1,4 +1,5 @@
-// -1, 0 or 1, with eps = 1e-9 if T is float
+// Point: 2D point and vector with T coordinates, int or float
+// sign(v): -1, 0 or 1, with eps = 1e-9 if T is float
 template <typename T> int sign(T v) {
     if constexpr (is_floating_point_v<T>) return (v > 1e-9) - (v < -1e-9);
     else return (v > 0) - (v < 0);
@@ -10,7 +11,7 @@ template <typename T> int sign(T v) {
 // perp(p): p rotated by 90 degrees counter-clockwise
 // rotate(p, a): T float | p rotated by a radians counter-clockwise
 // angle(v, w): angle from v to w in [-pi, pi], > 0 if counter-clockwise
-// closest_pair(p): n >= 2 | {min dist2, i, j} | O(n log n)
+// closest_pair(p): n >= 2 | {min dist2, i, j} O(n log n)
 // Note: every function is O(1), except closest_pair
 template <typename T> struct point {
     T x = 0, y = 0;
@@ -80,7 +81,7 @@ template <typename T> struct point {
     }
 };
 
-// by angle to v in (-pi, pi] around o, then by distance | O(n log n)
+// polar_sort(p, o, v): by angle to v in (-pi, pi] around o, then distance O(n log n)
 template <typename T>
 void polar_sort(vector<point<T>> &p, point<T> o = {}, point<T> v = {1, 0}) {
     auto upper = [&](point<T> a) {

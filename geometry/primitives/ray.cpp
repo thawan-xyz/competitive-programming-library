@@ -1,4 +1,4 @@
-// from a through b
+// Ray: from a through b
 // contains(r, p): p is on r
 // dist(a, b): distance between a and b
 // Note: every function is O(1)

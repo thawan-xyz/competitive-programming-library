@@ -1,7 +1,8 @@
-// KD-Tree: static 2D points, nearest point and rectangle count
-// kd_tree(v): points v | O(n log n) | S(n)
-// nearest(x, y): min dist2 to (x, y), or inf | O(log n) average
-// count(qx1, qy1, qx2, qy2): in [qx1, qx2] x [qy1, qy2] | O(sqrt(n))
+// KD-Tree: static 2D points, nearest point and rectangle count S(n)
+// kd_tree(v): points v O(n log n)
+// nearest(x, y): min dist2 to (x, y), or inf O(log n)
+// count(qx1, qy1, qx2, qy2): in [qx1, qx2] x [qy1, qy2] O(sqrt(n))
+// Note: nearest is O(log n) on average
 struct kd_tree {
     static constexpr int inf = 9e18;
     vector<pair<int, int>> p;

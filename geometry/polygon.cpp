@@ -1,10 +1,12 @@
-// area of the triangle abc | O(1)
+// Polygon: p as a vector of points in order, area, hull and point location
+
+// area(a, b, c): area of the triangle abc O(1)
 template <typename T>
 float area(point<T> a, point<T> b, point<T> c) {
     return abs(orient(a, b, c)) / 2.0;
 }
 
-// area of p | O(n)
+// area(p): area of p O(n)
 template <typename T>
 float area(const vector<point<T>> &p) {
     T a = 0;
@@ -14,10 +16,10 @@ float area(const vector<point<T>> &p) {
     return abs(a) / 2.0;
 }
 
-// area with integer vertices, i points inside and b on the border | O(1)
+// picks_theorem(i, b): area of a lattice polygon, i inside, b on the border O(1)
 float picks_theorem(int i, int b) { return i + b / 2.0 - 1; }
 
-// integer vertices | integer points on the border of p | O(n log c)
+// boundary_points(p): integer vertices | integer points on the border of p O(n log c)
 template <typename T>
 int boundary_points(const vector<point<T>> &p) {
     int c = 0;
@@ -28,7 +30,7 @@ int boundary_points(const vector<point<T>> &p) {
     return c;
 }
 
-// turns of p around a, 0 if a is outside or on the border | O(n)
+// winding_number(p, a): turns of p around a, 0 if a is out or on the border O(n)
 template <typename T>
 int winding_number(const vector<point<T>> &p, point<T> a) {
     int w = 0;
@@ -41,7 +43,7 @@ int winding_number(const vector<point<T>> &p, point<T> a) {
     return w;
 }
 
-// counter-clockwise hull, col keeps collinear points | O(n log n)
+// convex_hull(p, col): counter-clockwise hull, col keeps collinear points O(n log n)
 template <typename T>
 vector<point<T>> convex_hull(vector<point<T>> p, bool col) {
     sort(p.begin(), p.end());
@@ -67,7 +69,7 @@ vector<point<T>> convex_hull(vector<point<T>> p, bool col) {
     return h;
 }
 
-// p from convex_hull(p, false) | 1 in, 0 border, -1 out | O(log n)
+// in_convex(p, a): p from convex_hull(p, false) | 1 in, 0 border, -1 out O(log n)
 template <typename T>
 int in_convex(const vector<point<T>> &p, point<T> a) {
     int n = p.size();
@@ -88,7 +90,7 @@ int in_convex(const vector<point<T>> &p, point<T> a) {
     return 1;
 }
 
-// max dist2 between two points of p | O(n log n)
+// farthest_pair(p): max dist2 between two points of p O(n log n)
 template <typename T>
 T farthest_pair(const vector<point<T>> &p) {
     vector<point<T>> h = convex_hull(p, false);
@@ -103,7 +105,7 @@ T farthest_pair(const vector<point<T>> &p) {
     return best;
 }
 
-// T float, p convex | part of p with l.side(x) >= 0 | O(n)
+// polygon_cut(p, l): T float, p convex | part of p with l.side(x) >= 0 O(n)
 template <typename T>
 vector<point<T>> polygon_cut(const vector<point<T>> &p, line<T> l) {
     vector<point<T>> res;
@@ -116,7 +118,7 @@ vector<point<T>> polygon_cut(const vector<point<T>> &p, line<T> l) {
     return res;
 }
 
-// p, q without col in convex_hull | a + b, a in p, b in q | O(n + m)
+// minkowski(p, q): p, q without col in convex_hull | a + b, a in p, b in q O(n + m)
 template <typename T>
 vector<point<T>> minkowski(vector<point<T>> p, vector<point<T>> q) {
     auto start = [](vector<point<T>> &v) {
