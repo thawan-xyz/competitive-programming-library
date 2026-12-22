@@ -1,7 +1,6 @@
 // Trie: multiset of strings with prefix counts
-// find(s): node of the prefix s, or -1 | O(len(s))
-// update(s, d): count of s += d | O(len(s)) | S(len(s))
-// Warn: strings in a..z
+// find(s): node of the prefix s, or -1 O(len(s))
+// update(s, d): count of s += d O(len(s)) S(len(s))
 struct trie {
     struct node {
         int pref = 0, end = 0;

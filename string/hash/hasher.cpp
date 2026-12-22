@@ -1,4 +1,4 @@
-// Hasher: hash of any substring of s and of its reverse
+// Hasher: hash of any substring of s and of its reverse S(n)
 const int mod = (1LL << 61) - 1;
 using mint = mod_int<mod>;
 
@@ -24,8 +24,8 @@ struct info {
     }
 };
 
-// hasher(s): hashes of the prefixes and suffixes of s | O(n) | S(n)
-// query(l, r): info of s[l..r] | O(1)
+// hasher(s): hashes of the prefixes and suffixes of s O(n)
+// query(l, r): info of s[l..r] O(1)
 struct hasher {
     vector<mint> pre, suf, pows;
 

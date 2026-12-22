@@ -1,8 +1,8 @@
-// Tree Suffix Array: nodes sorted by s[a], s[p(a)], ..., s[root]
-// tree_suffix_array(s, g): s[a] = letter of a | O(n log n) | S(n log n)
-// longest_common_prefix(a, b): lcp of the strings of a and b | O(log n)
-// search(t): [l, r) of i where t is a prefix of suf[i] | O(m log n)
-// less_equal(t): number of a with the string of a <= t | O(m log n)
+// Tree Suffix Array: nodes sorted by s[a], s[p(a)], ..., s[root] S(n log n)
+// tree_suffix_array(s, g): s[a] = letter of a O(n log n)
+// longest_common_prefix(a, b): lcp of the strings of a and b O(log n)
+// search(t): [l, r) of i where t is a prefix of suf[i] O(m log n)
+// less_equal(t): number of a with the string of a <= t O(m log n)
 // Note: root = 0, m = size(t) | lcp[i] = lcp of suf[i - 1] and suf[i]
 struct tree_suffix_array {
     int n, log;

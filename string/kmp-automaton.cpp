@@ -1,5 +1,5 @@
-// KMP Automaton: aut[i][c] = length matched after i, then c | O(26 n)
-// Warn: s in a..z | aut[n] goes on after a full match of s
+// KMP Automaton: aut[i][c] = length matched after i, then c O(26 n)
+// Note: aut[n] goes on after a full match of s
 vector<array<int, 26>> kmp_automaton(const string &s) {
     int n = s.size();
     vector<array<int, 26>> aut(n + 1);

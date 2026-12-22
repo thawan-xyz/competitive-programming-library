@@ -1,11 +1,10 @@
-// Suffix Array: sorted suffixes of s, pattern search and k-th substring
-// suffix_array(s): suf sorted, rank[suf[i]] = i | O(n log n) | S(n)
-// longest_common_prefix(): lcp[i] = lcp(suf[i - 1], suf[i]) | O(n)
-// search(t): [l, r) of suf where t is a prefix | O(len(t) log n)
-// kth_distinct(k): {start, len} of the k-th distinct substring | O(n)
-// kth(k): {start, len} of the k-th substring with repeats | O(n log n)
-// Note: kth_distinct and kth give {-1, -1} if k is too big
-// Warn: kth_distinct needs longest_common_prefix first | k from 0
+// Suffix Array: sorted suffixes of s, pattern search and k-th substring S(n)
+// suffix_array(s): suf sorted, rank[suf[i]] = i O(n log n)
+// longest_common_prefix(): lcp[i] = lcp(suf[i - 1], suf[i]) O(n)
+// search(t): [l, r) of suf where t is a prefix O(len(t) log n)
+// kth_distinct(k): lcp filled | {start, len} of the k-th distinct substring O(n)
+// kth(k): {start, len} of the k-th substring with repeats O(n log n)
+// Note: kth_distinct and kth give {-1, -1} if k is too big | k from 0
 struct suffix_array {
     int n;
     string s;

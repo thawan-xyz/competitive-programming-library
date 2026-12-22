@@ -1,5 +1,5 @@
-// Longest Prefix Suffix: lps[i] = longest border of s[0..i] | O(n)
-// Warn: p in t ends at i if lps[i] = len(p) on p + '#' + t
+// Longest Prefix Suffix: lps[i] = longest border of s[0..i] O(n)
+// Note: p in t ends at i if lps[i] = len(p) on p + '#' + t
 vector<int> longest_prefix_suffix(string &s) {
     int n = s.length();
     vector<int> lps(n);

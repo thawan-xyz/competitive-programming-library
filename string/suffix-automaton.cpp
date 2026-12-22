@@ -1,12 +1,12 @@
 // Suffix Automaton: smallest automaton that reads every substring of s
-// extend(h): s += h | O(26) amortized
-// find(t): state of t, or 0 if t is not a substring | O(size(t))
-// count(): once, after the extends | fills cnt | O(n log n)
-// distinct(): number of distinct nonempty substrings | O(n)
+// extend(h): s += h O(26)
+// find(t): state of t, or 0 if t is not a substring O(size(t))
+// count(): once, after the extends | fills cnt O(n log n)
+// distinct(): number of distinct nonempty substrings O(n)
 // Note: a state groups the substrings with the same set of end positions
-// Warn: strings in a..z | root = 1, state 0 is null
+// Note: pos = end of the first occurrence | cnt = occurrences, after count
+// Note: root = 1, state 0 is null
 struct suffix_automaton {
-    // pos = end of the first occurrence | cnt = occurrences, after count
     struct node {
         int len = 0, pos = -1;
         int link = 0, cnt = 0;

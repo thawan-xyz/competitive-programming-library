@@ -1,8 +1,7 @@
-// Dynamic Hasher: hash of any substring of s, with point set
-// dynamic_hasher(s): hashes of s | O(n) | S(n)
-// update(i, c): s[i] = c | O(log n)
-// query(l, r): info of s[l..r] | O(log n)
-// Warn: needs info and base from hasher
+// Dynamic Hasher: hash of any substring of s, with point set S(n)
+// dynamic_hasher(s): hashes of s O(n)
+// update(i, c): s[i] = c O(log n)
+// query(l, r): info of s[l..r] O(log n)
 struct dynamic_hasher {
     int n;
     vector<info> t;

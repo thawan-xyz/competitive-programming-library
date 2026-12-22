@@ -1,8 +1,7 @@
 // Aho-Corasick: every occurrence of many patterns in a text
-// insert(s): adds s, returns its end node | O(len(s)) | S(len(s))
-// build(): fail and exit links, order = nodes in bfs order | O(26 n)
-// match(s): {start, end node} of every match in s | O(len(s) + matches)
-// Warn: strings in a..z | call build after the inserts
+// insert(s): adds s, returns its end node O(len(s)) S(len(s))
+// build(): after the inserts | fail and exit links, order = bfs order O(26 n)
+// match(s): {start, end node} of every match in s O(len(s) + matches)
 struct aho_corasick {
     struct node {
         int len = 0, end = 0;
