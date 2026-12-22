@@ -34,5 +34,4 @@ struct safe_hash {
     }
 };
 
-template <typename K, typename V>
-using hash_map = gp_hash_table<K, V, safe_hash>;
+template <typename K, typename V> using hash_map = gp_hash_table<K, V, safe_hash>;

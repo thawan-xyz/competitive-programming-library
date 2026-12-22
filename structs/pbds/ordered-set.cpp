@@ -4,16 +4,14 @@
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds;
 
-template <typename T>
-using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
+template <typename T> using ordered_set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 
 // Block Ordered Set: multiset with rank and k-th, in sorted blocks
 // insert(x): adds one x O(B + n / B)
 // remove(x): removes one x, false if there is none O(B + n / B)
 // less(x): number of elements < x O(log n)
 // kth(k): k-th smallest, 0-indexed O(log n)
-template <typename T, int B = 256>
-struct block_ordered_set {
+template <typename T, int B = 256> struct block_ordered_set {
     int n = 0;
     vector<int> bit;
     vector<vector<T>> block;
