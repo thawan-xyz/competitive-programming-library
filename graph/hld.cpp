@@ -1,9 +1,9 @@
-// Heavy-Light Decomposition: a path becomes O(log n) ranges of ids
-// hld(g, e): values on vertices, or on edges if e | O(n) | S(n)
-// edge(u, v): id of the edge u - v | O(1)
-// subtree(v): {l, r} = ids of the subtree of v | O(1)
-// path(a, b): {l, r, up} from a to b, up = true walks r -> l | O(log n)
-// Warn: v is at id[v] | if e, u - v is at edge(u, v)
+// Heavy-Light Decomposition: a path becomes O(log n) ranges of ids S(n)
+// hld(g, e): values on vertices, or on edges if e O(n)
+// edge(u, v): id of the edge u - v O(1)
+// subtree(v): {l, r} = ids of the subtree of v O(1)
+// path(a, b): {l, r, up} from a to b, up = true walks r -> l O(log n)
+// Note: v is at id[v] | if e, u - v is at edge(u, v)
 struct hld {
     bool e;
     vector<int> p, h, s, id;

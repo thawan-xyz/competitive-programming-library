@@ -1,4 +1,4 @@
-// Bidirectional Dijkstra: dist(s, t) <= k, or -1 | O((n + m) log n)
+// Bidirectional Dijkstra: dist(s, t) <= k, or -1 O((n + m) log n)
 int bidirectional_dijkstra(const vector<vector<pair<int, int>>> &g, int s, int t, int k) {
     const int inf = 1e18;
     if (s == t) return 0;

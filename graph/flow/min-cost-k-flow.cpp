@@ -1,11 +1,10 @@
-// Min Cost K-Flow: up to k units from s to t with min total cost
-// min_cost_k_flow(n): n vertices, no edges | O(n) | S(n)
-// insert(a, b, w, c): edge a -> b with capacity w and cost c | O(1)
-// cost_flow(s, t, k): {cost, flow} with flow <= k | O(f m log n)
-// saturated_edges(): after cost_flow | edges a -> b with flow = w | O(m)
+// Min Cost K-Flow: up to k units from s to t with min total cost S(n + m)
+// min_cost_k_flow(n): n vertices, no edges O(n)
+// insert(a, b, w, c): edge a -> b with capacity w and cost c O(1)
+// cost_flow(s, t, k): {cost, flow} with flow <= k O(f m log n)
+// saturated_edges(): after cost_flow | edges a -> b with flow = w O(m)
 // Note: cost_flow gives {-1, -1} on a negative cycle
 // Note: without negative costs, h can start as zeros instead of spfa
-// Warn: needs spfa
 struct min_cost_k_flow {
     static constexpr int inf = 1e18;
     struct edge { int b, i, w, c; bool o; };

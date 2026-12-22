@@ -1,5 +1,5 @@
-// Tarjan: comp[a] = strongly connected component of a | O(n + m)
-// Warn: ids in topological order | undirected: 2-edge-connected
+// Tarjan: comp[a] = strongly connected component of a O(n + m)
+// Note: ids in topological order | undirected: 2-edge-connected
 vector<int> tarjan(vector<vector<int>> &g, bool undirected = false) {
     int n = g.size(), timer = 0, m = 0;
     vector<int> in(n, -1), low(n), comp(n, -1), path;
@@ -24,7 +24,7 @@ vector<int> tarjan(vector<vector<int>> &g, bool undirected = false) {
     return comp;
 }
 
-// Condense: DAG of the components, no repeated edges | O(n + m log m)
+// condense(g, c): DAG of the components, no repeated edges O(n + m log m)
 vector<vector<int>> condense(vector<vector<int>> &g, vector<int> &c) {
     vector<vector<int>> h(*max_element(c.begin(), c.end()) + 1);
     for (int a = 0; a < g.size(); ++a) {

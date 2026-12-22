@@ -1,4 +1,4 @@
-// Bridge Tree: tree of 2-edge-connected components | O(n + m) | S(n)
+// Bridge Tree: tree of 2-edge-connected components O(n + m) S(n)
 // Note: returns {tree, id}, id[a] = node of a | tree edges = bridges
 pair<vector<vector<int>>, vector<int>> bridge_tree(const vector<vector<int>> &g) {
     int n = g.size(), t = 0;

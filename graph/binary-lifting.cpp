@@ -1,11 +1,10 @@
-// Binary Lifting: k-th ancestor, lca and paths in a forest
-// binary_lifting(g): d[a] = depth of a | O(n log n) | S(n log n)
-// kth(a, k): k-th ancestor of a, the root if k > d[a] | O(log n)
-// lca(a, b): lowest common ancestor of a and b | O(log n)
-// dist(a, b): d[a] + d[b] - 2 d[lca(a, b)] | O(log n)
-// path(a, b, k): k-th vertex of a -> b, 0 = a, b if k > dist | O(log n)
-// Warn: each tree is rooted at its smallest vertex
-// Warn: lca, dist and path need a and b in the same tree
+// Binary Lifting: k-th ancestor, lca and paths in a forest S(n log n)
+// binary_lifting(g): d[a] = depth of a O(n log n)
+// kth(a, k): k-th ancestor of a, the root if k > d[a] O(log n)
+// lca(a, b): same tree | lowest common ancestor of a and b O(log n)
+// dist(a, b): same tree | d[a] + d[b] - 2 d[lca(a, b)] O(log n)
+// path(a, b, k): same tree | k-th vertex of a -> b, 0 = a, b if k > dist O(log n)
+// Note: each tree is rooted at its smallest vertex
 struct binary_lifting {
     int log;
     vector<int> d;

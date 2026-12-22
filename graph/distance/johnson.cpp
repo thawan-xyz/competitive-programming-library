@@ -1,5 +1,4 @@
-// Johnson: d[i][j] = dist(i, j), {} on a negative cycle | O(n m log n)
-// Warn: needs spfa and dijkstra(s, g), both with inf = 1e18
+// Johnson: d[i][j] = dist(i, j), {} on a negative cycle O(n m log n)
 vector<vector<int>> johnson(vector<vector<pair<int, int>>> g) {
     const int inf = 1e18;
     int n = g.size();

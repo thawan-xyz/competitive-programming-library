@@ -1,26 +1,24 @@
-// Link-Cut Tree: dynamic forest with link, cut and path queries
-// link_cut_tree(a): value of i = a[i], no edges | O(n) | S(n)
-// make_root(a): a becomes the root of its tree | O(log n)
-// find_root(a): root of the tree of a | O(log n)
-// link(a, b): edge a - b, if a and b are not connected | O(log n)
-// cut(a, b): remove the edge a - b, if it exists | O(log n)
-// connected(a, b): a and b are in the same tree | O(log n)
-// lca(a, b): lca for the current root, or 0 if not connected | O(log n)
-// set(a, x): value of a = x | O(log n)
-// update(a, b, x): tag x on the path a - b | O(log n)
-// query(a, b): node of the path a - b | O(log n)
-// Note: edit only tag and node | every O(log n) is amortized
-// Warn: vertices 1..n, a[0] is ignored | update and query reroot at a
+// Link-Cut Tree: dynamic forest with link, cut and path queries S(n)
+// apply(t): tag t on a node with size positions
+// link_cut_tree(a): vertices 1..n, a[0] ignored | value of i = a[i] O(n)
+// make_root(a): a becomes the root of its tree O(log n)
+// find_root(a): root of the tree of a O(log n)
+// link(a, b): edge a - b, if a and b are not connected O(log n)
+// cut(a, b): remove the edge a - b, if it exists O(log n)
+// connected(a, b): a and b are in the same tree O(log n)
+// lca(a, b): lca for the current root, or 0 if not connected O(log n)
+// set(a, x): value of a = x O(log n)
+// update(a, b, x): reroots at a | tag x on the path a - b O(log n)
+// query(a, b): reroots at a | node of the path a - b O(log n)
+// Note: tag() is the identity | edit only tag and node
+// Note: every O(log n) is amortized
 struct link_cut_tree {
-    // tag() is the identity
     struct tag {
         int x = 0;
 
         bool operator==(const tag &) const = default;
     };
 
-    // pull(l, r): l + val + r, with l on the left
-    // apply(t): tag t on a node with size positions
     struct node {
         int val = 0, sum = 0;
         tag lazy;

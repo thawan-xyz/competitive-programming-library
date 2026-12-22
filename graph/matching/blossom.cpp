@@ -1,4 +1,4 @@
-// Blossom: max matching of a general graph | O(n^3) | S(n)
+// Blossom: max matching of a general graph O(n^3) S(n)
 // Note: match[a] = vertex matched with a, or -1 | edges in both lists
 vector<int> blossom(const vector<vector<int>> &g) {
     int n = g.size();

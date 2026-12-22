@@ -1,9 +1,10 @@
-// Dinic: max flow from s to t, with a min cut and the saturated edges
-// dinic(n): n vertices, no edges | O(n) | S(n)
-// insert(a, b, c, undirected): edge a -> b with capacity c | O(1)
-// flow(s, t): max flow s -> t | O(n^2 m), O(m sqrt(n)) if every c = 1
-// source_side(a): after flow | a is on the s side of a min cut | O(1)
-// saturated_edges(): after flow | edges a -> b with flow = c | O(m)
+// Dinic: max flow from s to t, with a min cut and the saturated edges S(n + m)
+// dinic(n): n vertices, no edges O(n)
+// insert(a, b, c, undirected): edge a -> b with capacity c O(1)
+// flow(s, t): max flow s -> t O(n^2 m)
+// source_side(a): after flow | a is on the s side of a min cut O(1)
+// saturated_edges(): after flow | edges a -> b with flow = c O(m)
+// Note: flow is O(m sqrt(n)) if every c = 1
 struct dinic {
     static constexpr int inf = 1e18;
     struct edge { int b, c, i; bool o; };

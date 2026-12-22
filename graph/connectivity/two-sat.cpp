@@ -1,12 +1,12 @@
-// 2-SAT: values of n booleans that satisfy clauses on two literals
-// two_sat(n): n variables, no clauses | O(n) | S(n)
-// disjunction(a, b): a or b | O(1)
-// conjunction(a, b): a and b | O(1)
-// not_equal(a, b): a != b | O(1)
-// implication(a, b): a -> b | O(1)
-// equal(a, b): a == b | O(1)
-// solve(): x[i] = value of i, or {} if impossible | O(n + m)
-// Warn: needs tarjan | ~a is not a
+// 2-SAT: values of n booleans that satisfy clauses on two literals S(n)
+// two_sat(n): n variables, no clauses O(n)
+// disjunction(a, b): a or b O(1)
+// conjunction(a, b): a and b O(1)
+// not_equal(a, b): a != b O(1)
+// implication(a, b): a -> b O(1)
+// equal(a, b): a == b O(1)
+// solve(): x[i] = value of i, or {} if impossible O(n + m)
+// Note: ~a is not a
 struct two_sat {
     int n;
     vector<vector<int>> g;

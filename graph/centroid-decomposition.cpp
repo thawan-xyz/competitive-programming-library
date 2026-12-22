@@ -1,5 +1,5 @@
-// Centroid Decomposition: parts[c] = trees left without c | O(n log n)
-// Note: each part is a list of {a, dist(a, c)}, all parts use S(n log n)
+// Centroid Decomposition: parts[c] = trees left without c O(n log n) S(n log n)
+// Note: each part is a list of {a, dist(a, c)}
 vector<vector<vector<pair<int, int>>>> centroid_decomposition(const vector<vector<int>> &g) {
     int n = g.size();
     vector<int> p(n), size(n);
@@ -34,7 +34,7 @@ vector<vector<vector<pair<int, int>>>> centroid_decomposition(const vector<vecto
     return parts;
 }
 
-// anc[a] = {c, dist(a, c)}, centroids from a to the root | O(n log n)
+// centroid_ancestors(parts): anc[a] = {c, dist(a, c)}, from a to the root O(n log n)
 vector<vector<pair<int, int>>> centroid_ancestors(const vector<vector<vector<pair<int, int>>>> &parts) {
     int n = parts.size();
     vector<pair<int, int>> order;

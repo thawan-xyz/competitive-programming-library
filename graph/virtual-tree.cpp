@@ -1,8 +1,8 @@
-// Virtual Tree: the given vertices and their lcas, at most 2 * m - 1
-// virtual_tree(g, root): tree g rooted at root | O(n log n) | S(n log n)
-// lca(a, b): lca of a and b | O(1)
-// dist(a, b): number of edges between a and b | O(1)
-// build(v): v not empty | {a, parent} by tin, root with -1 | O(m log m)
+// Virtual Tree: the given vertices and their lcas, at most 2 * m - 1 S(n log n)
+// virtual_tree(g, root): tree g rooted at root O(n log n)
+// lca(a, b): lca of a and b O(1)
+// dist(a, b): number of edges between a and b O(1)
+// build(v): v not empty | {a, parent} by tin, root with -1 O(m log m)
 // Note: m = size(v) | edge p - a has depth[a] - depth[p] real edges
 struct virtual_tree {
     vector<int> tin, depth;

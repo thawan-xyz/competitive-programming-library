@@ -1,4 +1,4 @@
-// Articulations: vertices that disconnect their component | O(n + m)
+// Articulations: vertices that disconnect their component O(n + m)
 vector<int> articulations(vector<vector<int>> &g) {
     int n = g.size(), t = 0;
     vector<int> tin(n, -1), low(n), points;

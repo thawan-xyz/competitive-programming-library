@@ -1,4 +1,4 @@
-// Hopcroft-Karp: max matching of a bipartite graph | O(m sqrt(n)) | S(n)
+// Hopcroft-Karp: max matching of a bipartite graph O(m sqrt(n)) S(n)
 // Note: match[a] = vertex matched with a, or -1
 vector<int> hopcroft_karp(const vector<vector<int>> &g) {
     int n = g.size(), lim = -1;

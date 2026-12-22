@@ -1,4 +1,4 @@
-// Block-Cut Tree: tree of the vertices and blocks | O(n + m) | S(n + m)
+// Block-Cut Tree: tree of the vertices and blocks O(n + m) S(n + m)
 // Note: nodes 0..n-1 are vertices and nodes >= n are biconnected blocks
 vector<vector<int>> block_cut_tree(const vector<vector<int>> &g) {
     int n = g.size(), t = 0;
