@@ -1,8 +1,8 @@
-// Coprime Set: multiset of numbers in [1, n) that counts coprimes to x
-// coprime_set(n): s = {} | O(n log log n) | S(n)
-// insert(x): add one x | O(2^k + log x)
-// remove(x): x in s | remove one x | O(2^k + log x)
-// query(x): number of y in s with gcd(x, y) = 1 | O(2^k + log x)
+// Coprime Set: multiset of numbers in [1, n) that counts coprimes to x S(n)
+// coprime_set(n): s = {} O(n log log n)
+// insert(x): add one x O(2^k + log x)
+// remove(x): x in s | remove one x O(2^k + log x)
+// query(x): number of y in s with gcd(x, y) = 1 O(2^k + log x)
 // Note: k = distinct primes of x
 struct coprime_set {
     vector<int> spf, cnt;

@@ -1,7 +1,7 @@
 // Venice Set: multiset that adds x to every element at once
-// remove(x): remove one x, if any | O(log n)
-// update(x): every element += x | O(1)
-// min(): not empty | min element | O(1)
+// remove(x): remove one x, if any O(log n)
+// update(x): every element += x O(1)
+// min(): not empty | min element O(1)
 struct venice_set {
     int add = 0;
     multiset<int> s;

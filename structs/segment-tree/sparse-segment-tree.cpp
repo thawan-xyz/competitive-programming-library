@@ -1,13 +1,15 @@
 // Sparse Segment Tree: lazy segment tree over a[low..high], persistent
-// tag() and node() are identities | u = high - low + 1
-// keep = true keeps old versions, each call creates O(log u) nodes
-// v = root of the version to use, -1 = last | set, update -> new root
-// sparse_segment_tree(low, high, keep): a[low..high] = node() | O(1)
-// set(i, x, v): a[i] = x | O(log u) | S(log u)
-// update(ql, qr, x, v): tag x on a[ql..qr] | O(log u) | S(log u)
-// query(ql, qr, v): a[ql] + ... + a[qr] | O(log u)
-// left(qr, x, v): max l with good(x) on a[l..qr], or low - 1 | O(log u)
-// right(ql, x, v): min r with good(x) on a[ql..r], or high + 1 | O(log u)
+// apply(t, len): tag t on a node with len positions
+// good(x): once true on a[l..r], true on every larger range
+// sparse_segment_tree(low, high, keep): a[low..high] = node() O(1)
+// set(i, x, v): a[i] = x, returns the new root O(log u) S(log u)
+// update(ql, qr, x, v): tag x on a[ql..qr], returns the new root O(log u) S(log u)
+// query(ql, qr, v): a[ql] + ... + a[qr] O(log u)
+// left(qr, x, v): max l with good(x) on a[l..qr], or low - 1 O(log u)
+// right(ql, x, v): min r with good(x) on a[ql..r], or high + 1 O(log u)
+// Note: tag() and node() are identities | u = high - low + 1
+// Note: keep = true keeps old versions, each call creates O(log u) nodes
+// Note: v = root of the version to use, -1 = last
 struct sparse_segment_tree {
     struct tag {
         int x = 0;
@@ -15,9 +17,6 @@ struct sparse_segment_tree {
         bool operator==(const tag &) const = default;
     };
 
-    // a + b: combines a and b, with a on the left
-    // apply(t, len): tag t on a node with len positions
-    // good(x): once true on a[l..r], true on every larger range
     struct node {
         int sum = 0;
         tag lazy;

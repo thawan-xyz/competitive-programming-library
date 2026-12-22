@@ -1,13 +1,13 @@
 // Merge Segment Tree: sparse segment trees over [low, high] that merge
-// merge_segment_tree(low, high): positions [low, high], no trees | O(1)
-// update(p, i, x): a[i] += x in the tree p, returns its root | O(log u)
-// query(p, ql, qr): a[ql] + ... + a[qr] in the tree p | O(log u)
-// kth(p, k): k < cnt of p | min i with cnt of a[low..i] > k | O(log u)
-// merge(a, b): union of a and b, using their nodes | O(n log u) in total
+// l + r: combines l and r, also joins two leaves and applies updates
+// merge_segment_tree(low, high): positions [low, high], no trees O(1)
+// update(p, i, x): a[i] += x in the tree p, returns its root O(log u)
+// query(p, ql, qr): a[ql] + ... + a[qr] in the tree p O(log u)
+// kth(p, k): k < cnt of p | min i with cnt of a[low..i] > k O(log u)
+// merge(a, b): union of a and b, using their nodes O(n log u)
 // Note: a tree is its root, 0 is the empty tree | u = high - low
-// Warn: node() is the identity
+// Note: node() is the identity | merge is O(n log u) over all calls
 struct merge_segment_tree {
-    // l + r: combines l and r, also joins two leaves and applies updates
     struct node {
         int cnt = 0;
 

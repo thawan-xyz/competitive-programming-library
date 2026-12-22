@@ -1,7 +1,7 @@
-// Sparse Table 2D: static rectangle query
+// Sparse Table 2D: static rectangle query S(n m log n log m)
 // merge(x, y): merge(x, x) = x
-// sparse_table_2d(v): a = v | O(n m log n log m) | S(n m log n log m)
-// query(r1, c1, r2, c2): merge of a[r1..r2][c1..c2] | O(1)
+// sparse_table_2d(v): a[i][j] = v[i][j] O(n m log n log m)
+// query(r1, c1, r2, c2): merge of a[r1..r2][c1..c2] O(1)
 struct sparse_table_2d {
     vector<vector<vector<vector<int>>>> t;
 

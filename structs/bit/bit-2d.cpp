@@ -1,7 +1,7 @@
-// 2D Binary Indexed Tree: point update and prefix sum on a matrix
-// bit_2d(n, m): a[0..n-1][0..m-1] = 0 | O(n m) | S(n m)
-// update(r, c, x): a[r][c] += x | O(log n log m)
-// prefix(r, c): sum of a[i][j] with i <= r and j <= c | O(log n log m)
+// 2D Binary Indexed Tree: point update and prefix sum on a matrix S(n m)
+// bit_2d(n, m): a[0..n-1][0..m-1] = 0 O(n m)
+// update(r, c, x): a[r][c] += x O(log n log m)
+// prefix(r, c): sum of a[i][j] with i <= r and j <= c O(log n log m)
 struct bit_2d {
     int n, m;
     vector<vector<int>> t;

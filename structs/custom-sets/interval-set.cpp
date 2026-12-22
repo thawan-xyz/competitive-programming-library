@@ -1,7 +1,7 @@
 // Interval Set: disjoint intervals, merging the ones that touch
-// insert(l, r): cover [l, r] | O(log n) amortized
-// remove(l, r): uncover [l, r] | O(log n) amortized
-// contains(l, r): [l, r] is fully covered | O(log n)
+// insert(l, r): cover [l, r] O(log n)
+// remove(l, r): uncover [l, r] O(log n)
+// contains(l, r): [l, r] is fully covered O(log n)
 // Note: total = covered length | discrete: [l, r] if true, else [l, r)
 struct interval_set {
     static constexpr int inf = 2e18;
@@ -41,13 +41,12 @@ struct interval_set {
 };
 
 // Color Set: disjoint intervals [l, r], each one with a color
-// erase(l, r): uncolor [l, r], returns the old intervals
-// paint(l, r, c): color [l, r] with c, returns the old intervals
-// contains(x): x is colored | O(log n)
-// color(x): x is colored | color of x | O(log n)
-// shift(k): x -> x + k | O(1)
-// flip(c): x -> c - x, so flip(l + r) mirrors [l, r] | O(1)
-// Note: erase and paint are O(log n) amortized
+// erase(l, r): uncolor [l, r], returns the old intervals O(log n)
+// paint(l, r, c): color [l, r] with c, returns the old intervals O(log n)
+// contains(x): x is colored O(log n)
+// color(x): x is colored | color of x O(log n)
+// shift(k): x -> x + k O(1)
+// flip(c): x -> c - x, so flip(l + r) mirrors [l, r] O(1)
 struct color_set {
     struct node { int l, r, color; };
 

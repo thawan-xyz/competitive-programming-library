@@ -1,8 +1,7 @@
-// Range BIT: range add and prefix sum
-// range_bit(n): a[0..n-1] = 0 | O(n) | S(n)
-// update(l, r, x): a[l..r] += x | O(log n)
-// prefix(i): a[0] + ... + a[i] | O(log n)
-// Warn: needs bit
+// Range BIT: range add and prefix sum S(n)
+// range_bit(n): a[0..n-1] = 0 O(n)
+// update(l, r, x): a[l..r] += x O(log n)
+// prefix(i): a[0] + ... + a[i] O(log n)
 struct range_bit {
     bit m, s;
 

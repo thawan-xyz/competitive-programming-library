@@ -1,7 +1,7 @@
-// Wavelet Matrix: array a with k-th smallest and counts in ranges
-// wavelet_matrix(v): a = v | O(n log n) | S(n log n)
-// kth(l, r, k): k-th smallest of a[l..r], 0-indexed | O(log n)
-// less_equal(l, r, x): number of i in [l, r] with a[i] <= x | O(log n)
+// Wavelet Matrix: array a with k-th smallest and counts in ranges S(n log n)
+// wavelet_matrix(v): a[i] = v[i] O(n log n)
+// kth(l, r, k): k-th smallest of a[l..r], 0-indexed O(log n)
+// less_equal(l, r, x): number of i in [l, r] with a[i] <= x O(log n)
 struct wavelet_matrix {
     int n, log;
     vector<int> vals, zeros;

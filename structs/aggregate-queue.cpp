@@ -1,9 +1,8 @@
 // Aggregate Queue: queue with the sum of its elements
-// query(): a[front] + ... + a[back] | O(1)
-// pop(): remove the front | O(1) amortized
-// Warn: node() is the identity
+// query(): a[front] + ... + a[back] O(1)
+// pop(): remove the front O(1)
+// Note: node() is the identity
 struct aggregate_queue {
-    // l + r: combines l and r, with l on the left
     struct node {
         int x = 0;
 

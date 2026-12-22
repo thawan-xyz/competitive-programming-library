@@ -1,7 +1,7 @@
-// Cover Tree: length covered by intervals, or an odd number of times
-// cover_tree(x, odd): x sorted | cnt = 0 | O(n) | S(n)
-// update(l, r, k): cnt += k on [x[l], x[r]) | O(log n)
-// query(): length with cnt > 0, or with cnt odd if odd | O(1)
+// Cover Tree: length covered by intervals, or an odd number of times S(n)
+// cover_tree(x, odd): x sorted | cnt = 0 O(n)
+// update(l, r, k): cnt += k on [x[l], x[r]) O(log n)
+// query(): length with cnt > 0, or with cnt odd if odd O(1)
 struct cover_tree {
     int n;
     bool odd;

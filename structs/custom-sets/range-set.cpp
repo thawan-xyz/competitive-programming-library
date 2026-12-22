@@ -1,11 +1,11 @@
-// Range Set: bitset with range update and range count
-// range_set(n): a[0..n-1] = 0 | O(n / 64) | S(n / 64)
-// update(l, r, on): a[l..r] = on | O(n / 64)
-// count(l, r): a[l] + ... + a[r] | O(n / 64)
-// empty(): every a[i] = 0 | O(n / 64)
-// prev(i): max j <= i with a[j] = 1, or -1 | O(n / 64)
-// next(i): min j >= i with a[j] = 1, or n | O(n / 64)
-// segments(): number of maximal blocks of 1s | O(n / 64)
+// Range Set: bitset with range update and range count S(n / 64)
+// range_set(n): a[0..n-1] = 0 O(n / 64)
+// update(l, r, on): a[l..r] = on O(n / 64)
+// count(l, r): a[l] + ... + a[r] O(n / 64)
+// empty(): every a[i] = 0 O(n / 64)
+// prev(i): max j <= i with a[j] = 1, or -1 O(n / 64)
+// next(i): min j >= i with a[j] = 1, or n O(n / 64)
+// segments(): number of maximal blocks of 1s O(n / 64)
 struct range_set {
     using uint = unsigned long long;
 

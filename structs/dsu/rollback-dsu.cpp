@@ -1,9 +1,9 @@
-// Rollback DSU: dsu that can undo the last unites
-// rollback_dsu(n): sets {0}, {1}, ..., {n - 1} | O(n) | S(n)
-// find(a): root of the set of a | O(log n)
-// unite(a, b): joins a and b, false if already joined | O(log n)
-// rollback(): undoes the last unite | O(1)
-// state(): number of unites not undone | O(1)
+// Rollback DSU: dsu that can undo the last unites S(n)
+// rollback_dsu(n): sets {0}, {1}, ..., {n - 1} O(n)
+// find(a): root of the set of a O(log n)
+// unite(a, b): joins a and b, false if already joined O(log n)
+// rollback(): undoes the last unite O(1)
+// state(): number of unites not undone O(1)
 // Note: c = number of sets | to go back, rollback while state() > t
 struct rollback_dsu {
     int c;

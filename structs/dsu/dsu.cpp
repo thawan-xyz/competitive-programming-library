@@ -1,6 +1,6 @@
-// Disjoint Set Union: union by size and path compression
-// dsu(n): sets {0}, {1}, ..., {n - 1} | O(n) | S(n)
-// unite(a, b): joins a and b, false if already joined | O(alpha(n))
+// Disjoint Set Union: union by size and path compression S(n)
+// dsu(n): sets {0}, {1}, ..., {n - 1} O(n)
+// unite(a, b): joins a and b, false if already joined O(alpha(n))
 struct dsu {
     vector<int> p;
 

@@ -1,7 +1,7 @@
-// Sparse Table: static range queries with an idempotent merge
+// Sparse Table: static range queries with an idempotent merge S(n log n)
 // merge(x, y): merge(x, x) = x
-// sparse_table(v): a = v | O(n log n) | S(n log n)
-// query(l, r): merge(a[l], ..., a[r]) | O(1)
+// sparse_table(v): a[i] = v[i] O(n log n)
+// query(l, r): merge(a[l], ..., a[r]) O(1)
 struct sparse_table {
     vector<vector<int>> t;
 

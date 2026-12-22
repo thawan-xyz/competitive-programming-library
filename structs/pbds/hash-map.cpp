@@ -1,5 +1,5 @@
 // Hash Map: gp_hash_table safe against anti-hash tests
-// m[k], m.find(k) and m.erase(k) | O(1) expected
+// m[k], m.find(k) and m.erase(k), expected O(1)
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds;
 

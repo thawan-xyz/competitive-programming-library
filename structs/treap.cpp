@@ -1,13 +1,15 @@
-// Treap: array a with insert, remove, set, move, reverse and range ops
-// treap(v): a = v | O(n log n) | S(n)
-// insert(i, x): x enters at position i | O(log n)
-// remove(l, r): a[l..r] leaves the array | O(log n)
-// set(i, x): a[i] = x | O(log n)
-// move(l, r, k): a[l..r] goes to position k of the rest | O(log n)
-// reverse(l, r): a[l..r] is reversed | O(log n)
-// update(l, r, x): tag x on a[l..r] | O(log n)
-// query(l, r): a[l] + ... + a[r] | O(log n)
-// less(x): a sorted | number of elements < x | O(log n)
+// Treap: array a with insert, remove, set, move, reverse and range ops S(n)
+// pull(l, r): node of the subtree from l, this element and r
+// apply(t): tag t on the whole subtree of this node
+// treap(v): a[i] = v[i] O(n log n)
+// insert(i, x): x enters at position i O(log n)
+// remove(l, r): a[l..r] leaves the array O(log n)
+// set(i, x): a[i] = x O(log n)
+// move(l, r, k): a[l..r] goes to position k of the rest O(log n)
+// reverse(l, r): a[l..r] is reversed O(log n)
+// update(l, r, x): tag x on a[l..r] O(log n)
+// query(l, r): a[l] + ... + a[r] O(log n)
+// less(x): a sorted | number of elements < x O(log n)
 struct treap {
     struct tag {
         int x = 0;
@@ -15,8 +17,6 @@ struct treap {
         bool operator==(const tag &) const = default;
     };
 
-    // pull(l, r): node of the subtree from l, this element and r
-    // apply(t): tag t on the whole subtree of this node
     struct node {
         int val = 0, sum = 0;
         tag lazy;

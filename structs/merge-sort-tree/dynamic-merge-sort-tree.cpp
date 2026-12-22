@@ -1,8 +1,7 @@
-// Dynamic Merge Sort Tree: count values <= x in a range, with point set
-// dynamic_merge_sort_tree(v): a = v | O(n log^2 n) | S(n log n)
-// update(i, x): a[i] = x | O(log^2 n)
-// query(l, r, x): number of i in [l, r] with a[i] <= x | O(log^2 n)
-// Warn: needs ordered_set
+// Dynamic Merge Sort Tree: count values <= x in a range, with point set S(n log n)
+// dynamic_merge_sort_tree(v): a[i] = v[i] O(n log^2 n)
+// update(i, x): a[i] = x O(log^2 n)
+// query(l, r, x): number of i in [l, r] with a[i] <= x O(log^2 n)
 struct dynamic_merge_sort_tree {
     int n;
     vector<int> a;

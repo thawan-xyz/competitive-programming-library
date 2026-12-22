@@ -1,10 +1,9 @@
 // Iterative Segment Tree: point update and range query, bottom-up
-// merge(l, r): l + r, with l on the left
-// segment_tree(s): a[0..s-1] = e | O(s) | S(s)
-// segment_tree(v): a = v | O(n) | S(n)
-// update(i, x): a[i] = x | O(log n)
-// query(l, r): a[l] + ... + a[r] | O(log n)
-// Warn: e is the identity of merge
+// segment_tree(s): a[0..s-1] = e O(s) S(s)
+// segment_tree(v): a[i] = v[i] O(n) S(n)
+// update(i, x): a[i] = x O(log n)
+// query(l, r): a[l] + ... + a[r] O(log n)
+// Note: e is the identity of merge
 struct segment_tree {
     static constexpr int e = 0;
     int n;
