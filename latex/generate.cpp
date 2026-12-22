@@ -129,10 +129,10 @@ void print_code(const fs::path &path) {
         tabs |= line.starts_with('\t');
         if (not line.empty()) unit = gcd(unit, (int) line.find_first_not_of(' '));
     }
-    // indentation of 4 spaces becomes 2, blank lines in sequence become one, or none with -compact
+    // indentation of 4 spaces becomes 2, blank lines in sequence become one
     vector<pair<string, string>> out;
     for (auto &[line, h] : lines) {
-        if (line.empty() and (compact or out.empty() or out.back().first.empty())) continue;
+        if (line.empty() and (out.empty() or out.back().first.empty())) continue;
         if (not tabs and unit > 2 and unit % 2 == 0 and not line.empty()) {
             int k = line.find_first_not_of(' ');
             line.erase(0, k - k / (unit / 2));
@@ -140,6 +140,23 @@ void print_code(const fs::path &path) {
         out.push_back({line, h});
     }
     while (not out.empty() and out.back().first.empty()) out.pop_back();
+    // with -compact a line with only closing marks, like } or };, goes to the end of the line above, keeping the hash
+    // of the bigger block, unless the line above is blank or ends in a comment
+    if (compact and path.extension() == ".cpp") {
+        vector<pair<string, string>> merged;
+        for (auto &[line, h] : out) {
+            int k = line.find_first_not_of(' ');
+            bool closing = k != string::npos and line[k] == '}' and line.find_first_not_of("});] ", k) == string::npos;
+            bool above = not merged.empty() and not merged.back().first.empty();
+            if (closing and above and merged.back().first.find("//") == string::npos) {
+                merged.back().first += " " + line.substr(k);
+                if (not h.empty()) merged.back().second = h;
+            } else {
+                merged.push_back({line, h});
+            }
+        }
+        out = merged;
+    }
 
     // C++ is the default language of header.tex, setting it again would drop its extra keywords and colors
     string ext = path.extension(), options = ext == ".py" ? "language=Python" : ext == ".sh" ? "language=bash" : "";
@@ -198,8 +215,9 @@ int main(int argc, char **argv) {
     if (not header) return cerr << "header.tex not found, run from latex/\n", 1;
     auto sections = load_sections();
     // arguments: the title, -black, which leaves every section in black, -half, with pages of half a sheet,
-    // -compact, with everything closer and no blank lines in the code, -modern, with the text of the .tex in a sans serif
-    // font, and -jetbrains, with the code in JetBrains Mono (given by generate.sh with -modern when the font was found)
+    // -compact, with everything closer and the closing braces on the line above, -modern, with the text of the .tex in
+    // a sans serif font, and -jetbrains, with the code in JetBrains Mono (given by generate.sh with -modern when the
+    // font was found)
     string title = "Competitive Programming Library";
     for (int i = 1; i < argc; ++i) {
         if (string(argv[i]) == "-black") cout << "\\def\\blacksections{}\n";
