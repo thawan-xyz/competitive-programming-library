@@ -1,5 +1,4 @@
-// Lucas: C(n, k) % mod for huge n and k | O(log n / log mod)
-// Warn: mod prime | needs comb for values < mod
+// Lucas: mod prime | comb(n, k) % mod for huge n and k O(log n / log mod)
 int lucas(int n, int k) {
     if (k > n) return 0;
     if (k == 0) return 1;

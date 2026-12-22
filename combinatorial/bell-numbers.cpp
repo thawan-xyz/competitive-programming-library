@@ -1,5 +1,4 @@
-// Bell Numbers: b[i] = partitions of a set of size i | O(n^2) | S(n)
-// Warn: needs mod
+// Bell Numbers: b[i] = partitions of a set of size i O(n^2) S(n)
 vector<int> bell_numbers(int n) {
     vector<int> b = {1}, row = {1};
     for (int i = 1; i <= n; ++i) {
