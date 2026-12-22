@@ -1,6 +1,6 @@
-// Mo Tree: ans[i] = answer on a - b of query {a, b, c, i} | O(n sqrt(q))
+// Mo Tree: ans[i] = answer on a - b of query {a, b, c, i} O(n sqrt(q))
 // Note: fill cur, insert and remove | v[a] = value of a
-// Warn: c = lca(a, b) with the tree rooted at 0
+// Note: c = lca(a, b) with the tree rooted at 0
 vector<int> mo_tree(vector<vector<int>> &g, vector<int> &v, vector<array<int, 4>> &q) {
     int n = g.size();
     vector<int> tin(n), tout(n), order;

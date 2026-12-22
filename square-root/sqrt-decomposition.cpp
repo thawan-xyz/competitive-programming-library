@@ -1,8 +1,8 @@
-// Sqrt Decomposition: point set, range add and range sum
-// sqrt_decomposition(v): a = v | O(n) | S(n)
-// set(i, x): a[i] = x | O(sqrt(n))
-// update(l, r, x): a[l..r] += x | O(sqrt(n))
-// query(l, r): a[l] + ... + a[r] | O(sqrt(n))
+// Sqrt Decomposition: point set, range add and range sum S(n)
+// sqrt_decomposition(v): a[i] = v[i] O(n)
+// set(i, x): a[i] = x O(sqrt(n))
+// update(l, r, x): a[l..r] += x O(sqrt(n))
+// query(l, r): a[l] + ... + a[r] O(sqrt(n))
 struct sqrt_decomposition {
     int n, m;
     vector<int> arr, sum, lazy;

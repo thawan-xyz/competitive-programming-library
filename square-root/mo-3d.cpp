@@ -1,4 +1,4 @@
-// Mo 3D: ans[i] = answer on a[ql..qr] after qt updates | O(n^(5/3))
+// Mo 3D: ans[i] = answer on a[ql..qr] after qt updates O(n^(5/3))
 // Note: query {ql, qr, qt, i} | update {p, x} sets a[p] = x
 // Note: fill cur, insert and remove
 vector<int> mo_3d(vector<int> a, const vector<array<int, 4>> &q, vector<array<int, 2>> u) {

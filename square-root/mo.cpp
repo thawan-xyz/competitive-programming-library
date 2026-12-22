@@ -1,4 +1,4 @@
-// Mo: ans[i] = answer on a[ql..qr] of query {ql, qr, i} | O(n sqrt(q))
+// Mo: ans[i] = answer on a[ql..qr] of query {ql, qr, i} O(n sqrt(q))
 // Note: fill cur, insert and remove
 vector<int> mo(const vector<int> &a, const vector<array<int, 3>> &q) {
     auto hilbert = [&](int x, int y) {
