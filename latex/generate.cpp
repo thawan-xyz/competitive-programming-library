@@ -73,6 +73,10 @@ string drop_comment_space(string line, const string &mark) {
             for (int j = s; j < line.size();) {
                 int k = j;
                 while (k < line.size() and line[k] == ' ') k++;
+                if (k - j >= 2 and (line.compare(k, 2, "O(") == 0 or line.compare(k, 2, "S(") == 0)) {
+                    rest += "(*@\\codecost{" + line.substr(k) + "}@*)";
+                    break;
+                }
                 if (k - j >= 2) rest += "(*@\\codespace{" + to_string(k - j) + "}@*)", j = k;
                 else rest += line[j++];
             }
@@ -140,6 +144,26 @@ void print_code(const fs::path &path) {
         out.push_back({line, h});
     }
     while (not out.empty() and out.back().first.empty()) out.pop_back();
+    // a cost after 2 or more spaces at the end of a comment goes to the right of the line, or to a line of its own
+    // when both do not fit in a column, of about 74 characters, or 84 with -compact
+    if (path.extension() == ".cpp") {
+        // the costs are the O(...) and S(...) at the end of a comment that is not a Note, after a single space
+        regex tail("^(\\s*// (?!Note:).*\\S) ((?:[OS]\\((?:[^()]|\\([^()]*\\))*\\) ?)+)$");
+        for (auto &[line, h] : out) line = regex_replace(line, tail, "$1  $2");
+        vector<pair<string, string>> split;
+        regex cost("^(\\s*//.*\\S)  +([OS]\\(.*)$");
+        smatch m;
+        for (auto &[line, h] : out) {
+            int indent = line.find_first_not_of(' '), width = line.size() - indent + indent / 2 - 2;
+            if (regex_match(line, m, cost) and width > (compact ? 83 : 73)) {
+                split.push_back({m[1], h});
+                split.push_back({string(indent, ' ') + "//   " + string(m[2]), ""});
+            } else {
+                split.push_back({line, h});
+            }
+        }
+        out = split;
+    }
     // with -compact a line with only closing marks, like } or };, goes to the end of the line above, keeping the hash
     // of the bigger block, unless the line above is blank or ends in a comment
     if (compact and path.extension() == ".cpp") {
