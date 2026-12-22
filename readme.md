@@ -15,11 +15,12 @@ Algorithms, data structures and theory for competitive programming, organized by
 | `square-root/` | Square root decomposition techniques |
 | `string/` | String algorithms and data structures |
 | `structs/` | Data structures |
+| `theory/` | Theory and formulas in `.tex`, one subfolder for each topic above |
 | `tools/` | What runs in the terminal: `stress.sh` for brute force tests and `hash.py` to check typed code |
 | `latex/` | Notebook generator |
 | `pdf/` | Generated notebook and reference material |
 
-`.cpp` files hold code and `.tex` files hold theory and formulas. Folders may have subfolders.
+Code lives in `.cpp` files, and the theory in `.tex` files inside `theory/`. Folders may have subfolders.
 
 ## Conventions
 
@@ -27,27 +28,40 @@ The code assumes `#define int long long` and `#define float double`.
 
 ### Comments
 
-The file starts with the name and what it does:
+Every file starts with a title line, with the name, what it does and the memory it uses:
 
 ```cpp
-// Name: what it does
+// Name: what it does S(memory)
 ```
 
-A standalone function also has its cost on the first line:
+A file with a single function also has its time on the title line:
 
 ```cpp
-// Name: what it does | O(time) | S(memory)
+// Name: what it does O(time) S(memory)
 ```
 
-Each public function has one comment above it:
+Below the title of a struct comes one line for each public function:
 
 ```cpp
-// requirement | what it does | O(time) | S(memory)
+// name(params): requirement | what it does O(time)
 ```
 
-- **what it does** uses math when possible
-- **O(time)** is always there, with lowercase variables
-- **requirement** and **S(memory)** appear only when they matter: a requirement that, if forgotten, gives a wrong answer without any error, and memory that the function allocates
+The functions that the user customizes, like `apply` and `good`, come first and have no cost. Then come the notes, one per line, at the end of the header:
+
+```cpp
+// Note: something to keep in mind
+```
+
+A file with several standalone functions has the comment above each one, with the signature:
+
+```cpp
+// name(params): requirement | what it does O(time) S(memory)
+```
+
+- **what it does** uses math when possible, like `a[l] + ... + a[r]` or `a[i] = v[i]`
+- **O(time)** and **S(memory)** go at the end, after a single space, with lowercase variables, and `S(...)` appears only when the function allocates memory
+- **requirement** appears only when forgetting it gives a wrong answer without any error
+- anything that does not fit a function, like identities, ranges of values or costs that are amortized or valid only in special cases, becomes a `Note`
 
 Internal functions have no comment.
 
@@ -67,7 +81,7 @@ Run from the `latex/` folder. The title and the flags are optional and can come 
 ```bash
 cd latex
 bash generate.sh                                # default title
-bash generate.sh "Thawan's Notebook" -modern    # custom title and a flag
+bash generate.sh "Thawan's Notebook" -compact   # custom title and a flag
 ```
 
 The PDF is saved at `pdf/notebook.pdf`.
@@ -76,16 +90,17 @@ The PDF is saved at `pdf/notebook.pdf`.
 | --- | --- |
 | `-black` | Every section in black instead of the color gradient |
 | `-half` | Pages of half a sheet, two per landscape A4 page |
-| `-compact` | Less spacing and no blank lines in the code, to fit more per page |
+| `-compact` | Tighter lines and letters, and the lines with only closing braces of the `.cpp` joined to the line above |
 | `-modern` | Text in a sans serif font, and the code in JetBrains Mono when the font is installed |
 
 ### How it works
 
 1. Each folder of the root becomes a section, in alphabetical order, skipping `latex/`, `pdf/` and hidden folders.
-2. Every `.cpp`, `.py`, `.sh` and `.tex` inside it, subfolders included, becomes an item, sorted by path. A `.tex` comes right before the code with the same name.
+2. Every `.cpp`, `.py`, `.sh` and `.tex` inside it, subfolders included, becomes an item with a gray bar, sorted by path.
 3. `.tex` files are included as text and the others as code, with indentation reduced to 2 spaces and blank lines merged.
-4. Each line that closes a block gets a hash from `tools/hash.py`, so code typed in a contest can be checked against the notebook.
-5. A numbered table of contents comes first, and `pdflatex` runs twice to resolve it.
+4. In the comments, the `//` is hidden and the `O(...)` and `S(...)` at the end of a line go to the right, or to a line of their own when they do not fit.
+5. Each line that closes a block gets a hash from `tools/hash.py`, so code typed in a contest can be checked against the notebook.
+6. A numbered table of contents comes first, and `pdflatex` runs twice to resolve it.
 
 ### Customization
 
