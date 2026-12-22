@@ -15,15 +15,20 @@
 #   if nothing fails, raise the number of tests or the limits in gen before trusting main
 #
 # gen.cpp: change the prints to the input format of the problem
+# rnd is the one of random, with rng seeded by i instead of the clock
 #   #include <bits/stdc++.h>
 #   using namespace std;
+#   #define int long long
 #
-#   int main(int argc, char *argv[]) {
-#       mt19937 rng(atoi(argv[1]));
-#       auto rand = [&](int l, int r) { return uniform_int_distribution<int>(l, r)(rng); };
-#       int n = rand(1, 8);
+#   mt19937_64 rng;
+#
+#   int rnd(int l, int r) { return uniform_int_distribution<int>(l, r)(rng); }
+#
+#   signed main(signed argc, char *argv[]) {
+#       rng.seed(atoi(argv[1]));
+#       int n = rnd(1, 8);
 #       cout << n << '\n';
-#       for (int i = 0; i < n; ++i) cout << rand(-10, 10) << ' ';
+#       for (int i = 0; i < n; ++i) cout << rnd(-10, 10) << ' ';
 #   }
 for i in {1..1000}; do
     ./gen $i > in
