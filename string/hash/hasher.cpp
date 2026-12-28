@@ -1,6 +1,12 @@
 // Hasher: hash of any substring of s and of its reverse S(n)
 const int mod = (1LL << 61) - 1;
-using mint = mod_int<mod>;
+struct mint {
+    int v;
+    mint(int x = 0): v(x) {}
+    mint operator+(mint o) const { return (v + o.v) % mod; }
+    mint operator-(mint o) const { return (v - o.v + mod) % mod; }
+    mint operator*(mint o) const { return (__int128) v * o.v % mod; }
+};
 
 const mint base = [] {
     auto now = chrono::steady_clock::now().time_since_epoch();
