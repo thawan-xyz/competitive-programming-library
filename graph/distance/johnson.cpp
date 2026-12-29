@@ -2,11 +2,13 @@
 vector<vector<int>> johnson(vector<vector<pair<int, int>>> g) {
     const int inf = 1e18;
     int n = g.size();
-    g.emplace_back();
-    for (int i = 0; i < n; ++i) g[n].emplace_back(i, 0);
-    vector<int> h = spfa(n, g);
+    vector<array<int, 3>> e;
+    for (int i = 0; i < n; ++i) {
+        e.push_back({n, i, 0});
+        for (auto [j, w] : g[i]) e.push_back({i, j, w});
+    }
+    vector<int> h = bellman_ford(n, n + 1, e);
     if (h.empty()) return {};
-    g.pop_back();
     for (int i = 0; i < n; ++i) {
         for (auto &[j, w] : g[i]) w += h[i] - h[j];
     }

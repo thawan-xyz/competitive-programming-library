@@ -10,9 +10,9 @@ struct dinic {
     struct edge { int b, c, i; bool o; };
 
     vector<vector<edge>> g;
-    vector<int> lvl, ptr;
+    vector<int> l, p;
 
-    dinic(int n): g(n), lvl(n), ptr(n) {}
+    dinic(int n): g(n), l(n), p(n) {}
 
     void insert(int a, int b, int c, bool undirected = false) {
         int i = g[b].size(), j = g[a].size();
@@ -22,9 +22,9 @@ struct dinic {
 
     int dfs(int a, int t, int f) {
         if (a == t or f == 0) return f;
-        for (int &i = ptr[a]; i < g[a].size(); ++i) {
+        for (int &i = p[a]; i < g[a].size(); ++i) {
             edge &e = g[a][i];
-            if (lvl[e.b] != lvl[a] + 1) continue;
+            if (l[e.b] != l[a] + 1) continue;
             int d = dfs(e.b, t, min(f, e.c));
             if (d > 0) return e.c -= d, g[e.b][e.i].c += d, d;
         }
@@ -34,26 +34,26 @@ struct dinic {
     int flow(int s, int t) {
         int f = 0;
         while (true) {
-            fill(lvl.begin(), lvl.end(), -1), lvl[s] = 0;
+            fill(l.begin(), l.end(), -1), l[s] = 0;
             vector<int> q = {s};
             for (int i = 0; i < q.size(); ++i) {
-                for (auto &e : g[q[i]]) if (e.c > 0 and lvl[e.b] == -1) {
-                    lvl[e.b] = lvl[q[i]] + 1, q.push_back(e.b);
+                for (auto &e : g[q[i]]) if (e.c > 0 and l[e.b] == -1) {
+                    l[e.b] = l[q[i]] + 1, q.push_back(e.b);
                 }
             }
-            if (lvl[t] == -1) return f;
-            fill(ptr.begin(), ptr.end(), 0);
+            if (l[t] == -1) return f;
+            fill(p.begin(), p.end(), 0);
             while (int d = dfs(s, t, inf)) f += d;
         }
     }
 
-    bool source_side(int a) { return lvl[a] != -1; }
+    bool source_side(int a) { return l[a] != -1; }
 
     vector<pair<int, int>> saturated_edges() {
         vector<pair<int, int>> r;
         for (int a = 0; a < g.size(); ++a) {
-            for (auto &e : g[a]) {
-                if (e.o and e.c == 0) r.push_back({a, e.b});
+            for (auto &e : g[a]) if (e.o and e.c == 0) {
+                r.push_back({a, e.b});
             }
         }
         return r;

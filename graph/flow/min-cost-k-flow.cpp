@@ -3,8 +3,8 @@
 // insert(a, b, w, c): edge a -> b with capacity w and cost c O(1)
 // cost_flow(s, t, k): {cost, flow} with flow <= k O(f m log n)
 // saturated_edges(): after cost_flow | edges a -> b with flow = w O(m)
-// Note: cost_flow gives {-1, -1} on a negative cycle
-// Note: without negative costs, h can start as zeros instead of spfa
+// Note: cost_flow gives {0, 0} on a negative cycle
+// Note: without negative costs, h can start as zeros instead of bellman_ford
 struct min_cost_k_flow {
     static constexpr int inf = 1e18;
     struct edge { int b, i, w, c; bool o; };
@@ -40,14 +40,14 @@ struct min_cost_k_flow {
     }
 
     pair<int, int> cost_flow(int s, int t, int k = inf) {
-        vector<vector<pair<int, int>>> adj(n);
+        vector<array<int, 3>> l;
         for (int a = 0; a < n; ++a) {
-            for (auto &x : g[a]) {
-                if (x.w > 0) adj[a].push_back({x.b, x.c});
+            for (auto &x : g[a]) if (x.w > 0) {
+                l.push_back({a, x.b, x.c});
             }
         }
-        h = spfa(s, adj);
-        if (h.empty()) return {-1, -1};
+        h = bellman_ford(s, n, l);
+        if (h.empty()) return {0, 0};
         int f = 0, cost = 0;
         while (f < k and dijkstra(s, t)) {
             for (int a = 0; a < n; ++a) if (d[a] != inf) h[a] += d[a];
@@ -65,8 +65,8 @@ struct min_cost_k_flow {
     vector<pair<int, int>> saturated_edges() {
         vector<pair<int, int>> r;
         for (int a = 0; a < n; ++a) {
-            for (auto &x : g[a]) {
-                if (x.o and x.w == 0) r.push_back({a, x.b});
+            for (auto &x : g[a]) if (x.o and x.w == 0) {
+                r.push_back({a, x.b});
             }
         }
         return r;

@@ -17,30 +17,3 @@ vector<int> bellman_ford(int s, int n, vector<array<int, 3>> &e) {
     }
     return d;
 }
-
-// SPFA: d[v] = dist(s, v), or {} on a negative cycle O(n m)
-// Note: g[a] has {b, w} | d[v] = 1e18 if unreachable from s
-vector<int> spfa(int s, vector<vector<pair<int, int>>> &g) {
-    const int inf = 1e18;
-    int n = g.size();
-    vector<int> d(n, inf), c(n);
-    vector<bool> in(n);
-    queue<int> q;
-    d[s] = 0;
-    in[s] = true;
-    q.push(s);
-    while (q.size()) {
-        int a = q.front(); q.pop();
-        in[a] = false;
-        for (auto [b, w] : g[a]) if (d[a] + w < d[b]) {
-            d[b] = d[a] + w;
-            if (not in[b]) {
-                c[b] += 1;
-                if (c[b] >= n) return {};
-                in[b] = true;
-                q.push(b);
-            }
-        }
-    }
-    return d;
-}
